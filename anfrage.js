@@ -35,7 +35,8 @@
     // Brevo verlangt auch VORNAME; ohne Angabe steht dort ein Hinweis statt einer Fehlerseite
     if (!f.elements.VORNAME.value.trim()) f.elements.VORNAME.value = 'ohne Namen';
     var gewaehlt = f.querySelector('.wahl input:checked');
-    f.elements.SEITE.value = f.getAttribute('data-seite') + ' · ' + (gewaehlt ? gewaehlt.value : 'ohne Auswahl');
+    var seite = f.getAttribute('data-seite'), wahl = gewaehlt ? gewaehlt.value : 'ohne Auswahl';
+    f.elements.SEITE.value = wahl === seite ? seite : seite + ' · ' + wahl;
     // Die Auswahl reist in SEITE mit; das Feld selbst kennt Brevo nicht und wird nicht mitgeschickt
     f.querySelectorAll('.wahl input').forEach(function (r) { r.disabled = true; });
     window.addEventListener('pageshow', function () {
