@@ -33,7 +33,7 @@
     <li><a href="#ueber">Über mich</a></li>
     <li><a href="fragen.html">Fragen</a></li>
   </ul>
-  <a class="knopf" href="#kontakt">Gespräch vereinbaren</a>
+  <a class="knopf" href="#anfrage">Kurz anfragen</a>
 </div></nav>
 
 <header class="hero mitte" id="top">
@@ -45,7 +45,7 @@
     <p class="slogan-antwort">KI? <span>Gern dabei.</span></p>
     <figure class="schaubild-kopf"><img src="bilder/gernbei-schaubild-so-arbeitet-gernbei.webp" width="1376" height="768" alt="So arbeitet Gernbei: 1 Ablegen, 2 Wiederfinden, 3 Fertig zum Abschicken"></figure>
     <div class="vorteile mitte"><span><a href="#daten">Ihre Daten liegen in der EU</a></span><span>monatlich kündbar</span><span>persönlich eingerichtet aus Würzburg</span></div>
-    <div class="knoepfe kopf-knoepfe"><a class="knopf" href="#kontakt">Gespräch vereinbaren</a><a class="knopf hell" href="#faelle">Drei Fälle aus dem Alltag</a></div>
+    <div class="knoepfe kopf-knoepfe"><a class="knopf" href="#anfrage">Kurz anfragen</a><a class="knopf hell" href="#faelle">Drei Fälle aus dem Alltag</a></div>
   </div>
 </header>
 
@@ -312,7 +312,7 @@
       <li><p class="es-wer">Sie, ich bin dabei</p><b>Der erste Tag, mit Grundkurs.</b><p>Am Ende des Grundkurses liegt Ihre erste eigene Arbeit fertig vor. Hakt etwas, helfe ich.</p></li>
     </ol>
     <p class="e-zusatz">Für ein ganzes Team: mit einem Arbeitsplatz anfangen und Schritt für Schritt erweitern, oder gleich das ganze Haus. <a href="firmengedaechtnis.html#wege">Die zwei Wege →</a></p>
-    <div class="e-knoepfe"><a class="knopf" href="#kontakt">Gespräch vereinbaren</a><a class="knopf hell" href="ausprobieren.html?p=handwerk">Selbst ausprobieren</a></div>
+    <div class="e-knoepfe"><a class="knopf" href="#anfrage">Kurz anfragen</a><a class="knopf hell" href="ausprobieren.html?p=handwerk">Selbst ausprobieren</a></div>
   </div>
 
   <div class="kurzfragen" id="kurzfragen">
@@ -368,17 +368,33 @@
       <p>Wenn danach klar ist, dass es Sinn macht, richte ich Ihnen den ersten Arbeitsplatz ein. So oder so hatten Sie einen guten Kaffee.</p>
       <p class="bafa"><b>●</b> BAFA-gelisteter Berater · Zuschuss bis 50 Prozent, bis 1.750 Euro je geförderter Beratung</p>
     </div>
-    <form class="anfrage" action="https://65c277db.sibforms.com/serve/MUIFAOdoZyzpypYn5bHScim-nHh7SXz7futXErYjShm8S94rJLQFueK1Lw3jA87WPCsQdzothxFjw56cA22Gx3qvEcs9o7mlh4BhuyfN4GlSv5NXg_9wh0YxWZDmc5l_7kxP5Ze5ElGi1GlhANbFtZMEiV_IFTIuJg0MazPisuGX3z9zup9WZjnYFGqEDRHbNw-CMRPaA1AoT22fZg==" method="POST">
+    <form class="anfrage" id="anfrage" action="https://65c277db.sibforms.com/serve/MUIFAOdoZyzpypYn5bHScim-nHh7SXz7futXErYjShm8S94rJLQFueK1Lw3jA87WPCsQdzothxFjw56cA22Gx3qvEcs9o7mlh4BhuyfN4GlSv5NXg_9wh0YxWZDmc5l_7kxP5Ze5ElGi1GlhANbFtZMEiV_IFTIuJg0MazPisuGX3z9zup9WZjnYFGqEDRHbNw-CMRPaA1AoT22fZg==" method="POST" data-seite="Startseite" novalidate>
       <input type="hidden" name="SEITE" value="Startseite">
       <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <input type="hidden" name="locale" value="de">
       <input type="hidden" name="html_type" value="simple">
-      <label for="name">Name *</label><input type="text" id="name" name="VORNAME" placeholder="Ihr Name" required>
-      <label for="unternehmen">Betrieb</label><input type="text" id="unternehmen" name="BETRIEB" placeholder="Firma / Werkstatt / solo">
-      <label for="email">E-Mail *</label><input type="email" id="email" name="EMAIL" placeholder="ihre@email.de" required>
-      <label for="telefon">Telefon (optional)</label><input type="tel" id="telefon" name="TELEFON" placeholder="Für Rückruf">
-      <label for="nachricht">Welche Aufgabe möchten Sie besprechen?</label><textarea id="nachricht" name="NACHRICHT" maxlength="500" placeholder="Erzählen Sie kurz, worum es geht ..."></textarea>
-      <button type="submit" class="knopf">Kaffee vereinbaren <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <input type="hidden" name="EMAIL" value="">
+      <input type="hidden" name="TELEFON" value="">
+      <fieldset class="wahl">
+        <legend>Was passt zu Ihnen?</legend>
+        <input type="radio" id="w1" name="WAS" value="Handwerk" data-satz="Handwerksbetrieb: Feierabend statt Büroabend."><label for="w1">Fürs Handwerk</label>
+        <input type="radio" id="w2" name="WAS" value="Dienstleister" data-satz="Selbständig im Büro: weniger unbezahlte Arbeitsstunden."><label for="w2">Für Dienstleister</label>
+        <input type="radio" id="w3" name="WAS" value="Firmengedaechtnis" data-satz="Büro mit Team: nicht jeder muss alles wissen."><label for="w3">Firmengedächtnis</label>
+        <input type="radio" id="w4" name="WAS" value="offen" data-satz="Kein Problem, das finden wir im Gespräch heraus."><label for="w4">Weiß ich noch nicht</label>
+      </fieldset>
+      <p class="wahlsatz" id="wahlsatz" aria-live="polite"></p>
+      <label for="kontaktweg">Telefon oder E-Mail</label><input type="text" id="kontaktweg" autocomplete="on" placeholder="0171 … oder name@firma.de" required>
+      <p class="fehler" id="fehler" role="alert">Bitte eine Telefonnummer oder eine E-Mail-Adresse eintragen.</p>
+      <details class="zusatz">
+        <summary>Name, Betrieb und ein Satz dazu, wenn Sie mögen</summary>
+        <div class="innen">
+          <label for="name">Name</label><input type="text" id="name" name="VORNAME" placeholder="Ihr Name">
+          <label for="unternehmen">Betrieb</label><input type="text" id="unternehmen" name="BETRIEB" placeholder="Firma / Werkstatt / solo">
+          <label for="nachricht">Welche Aufgabe möchten Sie besprechen?</label><textarea id="nachricht" name="NACHRICHT" maxlength="500" placeholder="Erzählen Sie kurz, worum es geht ..."></textarea>
+        </div>
+      </details>
+      <button type="submit" class="knopf">Abschicken <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="zusage">Ich melde mich persönlich, meist am selben Werktag.</p>
       <p class="klein">Ihre Angaben nutze ich allein, um mich bei Ihnen zu melden. Das Formular läuft über den Dienst Brevo, mehr unter <a href="datenschutz.html" style="color:#A1A1A6">Datenschutz</a></p>
     </form>
   </div>
@@ -404,5 +420,6 @@ document.addEventListener("click", function (e) {
 });
 </script>
 <script src="fenster.js" data-dienst="https://m2.ki-kurt.de" data-name="Fragen an Gernbei" data-untertitel="Digitaler Assistent, eine KI" data-telefon="0931 45321005" data-mail="hallo@gernbei.de" data-antwortzeit="Ein Mensch antwortet am nächsten Werktag." data-themen="Was kann Gernbei für mich tun?|Welches Angebot passt zu mir?|Wo liegen meine Daten?|Wie fange ich an?" defer></script>
+<script src="anfrage.js" defer></script>
 </body>
 </html>

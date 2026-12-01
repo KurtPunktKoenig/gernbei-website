@@ -31,7 +31,7 @@
     <li><a href="index.html#ueber">Über mich</a></li>
     <li><a href="fragen.html">Fragen</a></li>
   </ul>
-  <a class="knopf" href="#kontakt">Gespräch vereinbaren</a>
+  <a class="knopf" href="#anfrage">Kurz anfragen</a>
 </div></nav>
 
 <header class="hero mit-szene" id="top"><div class="wrap"><div class="raster">
@@ -280,17 +280,33 @@
       <p>Bringen Sie einen Regiezettel oder eine Kundenmail mit. In zehn Minuten sehen Sie, was Gernbei daraus macht. Ich sage Ihnen ehrlich, ob es passt.</p>
       <p class="bafa"><b>●</b> BAFA-gelisteter Berater · Zuschuss bis 50 Prozent, bis 1.750 Euro je geförderter Beratung</p>
     </div>
-    <form class="anfrage" action="https://65c277db.sibforms.com/serve/MUIFAOdoZyzpypYn5bHScim-nHh7SXz7futXErYjShm8S94rJLQFueK1Lw3jA87WPCsQdzothxFjw56cA22Gx3qvEcs9o7mlh4BhuyfN4GlSv5NXg_9wh0YxWZDmc5l_7kxP5Ze5ElGi1GlhANbFtZMEiV_IFTIuJg0MazPisuGX3z9zup9WZjnYFGqEDRHbNw-CMRPaA1AoT22fZg==" method="POST">
+    <form class="anfrage" id="anfrage" action="https://65c277db.sibforms.com/serve/MUIFAOdoZyzpypYn5bHScim-nHh7SXz7futXErYjShm8S94rJLQFueK1Lw3jA87WPCsQdzothxFjw56cA22Gx3qvEcs9o7mlh4BhuyfN4GlSv5NXg_9wh0YxWZDmc5l_7kxP5Ze5ElGi1GlhANbFtZMEiV_IFTIuJg0MazPisuGX3z9zup9WZjnYFGqEDRHbNw-CMRPaA1AoT22fZg==" method="POST" data-seite="Handwerk" novalidate>
       <input type="hidden" name="SEITE" value="Handwerk">
       <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <input type="hidden" name="locale" value="de">
       <input type="hidden" name="html_type" value="simple">
-      <label for="name">Name *</label><input type="text" id="name" name="VORNAME" placeholder="Ihr Name" required>
-      <label for="unternehmen">Betrieb und Gewerk</label><input type="text" id="unternehmen" name="BETRIEB" placeholder="z.B. Meier Heizung und Sanitär">
-      <label for="email">E-Mail *</label><input type="email" id="email" name="EMAIL" placeholder="ihre@email.de" required>
-      <label for="telefon">Telefon (optional)</label><input type="tel" id="telefon" name="TELEFON" placeholder="Für Rückruf">
-      <label for="nachricht">Was frisst Ihre Zeit im Büro?</label><textarea id="nachricht" name="NACHRICHT" maxlength="500" placeholder="Zwei Sätze reichen ..."></textarea>
-      <button type="submit" class="knopf">Gespräch vereinbaren <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <input type="hidden" name="EMAIL" value="">
+      <input type="hidden" name="TELEFON" value="">
+      <fieldset class="wahl">
+        <legend>Was passt zu Ihnen?</legend>
+        <input type="radio" id="w1" name="WAS" value="Handwerk" data-satz="Handwerksbetrieb: Feierabend statt Büroabend." checked><label for="w1">Fürs Handwerk</label>
+        <input type="radio" id="w2" name="WAS" value="Dienstleister" data-satz="Selbständig im Büro: weniger unbezahlte Arbeitsstunden."><label for="w2">Für Dienstleister</label>
+        <input type="radio" id="w3" name="WAS" value="Firmengedaechtnis" data-satz="Büro mit Team: nicht jeder muss alles wissen."><label for="w3">Firmengedächtnis</label>
+        <input type="radio" id="w4" name="WAS" value="offen" data-satz="Kein Problem, das finden wir im Gespräch heraus."><label for="w4">Weiß ich noch nicht</label>
+      </fieldset>
+      <p class="wahlsatz" id="wahlsatz" aria-live="polite">Handwerksbetrieb: Feierabend statt Büroabend.</p>
+      <label for="kontaktweg">Telefon oder E-Mail</label><input type="text" id="kontaktweg" autocomplete="on" placeholder="0171 … oder name@firma.de" required>
+      <p class="fehler" id="fehler" role="alert">Bitte eine Telefonnummer oder eine E-Mail-Adresse eintragen.</p>
+      <details class="zusatz">
+        <summary>Name, Betrieb und ein Satz dazu, wenn Sie mögen</summary>
+        <div class="innen">
+          <label for="name">Name</label><input type="text" id="name" name="VORNAME" placeholder="Ihr Name">
+          <label for="unternehmen">Betrieb und Gewerk</label><input type="text" id="unternehmen" name="BETRIEB" placeholder="z.B. Meier Heizung und Sanitär">
+          <label for="nachricht">Was frisst Ihre Zeit im Büro?</label><textarea id="nachricht" name="NACHRICHT" maxlength="500" placeholder="Zwei Sätze reichen ..."></textarea>
+        </div>
+      </details>
+      <button type="submit" class="knopf">Abschicken <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="zusage">Ich melde mich persönlich, meist am selben Werktag.</p>
       <p class="klein">Ihre Angaben nutze ich allein, um mich bei Ihnen zu melden. Das Formular läuft über den Dienst Brevo, mehr unter <a href="datenschutz.html" style="color:#A1A1A6">Datenschutz</a></p>
     </form>
   </div>
@@ -314,5 +330,6 @@
 addEventListener("message", function(e){ if (!e.data || !e.data.buehneHoehe) return;
   Array.prototype.forEach.call(document.querySelectorAll("iframe.buehne-ein"), function(f){ if (f.contentWindow === e.source) f.style.height = Math.ceil(e.data.buehneHoehe) + "px"; }); });
 </script>
+<script src="anfrage.js" defer></script>
 </body>
 </html>

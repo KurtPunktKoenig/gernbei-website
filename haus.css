@@ -790,3 +790,21 @@ a.ptile{color:inherit;text-decoration:none}
 .produkte .pt-peter a{color:var(--tinte);font-weight:600;margin-left:10px;white-space:nowrap}
 /* Kleine Handyrunde 21.11.2026: Text kopieren 44 px, Kasten darunter frei (steht hinter .kopiertext, damit es greift) */
 @media(max-width:600px){.kopierkasten .knopf{min-height:44px}.kopiertext{padding-top:68px}}
+/* Kontaktformular mit Auswahl und einem Feld Telefon oder E-Mail (Kurt 01.12.2026) */
+form.anfrage{scroll-margin-top:90px}
+.wahl{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:4px 0 0;min-width:0}
+.wahl legend{font-size:13px;color:#A1A1A6;margin:10px 0 8px;padding:0}
+.wahl input{position:absolute;opacity:0;width:1px;height:1px}
+.anfrage .wahl label{margin:0;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #7A7B80;border-radius:999px;color:#fff;font-size:15px;cursor:pointer;background:#1D1E21}
+.wahl input:checked+label{background:#fff;color:var(--tinte);border-color:#fff}
+.wahl input:focus-visible+label{outline:2px solid #fff;outline-offset:2px}
+.anfrage .wahlsatz{font-size:14px;color:#D2D2D7;margin:8px 0 0;min-height:21px}
+.anfrage .fehler{font-size:14px;color:#FF8A7A;margin:6px 0 0;display:none}
+.anfrage .fehler.an{display:block}
+.anfrage details.zusatz{margin-top:14px}
+.anfrage details.zusatz summary{list-style:none;font-size:14px;color:#D2D2D7;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.anfrage details.zusatz summary::-webkit-details-marker{display:none}
+.anfrage details.zusatz summary::before{content:"+";display:inline-block;width:18px;font-size:18px;color:#fff}
+.anfrage details.zusatz[open] summary::before{content:"−"}
+.anfrage details.zusatz .innen{display:flex;flex-direction:column;gap:6px}
+.anfrage .zusage{font-size:14px;color:#D2D2D7;margin:10px 0 0}
