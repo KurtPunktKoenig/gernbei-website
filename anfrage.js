@@ -32,6 +32,8 @@
     // die nie angeschrieben wird (Subdomain ohne Postfach); die Nummer steht in TELEFON.
     f.elements.EMAIL.value = mail ? w : 'rueckruf-' + w.replace(/\D/g, '') + '@anfrage.gernbei.de';
     f.elements.TELEFON.value = tel ? w : '';
+    // Brevo verlangt auch VORNAME; ohne Angabe steht dort ein Hinweis statt einer Fehlerseite
+    if (!f.elements.VORNAME.value.trim()) f.elements.VORNAME.value = 'ohne Namen';
     var gewaehlt = f.querySelector('.wahl input:checked');
     f.elements.SEITE.value = f.getAttribute('data-seite') + ' · ' + (gewaehlt ? gewaehlt.value : 'ohne Auswahl');
     // Die Auswahl reist in SEITE mit; das Feld selbst kennt Brevo nicht und wird nicht mitgeschickt
