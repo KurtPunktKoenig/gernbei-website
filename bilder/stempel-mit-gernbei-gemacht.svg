@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" role="img" aria-label="Alles, was Sie hier sehen: mit Gernbei gemacht">
+<title>Mit Gernbei gemacht</title><defs><filter id="ink" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="3" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="11" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 6.1" result="h"/><feComposite in="d" in2="h" operator="in"/></filter></defs>
+<g filter="url(#ink)" transform="rotate(-4 160 105)" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+<rect x="12" y="14" width="296" height="182" rx="18" fill="none" stroke="#111214" stroke-width="5"/>
+<rect x="22" y="24" width="276" height="162" rx="11" fill="none" stroke="#111214" stroke-width="2"/>
+<text x="160" y="50" font-size="13" font-weight="700" letter-spacing="2.4" fill="#111214">ALLES, WAS SIE HIER SEHEN</text>
+<path d="M40 60h240" stroke="#111214" stroke-width="1.5"/>
+<text x="163" y="84" font-size="19" font-weight="700" letter-spacing="7" fill="#111214">MIT</text>
+<g stroke="#111214" stroke-width="3.5" stroke-linecap="square" fill="none"><path d="M52 98v30M52 113h16"/><path d="M268 98v30M252 113h16"/></g>
+<text x="160" y="130" font-size="50" font-weight="700" textLength="170" lengthAdjust="spacingAndGlyphs"><tspan fill="#111214">Gern</tspan><tspan fill="#D23A26">bei</tspan></text>
+<path d="M40 146h240" stroke="#111214" stroke-width="1.5"/>
+<text x="163" y="172" font-size="19" font-weight="700" letter-spacing="7" fill="#111214">GEMACHT</text>
+</g></svg>
