@@ -285,8 +285,6 @@ window.SZENEN_DATEN = {
   ]
  },
  "chatbot": [
-  // 10.12.2026: Szene "Was kostet Gernbei fürs Handwerk?" herausgenommen, die Antwort vom 07.11.
-  // (Preis im Gespräch) widerspricht dem Preis seit 03.12.2026; neuer Lauf des Chatbots steht aus.
   {
    "echt": true,
    "unter": "Echte Antwort des Chatbots auf gernbei.de, 07.11.2026, gekürzt.",
@@ -299,6 +297,20 @@ window.SZENEN_DATEN = {
     "Läuft im Browser, am Rechner oder am Handy",
     "Quelle: Häufige Fragen und Startseite",
     "Wörtlich belegt aus den Häufigen Fragen"
+   ]
+  },
+  {
+   "echt": true,
+   "unter": "Echte Antwort des Chatbots auf gernbei.de, 10.12.2026, gekürzt.",
+   "geraet": "rechner",
+   "icon": "blase",
+   "art": "Besucher, am Rechner",
+   "zettel": false,
+   "text": "Was kostet Gernbei fürs Handwerk?",
+   "haken": [
+    "99 EUR je Zugang im Monat, dazu rund 42 EUR an Anthropic",
+    "Quelle: Leistungen und Preise, Gernbei fürs Handwerk",
+    "Jede Angabe steht so auf der Website"
    ]
   },
   {
