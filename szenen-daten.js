@@ -285,6 +285,8 @@ window.SZENEN_DATEN = {
   ]
  },
  "chatbot": [
+  // 10.12.2026: Szene "Was kostet Gernbei fürs Handwerk?" herausgenommen, die Antwort vom 07.11.
+  // (Preis im Gespräch) widerspricht dem Preis seit 03.12.2026; neuer Lauf des Chatbots steht aus.
   {
    "echt": true,
    "unter": "Echte Antwort des Chatbots auf gernbei.de, 07.11.2026, gekürzt.",
@@ -297,20 +299,6 @@ window.SZENEN_DATEN = {
     "Läuft im Browser, am Rechner oder am Handy",
     "Quelle: Häufige Fragen und Startseite",
     "Wörtlich belegt aus den Häufigen Fragen"
-   ]
-  },
-  {
-   "echt": true,
-   "unter": "Echte Antwort des Chatbots auf gernbei.de, 07.11.2026, gekürzt.",
-   "geraet": "rechner",
-   "icon": "blase",
-   "art": "Besucher, am Rechner",
-   "zettel": false,
-   "text": "Was kostet Gernbei fürs Handwerk?",
-   "haken": [
-    "Den Preis nennt Kurt König im Gespräch, passend zum Betrieb",
-    "Quelle: Gernbei fürs Handwerk und Häufige Fragen",
-    "Jede Angabe steht so auf der Website"
    ]
   },
   {
@@ -467,3 +455,87 @@ window.SZENEN_DATEN = {
   }
  ]
 };
+
+// Teil 0, Einstieg ueber die Aufgabe (Ausarbeitung Website-Fuehrung 10.12.2026). Neue Szenen aus echten Laeufen auf
+// mithand-t1, Stand 154: werkstatt-20261210-1406 (Handwerk) und -1407 (Verein); Beleg aus werkstatt-20261126-0007.
+// Die uebrigen Szenen sind dieselben Objekte wie auf den anderen Buehnen, nur zusammengestellt.
+(function () {
+  var D = window.SZENEN_DATEN, H = D.handwerk, L = D.dienstleister.szenen, G = D.gedaechtnis;
+  function als(s, knopf) { var o = {}; for (var k in s) o[k] = s[k]; o.knopf = knopf; return o; }
+  var verein1 = {
+    "echt": true, "geraet": "handy", "icon": "mikro", "art": "Vereinsvorstand, abends am Handy, gesprochen",
+    "unter": "Erfundener Verein, echte Antwort, gekürzt.", "zettel": false, "dauer": "in unter 1 Minute",
+    "text": "antworte frau keller probetraining donnerstag um achtzehn uhr passt sportsachen und eine flasche wasser mitbringen die erste stunde kostet nichts",
+    "haken": ["Antwort an Frau Keller als Entwurf",
+              "Donnerstag 18 Uhr, Sportsachen und Wasser, die erste Stunde kostenlos",
+              "Bitte prüfen: heute ist Donnerstag, heute Abend gemeint?"],
+    "knopf": "Verein: Probetraining"
+  };
+  var verein2 = {
+    "echt": true, "geraet": "handy", "icon": "mikro", "art": "nächste Anfrage, gesprochen",
+    "unter": "Erfundener Verein, echte Antwort, gekürzt. Vorher einmal gesagt: kürzer, per Du, Sportliche Grüße.",
+    "zettel": false, "dauer": "in unter 1 Minute",
+    "text": "antworte herrn yilmaz sein sohn kann ab januar in die anfängergruppe montags und mittwochs siebzehn uhr anmeldung liegt in der halle",
+    "haken": ["Antwort an Herrn Yilmaz als Entwurf",
+              "Im Ton wie bei Frau Keller: per Du, Sportliche Grüße",
+              "Fehlt noch: der Vorname des Sohns"],
+    "knopf": "In Ihrem Ton"
+  };
+  var sattler = {
+    "echt": true, "geraet": "handy", "icon": "mikro", "art": "am Handy, gesprochen, im Transporter",
+    "zettel": false, "dauer": "in unter 1 Minute",
+    "text": "antworte herrn sattler wir kommen dienstag ab acht der zählerschrank ist bestellt wenn der keller zu ist soll er den schlüssel beim nachbarn lassen",
+    "haken": ["Antwort an Herrn Sattler als Entwurf",
+              "Dienstag ab 8 Uhr, Zählerschrank bestellt, Schlüssel beim Nachbarn",
+              "Bitte prüfen: Dienstag als 15.12. gelesen"],
+    "knopf": "Handwerk: Terminzusage"
+  };
+  var erinnerung = {
+    "echt": true, "geraet": "rechner", "icon": "tasten", "art": "am Rechner, getippt",
+    "zettel": false, "dauer": "in unter 1 Minute",
+    "text": "Zahlungserinnerung an Familie Dörfler, Lindenweg 5, Musterstadt: Rechnung 2026-041 über 1.840 Euro vom 12.11. ist noch offen. Freundlich, ohne Gebühr, Zahlung bis 18.12.",
+    "haken": ["Zahlungserinnerung an Familie Dörfler als Brief entworfen",
+              "Rechnung 2026-041, 1.840 Euro, Zahlung bis 18.12.2026",
+              "Fehlt noch: Ihre Anschrift im Briefkopf"],
+    "knopf": "Zahlungserinnerung"
+  };
+  var beleg = {
+    "echt": true, "geraet": "handy", "icon": "foto", "art": "am Handy, Foto vom Kassenbon",
+    "zettel": true, "dauer": "in unter 1 Minute",
+    "text": "Leg diesen Beleg ab: bon-baumarkt.jpg",
+    "haken": ["Durchsuchbares PDF unter Dokumente abgelegt",
+              "Baumarkt Musterstadt, 24.11.2026, 148,94 €",
+              "Bitte prüfen: die Zahlen sind vom Foto gelesen"],
+    "knopf": "Beleg vom Foto"
+  };
+  var monat = {
+    "echt": true, "geraet": "rechner", "icon": "tasten", "art": "am Rechner, Monatsende",
+    "zettel": false, "dauer": "in unter 1 Minute",
+    "text": "Was hat mich der November gekostet und was kam rein? Hier ist mein Kontoauszug: konto-november.csv",
+    "haken": ["Reingekommen 8.735,00 €, rausgegangen 8.996,39 €",
+              "Größter Block die Löhne mit 57 %, danach das Material mit 22 %",
+              "Steuern und Abgaben fehlen im Auszug, der Fehlbetrag ist nicht der Gewinn"],
+    "knopf": "Kosten und Einnahmen"
+  };
+  var S = [
+    verein1, verein2, sattler,                                                      // 0 1 2
+    als(H[0], "Regiebericht vom Zettel"), als(L[8], "Befund vom Ortstermin"), als(L[2], "Statusbericht"), // 3 4 5
+    als(H[1], "Angebot wie beim letzten Mal"), als(L[0], "Angebot Wertermittlung"),  // 6 7
+    als(H[3], "Nachfassen"), erinnerung, als(L[1], "Zusagen der Woche"),             // 8 9 10
+    als(H[2], "Google-Beitrag, gesprochen"), als(L[5], "LinkedIn-Beitrag"),         // 11 12
+    als(L[4], "Stand einer Sache"), als(G[3], "Vertrag wiederfinden"), als(G[1], "Warum so entschieden?"), // 13 14 15
+    beleg, monat                                                                    // 16 17
+  ];
+  D.aufgaben = {
+    "berufe": [
+      { "name": "Die Mail, die seit Tagen liegt", "szenen": [0, 1, 2], "wem": "Vereinsvorstände, Handwerker, Makler, Berater", "probe": "dienstleister" },
+      { "name": "Der Bericht, den keiner schreiben will", "szenen": [3, 4, 5], "wem": "Handwerker, Sachverständige, Projektleitung", "probe": "handwerk" },
+      { "name": "Das Angebot am Küchentisch", "szenen": [6, 7], "wem": "Handwerker, Makler, Berater", "probe": "handwerk" },
+      { "name": "Nachfassen, ohne daran zu denken", "szenen": [8, 9, 10], "wem": "Handwerker, Makler, Selbständige", "probe": "handwerk" },
+      { "name": "Der Beitrag, für den nie Zeit ist", "szenen": [11, 12], "wem": "Handwerker, Makler, Selbständige", "probe": "dienstleister" },
+      { "name": "Wo war das nochmal?", "szenen": [13, 14, 15], "wem": "Makler, Büros mit Team", "probe": "firmengedaechtnis" },
+      { "name": "Der Belegstapel am Monatsende", "szenen": [16, 17], "wem": "Handwerker, Selbständige, kleine Büros", "probe": "handwerk" }
+    ],
+    "szenen": S
+  };
+})();

@@ -25,13 +25,24 @@
 
 <nav class="nav"><div class="wrap">
   <a class="logo" href="index.html"><span class="gb">Gern<b>bei</b></span></a>
+  <!-- baustein menue: Quelle Bausteine/menue.html neben dem Repo, hier nicht von Hand ändern -->
   <ul>
-    <li><a href="index.html#produkte" class="aktuell">Produkte</a></li>
+    <li><a href="index.html#aufgaben">Was Gernbei erledigt</a></li>
+    <li class="fuer"><details><summary class="aktuell">Für wen?</summary><div class="fuer-liste">
+      <a href="handwerk.html"><b>Fürs Handwerk</b><small>Handwerksbetrieb</small></a>
+      <a href="dienstleister.html"><b>Für Dienstleister</b><small>Selbständig im Büro</small></a>
+      <a href="firmengedaechtnis.html" class="aktuell" aria-current="page"><b>Firmengedächtnis</b><small>Büro mit Team</small></a>
+      <p>Für Ihre Kunden</p>
+      <a href="chatbot.html"><b>Website-Chatbot</b><small>antwortet auf Ihrer Website</small></a>
+      <a href="telefon.html"><b>KI-Telefonassistent</b><small>im Probebetrieb</small></a>
+    </div></details></li>
+    <li><a href="ausprobieren.html">Ausprobieren</a></li>
     <li><a href="leistungen.html">Preise</a></li>
-    <li><a href="index.html#ueber">Über mich</a></li>
     <li><a href="fragen.html">Fragen</a></li>
+    <li><a href="index.html#ueber">Über mich</a></li>
   </ul>
-  <a class="knopf" href="#anfrage">Kurz anfragen</a>
+  <!-- /baustein menue -->
+  <a class="knopf" href="#anfrage" data-anliegen="gespraech" data-fuer="Firmengedaechtnis">Gespräch vereinbaren</a>
 </div></nav>
 
 <header class="hero mit-szene" id="top"><div class="wrap"><div class="raster">
@@ -40,7 +51,8 @@
     <h1>Das meiste, was Ihr Büro weiß, steckt in Köpfen.</h1>
     <p class="hand">Wer wusste das noch? Jetzt alle.</p>
     <p class="lead dunkler">Gernbei Firmengedächtnis bereitet für jede Person Angebote, Protokolle und Antworten vor. Dazu kommen geteilte Unterlagen, gemeinsame Absprachen und Antworten aus dem Wissen Ihres Büros, jede mit Quelle. Am Rechner und am Handy.</p>
-    <div class="knoepfe"><a class="knopf" href="#kontakt">Einstieg besprechen</a><a class="knopf hell" href="#preis">Was es kostet</a></div>
+    <div class="knoepfe"><a class="knopf" href="ausprobieren.html?p=firmengedaechtnis">Ausprobieren</a><a class="knopf hell" href="#anfrage" data-anliegen="gespraech" data-fuer="Firmengedaechtnis">Gespräch vereinbaren</a></div>
+    <p class="knopf-zeile">Ausprobieren öffnet Gernbei zum Anklicken, ohne Anmeldung.</p>
     <p class="szene-sorglos"><svg viewBox="0 0 24 24"><path d="M7 18h10.5a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z" stroke-linejoin="round"/></svg>Läuft bei Amazon. Browser öffnen, loslegen.</p>
     <div class="vorteile"><span><a href="#daten">Ihre Daten liegen in der EU</a></span><span>Abgelegtes wiederfinden</span><span>persönlich eingerichtet aus Würzburg</span></div>
   </div>
@@ -311,7 +323,7 @@
     </div>
   </details>
   <p class="tafel-zeile">Was das Suchen und ein Abgang Ihr Büro kosten, rechnen Sie in unter einer Minute aus. <a href="rechner.html" style="color:var(--tinte)">Ihre Zahl →</a></p>
-  <div class="knoepfe"><a class="knopf" href="#kontakt">Einstieg besprechen</a></div>
+  <div class="knoepfe"><a class="knopf" href="#anfrage" data-anliegen="gespraech" data-fuer="Firmengedaechtnis">Gespräch vereinbaren</a></div>
   <p class="knopf-satz">Das Gespräch ist unverbindlich. Ich sage Ihnen ehrlich, ob es passt.</p>
 </div></section>
 
@@ -342,7 +354,7 @@
   <div class="preis einzeln">
     <div>
       <small>Dazu gehört immer</small>
-      <a class="knopf" href="#kontakt">Preis anfragen</a>
+      <a class="knopf" href="#anfrage" data-anliegen="preis" data-fuer="Firmengedaechtnis">Preis anfragen</a>
     </div>
     <div>
       <ul>
@@ -358,7 +370,7 @@
     <p>Ihr Angebot nennt alles einzeln: den Betrag im Monat, die Einrichtung, wo eine anfällt, und das Claude-Team. So sehen Sie die ganzen Kosten, bevor Sie zusagen.</p>
   </div>
   <!-- /baustein preis -->
-  <div class="knoepfe"><a class="knopf" href="#kontakt">Gespräch mit Kurt</a></div>
+  <div class="knoepfe"><a class="knopf" href="#anfrage" data-anliegen="gespraech" data-fuer="Firmengedaechtnis">Gespräch vereinbaren</a></div>
   <p class="knopf-satz">Welcher Weg zu Ihrem Büro passt, klären wir in einem Gespräch. Wenn Sie sich dafür entscheiden, richte ich danach die ersten Zugänge ein.</p>
   <p class="knopf-satz leise">Angebot nur für Unternehmer.</p>
   <p class="preis-fuss">Die Einrichtung je Arbeitsplatz kommt einmalig dazu, den Betrag nennt das Angebot.</p>
@@ -383,6 +395,16 @@
   </details>
 </div></section>
 
+  <!-- baustein schritt: Quelle Bausteine/schritt.html neben dem Repo, hier nicht von Hand ändern -->
+  <section class="naechster"><div class="wrap">
+    <p class="ueber">Ihr nächster Schritt</p>
+    <ul class="n-knoepfe">
+      <li><a class="knopf hell" href="ausprobieren.html?p=firmengedaechtnis">Ausprobieren</a><span>Öffnet Gernbei zum Anklicken, ohne Anmeldung.</span></li>
+      <li><a class="knopf hell" href="#anfrage" data-anliegen="preis" data-fuer="Firmengedaechtnis">Preis anfragen</a><span>Ich nenne Ihnen den Preis passend zu Ihrer Firma, meist am selben Werktag.</span></li>
+      <li><a class="knopf" href="#anfrage" data-anliegen="gespraech" data-fuer="Firmengedaechtnis">Gespräch vereinbaren</a><span>Sie schreiben zwei Zeilen, ich melde mich meist am selben Werktag. Unverbindlich.</span></li>
+    </ul>
+  </div></section>
+  <!-- /baustein schritt -->
 <section class="kontakt" id="kontakt"><div class="wrap">
   <div class="raster">
     <div>
@@ -442,5 +464,6 @@ addEventListener("message", function(e){ if (!e.data || !e.data.buehneHoehe) ret
   Array.prototype.forEach.call(document.querySelectorAll("iframe.buehne-ein"), function(f){ if (f.contentWindow === e.source) f.style.height = Math.ceil(e.data.buehneHoehe) + "px"; }); });
 </script>
 <script src="anfrage.js" defer></script>
+<script src="menue.js" defer></script>
 </body>
 </html>

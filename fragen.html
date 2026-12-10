@@ -24,13 +24,24 @@
 
 <nav class="nav"><div class="wrap">
   <a class="logo" href="index.html"><span class="gb">Gern<b>bei</b></span></a>
+  <!-- baustein menue: Quelle Bausteine/menue.html neben dem Repo, hier nicht von Hand ändern -->
   <ul>
-    <li><a href="index.html#produkte">Produkte</a></li>
+    <li><a href="index.html#aufgaben">Was Gernbei erledigt</a></li>
+    <li class="fuer"><details><summary>Für wen?</summary><div class="fuer-liste">
+      <a href="handwerk.html"><b>Fürs Handwerk</b><small>Handwerksbetrieb</small></a>
+      <a href="dienstleister.html"><b>Für Dienstleister</b><small>Selbständig im Büro</small></a>
+      <a href="firmengedaechtnis.html"><b>Firmengedächtnis</b><small>Büro mit Team</small></a>
+      <p>Für Ihre Kunden</p>
+      <a href="chatbot.html"><b>Website-Chatbot</b><small>antwortet auf Ihrer Website</small></a>
+      <a href="telefon.html"><b>KI-Telefonassistent</b><small>im Probebetrieb</small></a>
+    </div></details></li>
+    <li><a href="ausprobieren.html">Ausprobieren</a></li>
     <li><a href="leistungen.html">Preise</a></li>
+    <li><a href="fragen.html" class="aktuell" aria-current="page">Fragen</a></li>
     <li><a href="index.html#ueber">Über mich</a></li>
-    <li><a href="fragen.html" class="aktuell">Fragen</a></li>
   </ul>
-  <a class="knopf" href="index.html#kontakt">Gespräch vereinbaren</a>
+  <!-- /baustein menue -->
+  <a class="knopf" href="index.html?anliegen=gespraech#anfrage">Gespräch vereinbaren</a>
 </div></nav>
 
 <header class="hero mitte" id="top">
@@ -160,11 +171,21 @@ Regeln:
     </ol>
   </div></details>
 
-  <div class="knoepfe" style="margin-top:48px"><a class="knopf" href="index.html#kontakt">Gespräch vereinbaren</a><a class="knopf hell" href="index.html#kontakt">Preis anfragen</a></div>
+  <div class="knoepfe" style="margin-top:48px"><a class="knopf" href="index.html?anliegen=gespraech#anfrage">Gespräch vereinbaren</a><a class="knopf hell" href="leistungen.html#abo">Preise ansehen</a></div>
   <p class="knopf-satz leise">Ihre Frage fehlt? Schreiben Sie an <a href="mailto:hallo@gernbei.de">hallo@gernbei.de</a>.</p>
 
 </div></section>
 
+  <!-- baustein schritt: Quelle Bausteine/schritt.html neben dem Repo, hier nicht von Hand ändern -->
+  <section class="naechster"><div class="wrap">
+    <p class="ueber">Ihr nächster Schritt</p>
+    <ul class="n-knoepfe">
+      <li><a class="knopf hell" href="ausprobieren.html">Ausprobieren</a><span>Öffnet Gernbei zum Anklicken, ohne Anmeldung.</span></li>
+      <li><a class="knopf hell" href="leistungen.html#abo">Preise ansehen</a><span>Alle Beträge auf einer Seite.</span></li>
+      <li><a class="knopf" href="index.html?anliegen=gespraech#anfrage" data-anliegen="gespraech">Gespräch vereinbaren</a><span>Sie schreiben zwei Zeilen, ich melde mich meist am selben Werktag. Unverbindlich.</span></li>
+    </ul>
+  </div></section>
+  <!-- /baustein schritt -->
 <footer class="fuss"><div class="wrap">
   <div class="plankopf">
     <div><small>Planverfasser</small>Kurt König · <span class="gb">Gern<b>bei</b></span><span class="slogan-fuss">KI? Gern dabei.</span></div>
@@ -185,5 +206,6 @@ document.getElementById('kopieren').addEventListener('click', function () {
 });
 </script>
 <script src="fenster.js" data-dienst="https://m2.ki-kurt.de" data-name="Fragen an Gernbei" data-untertitel="Digitaler Assistent, eine KI" data-telefon="0931 45321005" data-mail="hallo@gernbei.de" data-antwortzeit="Ein Mensch antwortet am nächsten Werktag." data-themen="Was kann Gernbei für mich tun?|Welches Angebot passt zu mir?|Wo liegen meine Daten?|Wie fange ich an?" defer></script>
+<script src="menue.js" defer></script>
 </body>
 </html>

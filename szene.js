@@ -83,8 +83,17 @@
       });
     }
 
+    // Teil 0 (10.12.2026): je Aufgabe die Zeile "Hilft schon" und das Ziel des Knopfs Ausprobieren
+    function zusatz(beruf) {
+      var wem = document.getElementById(wurzel.getAttribute("data-wem") || "");
+      if (wem) wem.textContent = beruf.wem || "";
+      var probe = document.getElementById(wurzel.getAttribute("data-probe") || "");
+      if (probe && beruf.probe) probe.setAttribute("href", "ausprobieren.html?p=" + beruf.probe);
+    }
+
     function berufWaehlen(b, sofort) {
       var beruf = BERUFE[b];
+      zusatz(beruf);
       folge = beruf.szenen;
       berufKnoepfe.forEach(function (k, i) { k.setAttribute("aria-pressed", i === b ? "true" : "false"); });
       wahl.innerHTML = folge.map(function (n) {
@@ -99,10 +108,16 @@
 
     if (BERUFE) {
       berufKnoepfe.forEach(function (k, i) {
-        k.addEventListener("click", function () { automatisch = !ruhig; gestartet = true; berufWaehlen(i, ruhig); });
+        k.addEventListener("click", function () {
+          automatisch = !ruhig; gestartet = true; berufWaehlen(i, ruhig);
+          // Am Handy steht die Buehne ueber den Knoepfen: nach der Wahl wieder ins Bild holen (10.12.2026)
+          var o = wurzel.getBoundingClientRect().top;
+          if (o < 0 || o > window.innerHeight * 0.6) wurzel.scrollIntoView({ block: "start", behavior: ruhig ? "auto" : "smooth" });
+        });
       });
       // Vorwahl ohne Bewegung, damit Knoepfe und Band zum ersten Beruf passen
       folge = BERUFE[0].szenen;
+      zusatz(BERUFE[0]);
     }
     knoepfeVerbinden();
     if (ruhig) return;

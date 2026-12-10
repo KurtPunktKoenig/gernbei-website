@@ -26,14 +26,24 @@
 
 <nav class="nav"><div class="wrap">
   <a class="logo" href="index.html"><span class="gb">Gern<b>bei</b></span></a>
+  <!-- baustein menue: Quelle Bausteine/menue.html neben dem Repo, hier nicht von Hand ändern -->
   <ul>
-    <li><a href="#faelle">Fälle</a></li>
-    <li><a href="#produkte">Produkte</a></li>
+    <li><a href="#aufgaben">Was Gernbei erledigt</a></li>
+    <li class="fuer"><details><summary>Für wen?</summary><div class="fuer-liste">
+      <a href="handwerk.html"><b>Fürs Handwerk</b><small>Handwerksbetrieb</small></a>
+      <a href="dienstleister.html"><b>Für Dienstleister</b><small>Selbständig im Büro</small></a>
+      <a href="firmengedaechtnis.html"><b>Firmengedächtnis</b><small>Büro mit Team</small></a>
+      <p>Für Ihre Kunden</p>
+      <a href="chatbot.html"><b>Website-Chatbot</b><small>antwortet auf Ihrer Website</small></a>
+      <a href="telefon.html"><b>KI-Telefonassistent</b><small>im Probebetrieb</small></a>
+    </div></details></li>
+    <li><a href="ausprobieren.html">Ausprobieren</a></li>
     <li><a href="leistungen.html">Preise</a></li>
-    <li><a href="#ueber">Über mich</a></li>
     <li><a href="fragen.html">Fragen</a></li>
+    <li><a href="#ueber">Über mich</a></li>
   </ul>
-  <a class="knopf" href="#anfrage">Kurz anfragen</a>
+  <!-- /baustein menue -->
+  <a class="knopf" href="#anfrage" data-anliegen="gespraech">Gespräch vereinbaren</a>
 </div></nav>
 
 <header class="hero mitte" id="top">
@@ -45,9 +55,56 @@
     <p class="slogan-antwort">KI? <span>Gern dabei.</span></p>
     <figure class="schaubild-kopf"><img src="bilder/gernbei-schaubild-so-arbeitet-gernbei.webp" width="1376" height="768" alt="So arbeitet Gernbei: 1 Ablegen, 2 Wiederfinden, 3 Fertig zum Abschicken"></figure>
     <div class="vorteile mitte"><span><a href="#daten">Ihre Daten liegen in der EU</a></span><span>monatlich kündbar</span><span>persönlich eingerichtet aus Würzburg</span></div>
-    <div class="knoepfe kopf-knoepfe"><a class="knopf" href="#anfrage">Kurz anfragen</a><a class="knopf hell" href="#faelle">Drei Fälle aus dem Alltag</a></div>
+    <div class="knoepfe kopf-knoepfe"><a class="knopf" href="#aufgaben">Was liegt bei Ihnen auf dem Tisch?</a><a class="knopf hell" href="#faelle">Drei Fälle aus dem Alltag</a></div>
   </div>
 </header>
+
+<!-- aufgaben, Entwurf 10.12.2026 (Ausarbeitung Website-Fuehrung, Teil 0): Einstieg ueber die laestige Aufgabe.
+     Szenen aus szenen-daten.js, Abschnitt aufgaben; jede aus einem echten Lauf, gekuerzt, nichts hinzugefuegt. -->
+<section class="aufgaben" id="aufgaben"><div class="wrap">
+  <div class="aufg-raster">
+    <div class="aufg-links">
+      <p class="ueber">Was Gernbei erledigt</p>
+      <h2>Was liegt bei Ihnen gerade auf dem Tisch?</h2>
+      <p class="aufg-lead">Tippen Sie an, was Sie am liebsten los wären, und sehen Sie, wie es mit Gernbei läuft: Sie sagen einen Satz, Gernbei macht die Arbeit.</p>
+      <div class="szene-beruf aufg-wahl" id="aufg-wahl" role="group" aria-label="Aufgabe wählen">
+        <button type="button" aria-pressed="true">Die Mail, die seit Tagen liegt</button>
+        <button type="button" aria-pressed="false">Der Bericht, den keiner schreiben will</button>
+        <button type="button" aria-pressed="false">Das Angebot am Küchentisch</button>
+        <button type="button" aria-pressed="false">Nachfassen, ohne daran zu denken</button>
+        <button type="button" aria-pressed="false">Der Beitrag, für den nie Zeit ist</button>
+        <button type="button" aria-pressed="false">Wo war das nochmal?</button>
+        <button type="button" aria-pressed="false">Der Belegstapel am Monatsende</button>
+      </div>
+      <p class="aufg-wem">Hilft schon: <span id="aufg-wem">Vereinsvorstände, Handwerker, Makler, Berater</span></p>
+      <p class="aufg-immer">So bekommen Sie es ab jetzt immer.</p>
+      <div class="knoepfe"><a class="knopf" href="#anfrage" data-anliegen="gespraech">Gespräch vereinbaren</a><a class="knopf hell" id="aufg-probe" href="ausprobieren.html?p=dienstleister">Ausprobieren</a></div>
+      <p class="knopf-zeile">Bei Ihnen ist es anders? Gut so. Bringen Sie Ihren schwierigsten Fall mit, eine Mail oder einen Zettel, gern geschwärzt. Ich zeige Ihnen im Gespräch, was Gernbei daraus macht.</p>
+    </div>
+    <div class="szene" id="aufg-szene" data-szenen="aufgaben" data-beruf="aufg-wahl" data-wem="aufg-wem" data-probe="aufg-probe">
+      <div class="ger"><i class="taste l t1"></i><i class="taste l t2"></i><i class="taste l t3"></i><i class="taste r t4"></i><div class="ger-glas"><div class="handy szene-handy"><div class="ger-status" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 70 14" width="58" height="12"><g fill="#111"><rect x="0" y="9" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="8" rx="1"/><rect x="10" y="3" width="3" height="11" rx="1"/><rect x="15" y="0" width="3" height="14" rx="1"/><path d="M27 4.5a10 10 0 0 1 14 0l-1.6 1.7a7.6 7.6 0 0 0-10.8 0zM30.2 7.8a5.5 5.5 0 0 1 7.6 0L34 11.8z"/><rect x="45" y="1" width="22" height="12" rx="3.5" fill="none" stroke="#111" stroke-opacity=".4"/><rect x="47" y="3" width="16" height="8" rx="2"/><rect x="68" y="5" width="2" height="4" rx="1" opacity=".4"/></g></svg></div>
+        <p class="szene-kopf"><span class="gb">Gern<b>bei</b></span></p>
+        <div class="szene-flaeche" aria-live="polite">
+          <p class="szene-art"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span>Vereinsvorstand, abends am Handy, gesprochen</span></p>
+          <div class="szene-ich"><span class="szene-zettel" hidden></span><span class="szene-text">antworte frau keller probetraining donnerstag um achtzehn uhr passt sportsachen und eine flasche wasser mitbringen die erste stunde kostet nichts</span></div>
+          <p class="szene-denkt" hidden><i></i><i></i><i></i></p>
+          <ul class="szene-haken">
+            <li>Antwort an Frau Keller als Entwurf</li>
+            <li>Donnerstag 18 Uhr, Sportsachen und Wasser, die erste Stunde kostenlos</li>
+            <li class="fund">Bitte prüfen: heute ist Donnerstag, heute Abend gemeint?</li>
+          </ul>
+        </div>
+      </div></div></div>
+      <i class="szene-fuss" aria-hidden="true"></i>
+      <div class="szene-wahl" role="group" aria-label="Beispiel wählen">
+        <button type="button" aria-pressed="true">Verein: Probetraining</button>
+        <button type="button" aria-pressed="false">In Ihrem Ton</button>
+        <button type="button" aria-pressed="false">Handwerk: Terminzusage</button>
+      </div>
+      <p class="bildunter">Erfundener Verein, echte Antwort, gekürzt.</p>
+    </div>
+  </div>
+</div></section>
 
 <!-- drei-faelle, Stand 25.11.2026: drei Faelle gleich gewichtet, alle sichtbar, gleicher Aufbau.
      Je Fall: Schlagzeile, Bildgeschichte in vier Bildern (Problem, so einfach, Ergebnis, Gewinn), drei Ansagen mit Ergebnis,
@@ -197,7 +254,7 @@
       <p class="f-gewinn">Feierabend. Der Abend gehört wieder Ihnen.<small>Was hinausgeht, entscheiden Sie.</small></p>
       <div class="fall-weiter">
         <a class="knopf" href="handwerk.html">Gernbei fürs Handwerk →</a>
-        <a class="leise" href="ausprobieren.html?p=handwerk"><span>Selbst ausprobieren</span></a>
+        <a class="leise" href="ausprobieren.html?p=handwerk"><span>Ausprobieren</span></a>
         <a class="leise" href="blaetter/Gernbei-Handwerksbetrieb.pdf" data-blatt="handwerk"><span>Alles auf einem Blatt (PDF)</span></a>
       </div>
     </footer>
@@ -238,7 +295,7 @@
       <p class="f-gewinn">Kopf frei für Ihre Kunden.<small>Was hinausgeht, entscheiden Sie.</small></p>
       <div class="fall-weiter">
         <a class="knopf" href="dienstleister.html">Gernbei für Dienstleister →</a>
-        <a class="leise" href="ausprobieren.html?p=dienstleister"><span>Selbst ausprobieren</span></a>
+        <a class="leise" href="ausprobieren.html?p=dienstleister"><span>Ausprobieren</span></a>
         <a class="leise" href="blaetter/Gernbei-Selbstaendig-im-Buero.pdf" data-blatt="dienst"><span>Alles auf einem Blatt (PDF)</span></a>
       </div>
     </footer>
@@ -281,7 +338,7 @@
       <p class="f-gewinn">Peter geht in Rente. Sein Wissen bleibt.<small>Jede Antwort nennt ihre Quelle.</small></p>
       <div class="fall-weiter">
         <a class="knopf" href="firmengedaechtnis.html">Gernbei Firmengedächtnis →</a>
-        <a class="leise" href="ausprobieren.html?p=firmengedaechtnis"><span>Selbst ausprobieren</span></a>
+        <a class="leise" href="ausprobieren.html?p=firmengedaechtnis"><span>Ausprobieren</span></a>
         <a class="leise" href="blaetter/Gernbei-Buero-mit-Team.pdf" data-blatt="team"><span>Alles auf einem Blatt (PDF)</span></a>
       </div>
     </footer>
@@ -312,7 +369,8 @@
       <li><p class="es-wer">Sie, ich bin dabei</p><b>Der erste Tag, mit Grundkurs.</b><p>Am Ende des Grundkurses liegt Ihre erste eigene Arbeit fertig vor. Hakt etwas, helfe ich.</p></li>
     </ol>
     <p class="e-zusatz">Für ein ganzes Team: mit einem Arbeitsplatz anfangen und Schritt für Schritt erweitern, oder gleich das ganze Haus. <a href="firmengedaechtnis.html#wege">Die zwei Wege →</a></p>
-    <div class="e-knoepfe"><a class="knopf" href="#anfrage">Kurz anfragen</a><a class="knopf hell" href="ausprobieren.html?p=handwerk">Selbst ausprobieren</a></div>
+    <div class="e-knoepfe"><a class="knopf" href="#anfrage" data-anliegen="gespraech">Gespräch vereinbaren</a><a class="knopf hell" href="ausprobieren.html">Ausprobieren</a></div>
+    <p class="knopf-zeile">Sie schreiben zwei Zeilen, ich melde mich meist am selben Werktag. Unverbindlich.</p>
   </div>
 
   <div class="kurzfragen" id="kurzfragen">
@@ -341,7 +399,7 @@
 <section class="grau-bg" id="preis" style="padding:44px 0"><div class="wrap">
   <p class="ueber">Der Preis</p>
   <p class="lead" style="max-width:52rem"><b>Fürs Handwerk und für Dienstleister: 99 EUR je Zugang im Monat.</b> Dazu Ihr eigenes Claude-Team bei Anthropic, dem Hersteller der KI. Einrichtung, Grundkurs und Hilfe sind enthalten. Den Preis fürs Firmengedächtnis nenne ich Ihnen im Gespräch, passend zu Ihrer Firma. Monatlich zum Monatsende kündbar.</p>
-  <p style="margin-top:16px"><a class="knopf" href="leistungen.html">Alle Preise ansehen</a></p>
+  <p style="margin-top:16px"><a class="knopf" href="leistungen.html">Preise ansehen</a></p>
   <p class="preis-fuss">Angebot nur für Unternehmer.</p>
 </div></section>
 
@@ -420,6 +478,9 @@ document.addEventListener("click", function (e) {
 });
 </script>
 <script src="fenster.js" data-dienst="https://m2.ki-kurt.de" data-name="Fragen an Gernbei" data-untertitel="Digitaler Assistent, eine KI" data-telefon="0931 45321005" data-mail="hallo@gernbei.de" data-antwortzeit="Ein Mensch antwortet am nächsten Werktag." data-themen="Was kann Gernbei für mich tun?|Welches Angebot passt zu mir?|Wo liegen meine Daten?|Wie fange ich an?" defer></script>
+<script src="szenen-daten.js" defer></script>
+<script src="szene.js" defer></script>
 <script src="anfrage.js" defer></script>
+<script src="menue.js" defer></script>
 </body>
 </html>

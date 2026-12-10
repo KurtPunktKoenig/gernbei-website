@@ -63,13 +63,24 @@
 
 <nav class="nav"><div class="wrap">
   <a class="logo" href="index.html"><span class="gb">Gern<b>bei</b></span></a>
+  <!-- baustein menue: Quelle Bausteine/menue.html neben dem Repo, hier nicht von Hand ändern -->
   <ul>
-    <li><a href="index.html#produkte">Produkte</a></li>
+    <li><a href="index.html#aufgaben">Was Gernbei erledigt</a></li>
+    <li class="fuer"><details><summary>Für wen?</summary><div class="fuer-liste">
+      <a href="handwerk.html"><b>Fürs Handwerk</b><small>Handwerksbetrieb</small></a>
+      <a href="dienstleister.html"><b>Für Dienstleister</b><small>Selbständig im Büro</small></a>
+      <a href="firmengedaechtnis.html"><b>Firmengedächtnis</b><small>Büro mit Team</small></a>
+      <p>Für Ihre Kunden</p>
+      <a href="chatbot.html"><b>Website-Chatbot</b><small>antwortet auf Ihrer Website</small></a>
+      <a href="telefon.html"><b>KI-Telefonassistent</b><small>im Probebetrieb</small></a>
+    </div></details></li>
+    <li><a href="ausprobieren.html">Ausprobieren</a></li>
     <li><a href="leistungen.html">Preise</a></li>
-    <li><a href="index.html#ueber">Über mich</a></li>
     <li><a href="fragen.html">Fragen</a></li>
+    <li><a href="index.html#ueber">Über mich</a></li>
   </ul>
-  <a class="knopf" href="index.html#kontakt">Gespräch vereinbaren</a>
+  <!-- /baustein menue -->
+  <a class="knopf" href="index.html?anliegen=gespraech#anfrage">Gespräch vereinbaren</a>
 </div></nav>
 
 <section class="rechner-kopf"><div class="wrap">
@@ -137,11 +148,21 @@
     <p class="zitat">"Diese Zahl lässt sich absichern. Je früher, desto leichter."</p>
     <h2>Wollen Sie sehen, wie diese Zahl kleiner wird?</h2>
     <p>Zwanzig Minuten am Telefon. Ich schaue mir an, wo bei Ihnen das meiste Wissen hängt, und sage Ihnen ehrlich, ob sich etwas lohnt. Auch wenn die Antwort nein ist.</p>
-    <a class="knopf" href="index.html#kontakt">Gespräch vereinbaren</a>
+    <a class="knopf" href="index.html?anliegen=gespraech#anfrage">Gespräch vereinbaren</a>
     <p class="alt">Lieber direkt: <a href="mailto:hallo@gernbei.de">hallo@gernbei.de</a> &middot; <a href="tel:+4993145321005">0931 45321005</a></p>
   </div>
 </div></section>
 
+  <!-- baustein schritt: Quelle Bausteine/schritt.html neben dem Repo, hier nicht von Hand ändern -->
+  <section class="naechster"><div class="wrap">
+    <p class="ueber">Ihr nächster Schritt</p>
+    <ul class="n-knoepfe">
+      <li><a class="knopf hell" href="ausprobieren.html">Ausprobieren</a><span>Öffnet Gernbei zum Anklicken, ohne Anmeldung.</span></li>
+      <li><a class="knopf hell" href="leistungen.html#abo">Preise ansehen</a><span>Alle Beträge auf einer Seite.</span></li>
+      <li><a class="knopf" href="index.html?anliegen=gespraech#anfrage" data-anliegen="gespraech">Gespräch vereinbaren</a><span>Sie schreiben zwei Zeilen, ich melde mich meist am selben Werktag. Unverbindlich.</span></li>
+    </ul>
+  </div></section>
+  <!-- /baustein schritt -->
 <footer class="fuss"><div class="wrap">
   <div class="plankopf">
     <div><small>Planverfasser</small>Kurt König · <span class="gb">Gern<b>bei</b></span><span class="slogan-fuss">KI? Gern dabei.</span></div>
@@ -240,5 +261,6 @@
     });
   });
 </script>
+<script src="menue.js" defer></script>
 </body>
 </html>

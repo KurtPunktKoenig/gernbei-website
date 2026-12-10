@@ -38,13 +38,24 @@
 
 <nav class="nav"><div class="wrap">
   <a class="logo" href="index.html"><span class="gb">Gern<b>bei</b></span></a>
+  <!-- baustein menue: Quelle Bausteine/menue.html neben dem Repo, hier nicht von Hand ändern -->
   <ul>
-    <li><a href="index.html#produkte">Produkte</a></li>
-    <li><a href="leistungen.html">Preise</a></li>
-    <li><a href="index.html#ueber">Über mich</a></li>
+    <li><a href="index.html#aufgaben">Was Gernbei erledigt</a></li>
+    <li class="fuer"><details><summary>Für wen?</summary><div class="fuer-liste">
+      <a href="handwerk.html"><b>Fürs Handwerk</b><small>Handwerksbetrieb</small></a>
+      <a href="dienstleister.html"><b>Für Dienstleister</b><small>Selbständig im Büro</small></a>
+      <a href="firmengedaechtnis.html"><b>Firmengedächtnis</b><small>Büro mit Team</small></a>
+      <p>Für Ihre Kunden</p>
+      <a href="chatbot.html"><b>Website-Chatbot</b><small>antwortet auf Ihrer Website</small></a>
+      <a href="telefon.html"><b>KI-Telefonassistent</b><small>im Probebetrieb</small></a>
+    </div></details></li>
+    <li><a href="ausprobieren.html">Ausprobieren</a></li>
+    <li><a href="leistungen.html" class="aktuell" aria-current="page">Preise</a></li>
     <li><a href="fragen.html">Fragen</a></li>
+    <li><a href="index.html#ueber">Über mich</a></li>
   </ul>
-  <a class="knopf" href="index.html#kontakt">Gespräch vereinbaren</a>
+  <!-- /baustein menue -->
+  <a class="knopf" href="index.html?anliegen=gespraech#anfrage">Gespräch vereinbaren</a>
 </div></nav>
 
 <header class="hero mitte" id="top">
@@ -146,7 +157,8 @@
 <section class="grau-bg" id="schluss"><div class="wrap">
   <p>Ich arbeite persönlich aus Würzburg. Ihre Unterlagen liegen auf Ihrem eigenen Rechner bei Amazon in Stockholm. Die KI arbeitet über Ihr Claude Team bei Anthropic, dabei können Ihre Texte in den USA verarbeitet werden. Amazon und Anthropic sind amerikanische Unternehmen. <a href="index.html#daten">Wo liegen meine Daten?</a></p>
   <p style="margin-top:12px">Rechnung von Gernbei, auf Rechnung oder per Lastschrift. Das Claude Team rechnet Anthropic direkt mit Ihnen ab. Ändert Anthropic seinen Preis, ändert sich nur die Zeile <i>Dazu</i>. Angebot nur für Unternehmer.</p>
-  <div class="knoepfe" style="margin-top:24px"><a class="knopf" href="index.html#kontakt">Zur Einführung anmelden</a><a class="knopf hell" href="index.html#kontakt">Zum Inhaber-Termin anmelden</a><a class="knopf hell" href="index.html#kontakt">Direkt bestellen</a></div>
+  <div class="knoepfe" style="margin-top:24px"><a class="knopf" href="index.html?anliegen=einfuehrung#anfrage">Zur Einführung anmelden</a><a class="knopf hell" href="index.html?anliegen=inhaber&amp;fuer=Firmengedaechtnis#anfrage">Zum Inhaber-Termin anmelden</a></div>
+  <p class="knopf-zeile">Sie schreiben zwei Zeilen, ich schicke Ihnen Termin und Anmeldelink per Mail, meist am selben Werktag.</p>
   <div class="stempel-zeile"><img src="bilder/stempel-mit-gernbei-gemacht.svg" alt="Alles, was Sie hier sehen: mit Gernbei gemacht"><span>Diese Seite ist mit Gernbei gemacht.</span></div>
 </div></section>
 
@@ -161,5 +173,6 @@
 </div></footer>
 
 <script src="fenster.js" data-dienst="https://m2.ki-kurt.de" data-name="Fragen an Gernbei" data-untertitel="Digitaler Assistent, eine KI" data-telefon="0931 45321005" data-mail="hallo@gernbei.de" data-antwortzeit="Ein Mensch antwortet am nächsten Werktag." data-themen="Was kann Gernbei für mich tun?|Welches Angebot passt zu mir?|Wo liegen meine Daten?|Wie fange ich an?" defer></script>
+<script src="menue.js" defer></script>
 </body>
 </html>
