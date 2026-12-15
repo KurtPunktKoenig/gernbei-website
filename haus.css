@@ -17,7 +17,6 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-@media(max-width:1120px){html{scroll-padding-top:120px}}
 body{background:var(--papier);color:var(--tinte);font-family:var(--text);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 img{max-width:100%;height:auto;display:block}
@@ -59,8 +58,26 @@ section{padding:104px 0}
 .nav ul a:hover{color:var(--tinte)}
 .nav ul a.aktuell{color:var(--tinte);font-weight:600}
 .nav .knopf{padding:8px 16px;font-size:14px;white-space:nowrap}
-/* Am Handy steht das Menue als zweite Zeile zum Wischen, statt zu verschwinden (Kurt 31.10.2026, Handytest) */
-@media(max-width:1120px){.nav .wrap{flex-wrap:wrap;height:auto;padding-top:10px;row-gap:2px}.nav ul{order:3;width:100%;overflow-x:auto;white-space:nowrap;gap:18px;padding:0;scrollbar-width:none;-webkit-overflow-scrolling:touch}.nav ul::-webkit-scrollbar{display:none}.nav ul a{display:inline-block;padding:13px 0}.nav .knopf{min-height:44px}}
+/* Am Handy oeffnet ein Knopf das Menue (Entwurf 15.12.2026, loest die Zeile zum Wischen vom 31.10.2026 ab). Ohne Skript bleibt die Zeile. */
+.menue-knopf{display:none}
+@media(max-width:1120px){.nav .knopf{min-height:44px}.nav ul a{display:inline-block;padding:13px 0}}
+@media(max-width:720px){
+.nav .wrap{height:64px;gap:8px}
+.nav .logo{margin-right:auto}
+.nav .knopf{order:2;padding:8px 13px;font-size:13.5px}
+.menue-knopf{order:3;display:inline-flex;align-items:center;flex-direction:column;justify-content:center;gap:6px;width:44px;min-height:48px;padding:0;margin-right:-6px;background:none;border:0;color:var(--tinte);font:500 12px/1 var(--text);cursor:pointer}
+.menue-knopf i{position:relative;width:20px;height:13px;border-top:2px solid currentColor;border-bottom:2px solid currentColor}
+.menue-knopf i::after{content:"";position:absolute;left:0;right:0;top:3px;height:2px;background:currentColor}
+.nav.offen .menue-knopf i{border-color:transparent}
+.nav.offen .menue-knopf i::before,.nav.offen .menue-knopf i::after{content:"";position:absolute;left:0;right:0;top:3px;height:2px;background:currentColor;transform:rotate(45deg)}
+.nav.offen .menue-knopf i::before{transform:rotate(-45deg)}
+.nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#fff;padding:4px 20px 16px;border-bottom:1px solid var(--haar);box-shadow:0 18px 30px -18px rgba(0,0,0,.35);max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;font-size:18px}
+.nav.offen ul{display:flex}
+.nav ul li+li{border-top:1px solid var(--haar)}
+.nav ul li>a{display:block;padding:15px 0}
+}
+@media(max-width:720px) and (scripting:none){.menue-knopf{display:none}.nav .wrap{flex-wrap:wrap;height:auto;padding-top:10px}.nav ul{order:3;display:flex;position:static;width:100%;box-shadow:none;padding:0}}
+@media(max-width:350px){.nav .wrap{gap:4px}.nav .logo{font-size:16px}.nav .knopf{padding:8px 10px;font-size:12.5px}}
 
 /* Hero */
 .hero{position:relative;padding:92px 0 72px;overflow:hidden}
@@ -222,6 +239,7 @@ form.anfrage .knopf:hover{background:#E8E8EA}
 .fuss .plankopf a{color:var(--tinte-2)}
 .fuss .credit{font-size:12px;color:var(--grau-2);margin-top:18px;max-width:48rem}
 @media(max-width:620px){.fuss .plankopf{grid-template-columns:1fr 1fr}.fuss .plankopf div:nth-child(2){border-right:0}.fuss .plankopf div:nth-child(-n+2){border-bottom:1px solid var(--haar)}}
+@media(max-width:620px){.fuss .plankopf div:nth-child(n+3){grid-column:1/-1;border-right:0}.fuss .plankopf div:nth-child(3){border-bottom:1px solid var(--haar)}}
 
 
 /* ---------- Tür braun ---------- */
@@ -458,6 +476,7 @@ ol.fragen b{font-family:var(--display);font-weight:600;font-size:clamp(17px,2vw,
   .hero.mit-szene .raster>div:last-child{order:4}
   .hero.mit-szene .lead{order:5;margin-top:24px}
   .hero.mit-szene .knoepfe{order:6;margin-top:6px}
+  .hero.mit-szene .knopf-zeile{order:6}
   .hero.mit-szene .szene-sorglos{order:7}
   .hero.mit-szene .vorteile{order:8}
   .szene-handy{min-height:380px}
@@ -823,7 +842,8 @@ form.anfrage{scroll-margin-top:90px}
 .fuer-liste a small{font-size:12.5px;color:var(--grau)}
 .fuer-liste a.aktuell{background:#FBF6E4;box-shadow:none;font-weight:400}
 .fuer-liste p{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--grau);padding:10px 12px 2px;border-top:1px solid var(--haar);margin-top:4px}
-@media(max-width:1120px){.nav li.fuer{position:static}.fuer-liste{position:fixed;top:100%;left:12px;right:12px;min-width:0}.nav li.fuer details>summary{display:inline-block;padding:13px 0}}
+@media(max-width:1120px){.nav li.fuer details>summary{display:inline-block;padding:13px 0}}
+@media(max-width:720px){.nav li.fuer details>summary{display:flex;align-items:center;justify-content:space-between;padding:15px 4px 15px 0}.nav li.fuer summary.aktuell,.nav ul a[aria-current="page"]{box-shadow:none}.nav li.fuer details[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}.fuer-liste{position:static;min-width:0;border:0;border-radius:0;box-shadow:none;padding:0 0 10px}}
 .knopf-zeile{font-size:14px;color:var(--tinte-2);margin-top:10px}
 .naechster{padding:56px 0;border-top:1px solid var(--haar)}
 .n-knoepfe{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
