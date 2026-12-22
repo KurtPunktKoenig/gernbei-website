@@ -19,6 +19,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Gernbei fürs Handwerk", "serviceType": "KI-Assistenz für Handwerksbetriebe", "description": "Aus Foto, Stichwort oder Sprachnachricht werden Angebot, Regiebericht und Kundenantwort als Entwurf.", "provider": {"@id": "https://gernbei.de/#betrieb"}, "areaServed": "DE"}]}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="haus.css">
+<link rel="stylesheet" href="produkt-szene.css">
 </head>
 <body class="werkzeug">
 
@@ -104,6 +105,29 @@
     <p class="ueber">Was <span class="gb">Gern<b>bei</b></span> für Sie tut</p>
     <h2>Sie sagen es einmal. Der Schreibkram ist vorbereitet.</h2>
   </div>
+  <figure class="gp-szene gp-h" data-gp-szene data-zeiten="500,1300,2300,3500,4300">
+    <script>/* Startzustand vor dem ersten Zeichnen; meldet sich produkt-szene.js nicht, steht nach 3 Sekunden das fertige Bild */
+    (function(f){if(!window.IntersectionObserver||!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var n=f.getAttribute("data-zeiten").split(",").length,k="";while(n)k+=" gp-vor"+n--;f.className+=k;setTimeout(function(){if(!f.gpBereit)f.className=f.className.replace(/ gp-vor\d+/g,"")},3000)})(document.currentScript.parentNode)</script>
+    <div class="gp-buehne" aria-hidden="true">
+      <div class="gp-h-sucher"><i></i><i></i><i></i><i></i></div>
+      <div class="gp-blatt gp-h-zettel"><b>Berger</b><span>Peter 3,5 Std.</span><span>Jonas 3 Std.</span><span>Material</span><svg viewBox="0 0 170 64"><path d="M4 12c14-8 22 8 36 0s22 8 36 0 22 8 36 0M4 34c14-8 22 8 36 0s22 8 36 0M4 56c14-8 22 8 36 0s22 8 36 0 22 8 36 0 14 4 22 0"/></svg></div>
+      <div class="gp-blatt gp-h-bericht">
+        <p class="gp-kopfz"><b>Regiebericht</b><span>R001</span></p>
+        <p class="gp-wer">Berger</p>
+        <dl><div><dt>Peter</dt><dd>3,5 Stunden</dd></div><div><dt>Jonas</dt><dd>3 Stunden</dd></div><div><dt>Material</dt><dd>übernommen</dd></div></dl>
+        <p class="gp-pruef">Bitte prüfen: die Zahlen sind vom Zettel gelesen</p>
+      </div>
+      <div class="gp-h-blitz"></div>
+    </div>
+    <div class="gp-seite">
+      <ol class="gp-zeilen">
+        <li data-ab="2">Foto vom Zettel</li>
+        <li data-ab="4">Regiebericht R001 für Berger liegt unter Dokumente</li>
+        <li class="gp-rot" data-ab="5">Bitte prüfen: die Zahlen sind vom Zettel gelesen</li>
+      </ol>
+      <button type="button" class="gp-knopf" hidden>Anhalten</button>
+    </div>
+  </figure>
   <div class="karten-4">
     <div class="nb mit-bild"><img src="bilder/karte-foto-bericht.webp" alt="Kasten Ergebnis in Gernbei: Regiebericht unter Dokumente, Stunden und Material übernommen, Bitte die Zahlen vom Zettel zu prüfen" width="716" height="412" ><b>Foto</b><h3>Foto rein, Bericht raus</h3><p>Regiezettel, Kundenmail oder altes Angebot fotografieren. Zahlen vom Foto zeigt Gernbei Ihnen vorher zur Kontrolle.</p></div>
     <div class="nb mit-bild"><img src="bilder/karte-sprechen.webp" alt="Schreibzeile in Gernbei mit Büroklammer und Mikrofon" width="748" height="174" ><b>Handy</b><h3>Sprechen statt tippen</h3><p>Das Mikrofon Ihres Handys schreibt in die Zeile, auch im Transporter.</p></div>
@@ -353,5 +377,6 @@ addEventListener("message", function(e){ if (!e.data || !e.data.buehneHoehe) ret
 </script>
 <script src="anfrage.js" defer></script>
 <script src="menue.js" defer></script>
+<script src="produkt-szene.js" defer></script>
 </body>
 </html>

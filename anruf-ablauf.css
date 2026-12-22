@@ -1,0 +1,46 @@
+/* Bauteil Anruf-Ablauf, 22.12.2026. Diese Datei beschreibt den Endzustand: ohne Skript und bei abgeschalteter
+   Bewegung steht das fertige Bild. Die Bewegung kommt allein aus anruf-ablauf.js (Lage, Deckkraft, Strich).
+   Eigene Klassen, nichts von .anruf (das ist in haus.css das gezeichnete Telefon). */
+.gb-ruf{max-width:56rem;margin:0 auto}
+.gb-ruf-zeile{display:flex;justify-content:flex-end;margin:-20px 0 12px}
+.gb-ruf-schritte{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr 1.5fr 1fr;gap:0 28px;border-top:1px solid var(--tinte,#111214)}
+.gb-ruf-schritte li{padding:18px 0 0;min-width:0}
+.gb-ruf-bild{position:relative;aspect-ratio:200/130;max-width:190px;margin-bottom:12px}
+.gb-ruf-bild>svg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
+.gb-ruf-text{position:relative;padding-left:36px;font-size:16px;line-height:1.5;color:var(--tinte-2,#3A3B40)}
+.gb-ruf-nr{position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--rot,#D23A26);color:#fff;font:600 14px/26px var(--text,system-ui,sans-serif);text-align:center}
+.gb-ruf-text small{display:block;font-family:var(--mono,ui-monospace,monospace);font-size:12px;line-height:1.5;color:var(--grau-2,#68686D);margin-top:6px}
+.gb-ruf svg .gb-n{stroke:var(--tinte,#111214);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.gb-ruf .gb-w{fill:#fff}
+.gb-ruf .gb-g{fill:#C9C9CE}
+.gb-ruf .gb-h{fill:#9A9AA1}
+.gb-ruf .gb-t{fill:var(--tinte,#111214)}
+.gb-ruf .gb-pk{stroke:none}
+.gb-ruf .gb-f{fill:none}
+.gb-ruf .gb-d{fill:none;stroke:#B4B4BA;stroke-width:4}
+.gb-ruf svg .gb-rs,.gb-ruf-haken{fill:none;stroke:var(--rot,#D23A26);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.gb-ruf text{font:700 19px/1 var(--text,system-ui,sans-serif);fill:var(--tinte,#111214);stroke:none;text-anchor:middle}
+.gb-ruf-ki,.gb-ruf-ja,.gb-ruf-antwort{transform-box:fill-box;transform-origin:50% 100%}
+/* Endzustand */
+.gb-ruf-kling{opacity:0}
+.gb-ruf-hoerer{transform:translate(-24px,-26px) rotate(-20deg)}
+.gb-ruf-haken,.gb-ruf-zurueck{stroke-dasharray:1;stroke-dashoffset:0}
+.gb-ruf-raum{position:absolute;left:31%;top:7.7%;width:30%;height:58.46%;perspective:320px;perspective-origin:50% 100%}
+.gb-ruf-karte{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 100%;transform:translateY(36%) rotateX(48deg)}
+/* Startzustand, gesetzt vom kleinen Skript im HTML, solange die Szene auf ihren Lauf wartet */
+.gb-wartet .gb-ruf-hoerer,.gb-wartet .gb-ruf-karte{transform:none}
+.gb-wartet .gb-ruf-ki,.gb-wartet .gb-ruf-antwort,.gb-wartet .gb-ruf-fund,.gb-wartet .gb-ruf-pfeil,.gb-wartet .gb-ruf-ja,.gb-wartet .gb-ruf-spitze,
+.gb-wartet .gb-ruf-z1,.gb-wartet .gb-ruf-z2,.gb-wartet .gb-ruf-z3,.gb-wartet .gb-ruf-z4{opacity:0}
+.gb-wartet .gb-ruf-haken,.gb-wartet .gb-ruf-zurueck{stroke-dashoffset:1}
+.gb-wartet li+li .gb-ruf-bild,.gb-wartet li+li .gb-ruf-nr{opacity:.3}
+.gb-ruf .gb-knopf{position:relative;font:600 13px/1 var(--text,system-ui,sans-serif);color:var(--tinte,#111214);background:#fff;border:1px solid var(--haar,#D2D2D7);border-radius:999px;padding:8px 14px;min-height:32px;cursor:pointer;white-space:nowrap}
+.gb-ruf .gb-knopf::before{content:"";position:absolute;inset:-8px}
+.gb-ruf .gb-knopf:hover{border-color:var(--tinte,#111214)}
+.gb-ruf .gb-knopf:focus-visible{outline:2px solid var(--rot,#D23A26);outline-offset:2px}
+.gb-ruf .gb-knopf[hidden]{display:block;visibility:hidden}
+@media(max-width:860px){
+  .gb-ruf-zeile{margin-top:0}
+  .gb-ruf-schritte{grid-template-columns:1fr}
+  .gb-ruf-schritte li{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:start;padding:16px 0;border-bottom:1px solid var(--haar,#D2D2D7)}
+  .gb-ruf-bild{margin:0}
+}

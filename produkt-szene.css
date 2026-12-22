@@ -1,0 +1,119 @@
+/* Produkt-Szenen, 22.12.2026: je eine bewegte Erklärung auf handwerk.html, dienstleister.html, firmengedaechtnis.html.
+   Diese Datei beschreibt den Endzustand. Die Klassen gp-vor1 bis gp-vorN heißen: Schritt N ist noch nicht geschehen.
+   Sie kommen vom kleinen Skript im HTML und von produkt-szene.js. Ohne Skript und bei abgeschalteter Bewegung
+   gibt es sie nicht, dann steht das fertige Bild. Bewegt werden nur Lage und Deckkraft. */
+.gp-szene{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px 36px;align-items:center;margin:0 0 28px;padding:24px 32px 24px 24px;
+  background:#fff;border:1.5px solid var(--tinte,#111214);border-radius:20px;text-align:left}
+.gp-buehne{position:relative;height:39em;font-size:11px;overflow:hidden;border-radius:14px;background:var(--papier-2,#F5F5F7);perspective:900px}
+.gp-buehne *{box-sizing:border-box}
+.gp-blatt{position:absolute;left:50%;top:50%;width:25em;height:33em;margin:-16.5em 0 0 -12.5em;padding:2em;background:#fff;border:1.5px solid var(--tinte,#111214);
+  border-radius:.8em;box-shadow:.4em .4em 0 var(--tinte,#111214);font-family:var(--text,system-ui,sans-serif);color:var(--tinte,#111214)}
+.gp-blatt p,.gp-blatt ol,.gp-blatt dl,.gp-blatt dd{margin:0;padding:0;list-style:none;color:inherit}
+.gp-blatt .gp-kopfz{display:flex;justify-content:space-between;align-items:baseline;gap:1em;padding-bottom:.9em;margin-bottom:1em!important;border-bottom:1.5px solid var(--tinte,#111214)}
+.gp-kopfz b{font:700 1.6em/1.15 var(--display,system-ui,sans-serif);letter-spacing:-.02em}
+.gp-kopfz>span{flex:none;font:500 1.15em/1 var(--mono,ui-monospace,monospace);color:var(--grau,#68686D)}
+.gp-wer{font:600 1.4em/1.3 var(--display,system-ui,sans-serif);margin-bottom:.6em!important}
+.gp-balken{display:block;height:.7em;border-radius:.35em;background:#E2E2E5;margin:.75em 0}
+.gp-balken.kurz{width:58%}
+
+/* Rechte Spalte: Zeilen aus dem echten Lauf, Knopf */
+.gp-satz{width:fit-content;max-width:100%;margin:0 0 14px;padding:10px 16px 10px 14px;background:var(--tinte,#111214);color:#fff;border-radius:18px 18px 18px 4px;font:500 16px/1.4 var(--text,system-ui,sans-serif);transition:opacity .3s,transform .3s}
+.gp-zeilen{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.gp-zeilen li{position:relative;padding-left:30px;font:600 17px/1.3 var(--display,system-ui,sans-serif);letter-spacing:-.015em;color:var(--tinte,#111214);transition:opacity .35s}
+.gp-zeilen li::before{content:"";position:absolute;left:4px;top:5px;width:12px;height:6px;border-left:2.5px solid var(--tinte,#111214);border-bottom:2.5px solid var(--tinte,#111214);transform:rotate(-45deg)}
+.gp-zeilen li.gp-rot{color:var(--rot-schrift,#C2311D)}
+.gp-zeilen li.gp-rot::before{content:"!";left:7px;top:0;width:auto;height:auto;border:0;transform:none;font-weight:700;color:var(--rot,#D23A26)}
+.gp-vor1 [data-ab="1"],.gp-vor2 [data-ab="2"],.gp-vor3 [data-ab="3"],.gp-vor4 [data-ab="4"],.gp-vor5 [data-ab="5"],.gp-vor6 [data-ab="6"]{opacity:.28}
+.gp-knopf{position:relative;margin-top:16px;font:600 13px/1 var(--text,system-ui,sans-serif);color:var(--tinte,#111214);background:#fff;border:1px solid var(--haar,#D2D2D7);border-radius:999px;padding:8px 14px;min-height:32px;cursor:pointer}
+.gp-knopf::before{content:"";position:absolute;inset:-8px}
+.gp-knopf:hover{border-color:var(--tinte,#111214)}
+.gp-knopf:focus-visible{outline:2px solid var(--rot,#D23A26);outline-offset:2px}
+.gp-knopf[hidden]{display:inline-block;visibility:hidden}
+.gp-sprung,.gp-sprung *,.gp-sprung *::before,.gp-sprung *::after{transition:none!important}
+
+/* 1. Handwerk: der Zettel wird fotografiert, das Blatt dreht sich um und ist der Regiebericht */
+.gp-h-zettel{padding-top:1.6em;background:#FBFAF6 linear-gradient(#D2D2D7 1px,transparent 1px) 0 4.9em/100% 3.4em;font-family:var(--hand,cursive);
+  transform:rotateY(90deg);visibility:hidden;transition:transform .42s ease-in,visibility 0s .42s}
+.gp-h-zettel b,.gp-h-zettel span{display:block;font-size:2.9em;line-height:1.1724;font-weight:500;white-space:nowrap}
+.gp-h-zettel b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.12em}
+.gp-h-zettel svg{display:block;width:17em;height:6.4em;margin-top:.5em;fill:none;stroke:var(--tinte,#111214);stroke-width:1.6;stroke-linecap:round}
+.gp-h-bericht{transition:transform .5s cubic-bezier(.2,.8,.3,1) .42s,visibility 0s .42s}
+.gp-h-bericht dl div{display:flex;justify-content:space-between;gap:1em;padding:.75em 0;border-bottom:1px solid var(--haar,#D2D2D7);font-size:1.3em;line-height:1.3}
+.gp-h-bericht dt{font-weight:600}
+.gp-pruef{position:absolute;left:2em;right:2em;bottom:2em;padding:.6em .8em .65em 2em!important;border:1.5px solid var(--rot,#D23A26);border-radius:.7em;background:#fff;
+  color:var(--rot-schrift,#C2311D)!important;font:600 1.2em/1.3 var(--text,system-ui,sans-serif);transition:opacity .3s,transform .4s cubic-bezier(.3,1.5,.5,1)}
+.gp-pruef::before{content:"!";position:absolute;left:.75em;top:.55em;font-weight:700;color:var(--rot,#D23A26)}
+.gp-h-sucher{position:absolute;left:50%;top:50%;width:29.4em;height:37em;margin:-18.5em 0 0 -14.7em;opacity:0;transform:scale(1.06);transition:opacity .25s,transform .35s}
+.gp-h-sucher i{position:absolute;width:3.2em;height:3.2em;border:3px solid var(--tinte,#111214)}
+.gp-h-sucher i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}
+.gp-h-sucher i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.gp-h-sucher i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}
+.gp-h-sucher i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.gp-h-blitz{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.gp-vor3 .gp-h-zettel{transform:rotate(-3deg);visibility:visible;transition:transform .42s,visibility 0s}
+.gp-vor3 .gp-h-bericht{transform:rotateY(-90deg);visibility:hidden;transition:transform .3s,visibility 0s .3s}
+.gp-vor3:not(.gp-vor1) .gp-h-sucher{opacity:1;transform:none}
+.gp-laeuft.gp-vor3:not(.gp-vor2) .gp-h-blitz{animation:gp-blitz .5s ease-out both}
+@keyframes gp-blitz{0%{opacity:0}18%{opacity:.9}100%{opacity:0}}
+.gp-vor5 .gp-pruef{opacity:0;transform:scale(.9)}
+
+/* 2. Dienstleister: drei Stichworte fallen auf ein leeres Blatt, es wächst zum Angebot nach dem Aufbau des alten */
+.gp-d-alt{z-index:0;background:#EDEDEF;box-shadow:none;transform:translate3d(-12em,-1em,-170px) rotate(-6deg);transition:transform .7s cubic-bezier(.2,.8,.3,1),opacity .3s}
+.gp-d-alt p{position:absolute;left:1em;top:1.4em;writing-mode:vertical-rl;transform:rotate(180deg);font:600 1.5em/1.2 var(--display,system-ui,sans-serif);white-space:nowrap}
+.gp-d-alt .gp-balken{margin-left:3.4em}
+.gp-d-alt .gp-balken{background:#D2D2D7}
+.gp-d-neu{z-index:1;background:none;border-color:transparent;box-shadow:none}
+.gp-d-neu::before{content:"";position:absolute;inset:-1.5px;z-index:-1;background:#fff;border:1.5px solid var(--tinte,#111214);border-radius:.8em;box-shadow:.4em .4em 0 var(--tinte,#111214);
+  transform-origin:50% 0;transition:transform .7s cubic-bezier(.3,.9,.3,1)}
+.gp-d-neu>p,.gp-d-neu ol,.gp-d-neu li{transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.3,1)}
+.gp-d-neu ol{border-top:1px solid var(--haar,#D2D2D7)}
+.gp-d-neu li{display:flex;justify-content:space-between;align-items:center;gap:.8em;min-height:3.3em;padding:.4em 0;border-bottom:1px solid var(--haar,#D2D2D7);font-size:1.3em;line-height:1.25;font-weight:600}
+.gp-d-neu li:nth-child(2){transition-delay:.12s}
+.gp-d-neu li:nth-child(3){transition-delay:.24s}
+.gp-offen{flex:none;display:inline-block;padding:.25em .7em;border:1.5px dashed var(--rot,#D23A26);border-radius:.5em;color:var(--rot-schrift,#C2311D);font:600 .9em/1.3 var(--text,system-ui,sans-serif);font-style:normal;
+  transition:opacity .3s,transform .4s cubic-bezier(.3,1.5,.5,1)}
+.gp-wer .gp-offen{display:block;width:fit-content;margin-top:.5em;font-size:.82em}
+.gp-d-fuss{position:absolute;left:2em;right:2em;bottom:1.8em;font:500 1.15em/1.3 var(--mono,ui-monospace,monospace);color:var(--grau,#68686D)!important}
+.gp-chip{position:absolute;left:0;right:0;z-index:2;width:fit-content;max-width:20em;margin:0 auto;padding:.45em .9em;background:#fff;border:1.5px solid var(--tinte,#111214);border-radius:1.1em;
+  font:600 1.3em/1.25 var(--text,system-ui,sans-serif);color:var(--tinte,#111214);text-align:center;opacity:0;transform:scale(.85);transition:opacity .25s,transform .3s}
+.gp-c1{top:3.6em}.gp-c2{top:6.6em}.gp-c3{top:11.2em}
+.gp-vor4 .gp-chip{opacity:1;transition:opacity .15s,transform .5s cubic-bezier(.3,1.35,.5,1)}
+.gp-vor4 .gp-c1{transform:rotate(-3deg)}.gp-vor4 .gp-c2{transform:rotate(2deg)}.gp-vor4 .gp-c3{transform:rotate(-2deg)}
+.gp-vor1 .gp-c1,.gp-vor2 .gp-c2,.gp-vor3 .gp-c3{opacity:0;transform:translateY(-15em) rotate(14deg)}
+.gp-vor3 .gp-d-alt{opacity:0;transform:translate3d(0,0,-520px)}
+.gp-vor4 .gp-d-neu::before{transform:scaleY(.47)}
+.gp-vor4 .gp-d-neu>p,.gp-vor5 .gp-d-neu li{opacity:0;transform:translateY(.9em)}
+.gp-vor5 .gp-d-neu ol{opacity:0}
+.gp-vor6 .gp-offen{opacity:0;transform:scale(.8)}
+
+/* 3. Firmengedächtnis: viele Blätter in der Tiefe, das eine mit der Fundstelle tritt nach vorn */
+.gp-f .gp-buehne{perspective:800px}
+.gp-f-b{position:absolute;left:50%;top:50%;width:14em;height:18em;margin:-9em 0 0 -7em;background:#fff linear-gradient(#D2D2D7 .5em,transparent .5em) 1.6em 2.2em/9em 2.2em repeat-y;
+  border:1.5px solid var(--tinte,#111214);border-radius:.6em;transform:translate3d(var(--x),var(--y),var(--z)) rotate(var(--r));opacity:.3;transition:opacity .6s}
+.gp-f-fund{z-index:5;transition:transform .95s cubic-bezier(.3,.8,.25,1)}
+.gp-f-fund .gp-kopfz{display:block}
+.gp-f-fund .gp-kopfz>span{display:block;width:fit-content;margin-top:.6em;color:var(--tinte,#111214)}
+.gp-f-fund ol{counter-reset:gpf;margin-top:1em!important}
+.gp-f-fund li{counter-increment:gpf;display:flex;align-items:center;gap:.8em;min-height:2.3em;font-size:1.25em;line-height:1.25;font-weight:600}
+.gp-f-fund li::before{content:counter(gpf) ".";flex:none;width:1.2em;font-weight:500;color:var(--grau,#68686D)}
+.gp-f-fund li .gp-balken{flex:1;margin:0;font-size:.8em}
+.gp-mark{position:relative;z-index:0}
+.gp-mark::before{content:"";position:absolute;z-index:-1;left:-.3em;right:-.3em;top:-.1em;bottom:-.15em;border-radius:.3em;background:var(--rot,#D23A26);opacity:.16;transition:opacity .4s}
+.gp-mark::after{content:"";position:absolute;left:-.3em;right:-.3em;bottom:-.2em;height:2.5px;background:var(--rot,#D23A26);transform-origin:0 50%;transition:transform .5s cubic-bezier(.3,.8,.3,1)}
+.gp-vor1 .gp-satz{opacity:0;transform:translateY(8px)}
+.gp-vor2 .gp-f-b{opacity:1}
+.gp-vor2 .gp-f-fund{z-index:auto;transform:translate3d(9em,-7em,-900px) rotate(8deg)}
+.gp-vor4 .gp-mark::before{opacity:0}
+.gp-vor4 .gp-mark::after{transform:scaleX(0)}
+
+@media(max-width:860px){
+  .gp-szene{grid-template-columns:minmax(0,1fr);padding:16px 16px 18px;gap:16px}
+  .gp-zeilen li{font-size:16px}
+}
+@media(max-width:560px){
+  .gp-buehne{font-size:8.6px}
+  .gp-d .gp-d-neu{margin-left:-9.5em}
+  .gp-d .gp-chip{left:6em}
+  .gp-d-alt{transform:translate3d(-8em,-1em,-170px) rotate(-6deg)}
+}
+@media(prefers-reduced-motion:reduce){.gp-szene *,.gp-szene *::before,.gp-szene *::after{transition:none!important;animation:none!important}}

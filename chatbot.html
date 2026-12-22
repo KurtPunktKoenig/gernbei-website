@@ -19,6 +19,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Website-Chatbot", "serviceType": "Chatbot für Websites", "description": "Beantwortet Besucherfragen aus den Inhalten Ihrer Website, mit Quelle.", "provider": {"@id": "https://gernbei.de/#betrieb"}, "areaServed": "DE"}]}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="haus.css">
+<link rel="stylesheet" href="chatbot-einbau.css">
 <style>
 /* Paar Website-Chatbot und KI-Telefonassistent, Entwurf 07.11.2026 */
 .paar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
@@ -119,6 +120,25 @@
     <div class="nb"><b>2 · ich</b><h3>Inhalte aufbereiten</h3><p>Ich bereite die Inhalte auf und richte das Fenster ein. Sie probieren ihn aus, bevor ihn jemand sieht.</p></div>
     <div class="nb"><b>3 · Ihr Website-Betreuer</b><h3>Eine Zeile einsetzen</h3><p>Die Zeile liefere ich. Danach steht der Chatbot unten rechts auf Ihrer Seite.</p></div>
   </div>
+  <figure class="gb-bau" data-gb-bau role="group" aria-label="Eine Website. Eine Zeile wird eingesetzt, danach steht unten rechts das Fenster des Chatbots. Es beantwortet eine Frage und nennt die Quelle.">
+    <script>/* Startzustand vor dem ersten Zeichnen; meldet sich chatbot-einbau.js nicht, steht nach 3 Sekunden das fertige Bild */
+    (function(f){if(!f.animate||!window.IntersectionObserver||!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches)return;f.classList.add("gb-wartet");setTimeout(function(){if(!f.gbBereit)f.classList.remove("gb-wartet")},3000)})(document.currentScript.parentNode)</script>
+    <div class="gb-bau-zeile"><button type="button" class="gb-knopf" hidden>Anhalten</button></div>
+    <div class="gb-bau-buehne">
+      <div class="gb-bau-seite">
+        <div class="gb-bau-leiste" aria-hidden="true"><i></i><i></i><i></i><span>gernbei.de</span></div>
+        <div class="gb-bau-inhalt" aria-hidden="true"><b></b><i></i><i></i><i></i><u></u></div>
+        <code class="gb-bau-code">&lt;script src="fenster.js" defer&gt;&lt;/script&gt;</code>
+        <div class="gb-bau-knopf" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4z"/></svg>Fragen?</div>
+        <div class="gb-bau-fenster">
+          <p class="gb-bau-kopf"><b>Fragen an Gernbei</b><span>Digitaler Assistent, eine KI</span></p>
+          <p class="gb-bau-frage"><span>Muss ich dafür etwas installieren?</span></p>
+          <p class="gb-bau-antwort"><span>Läuft im Browser, am Rechner oder am Handy</span><small>Quelle: Häufige Fragen und Startseite</small></p>
+        </div>
+      </div>
+    </div>
+    <figcaption class="gb-bau-unter">Echte Antwort des Chatbots auf gernbei.de, 07.11.2026, gekürzt.</figcaption>
+  </figure>
   <div class="knoepfe"><a class="knopf" href="index.html?anliegen=preis&amp;thema=chatbot#anfrage">Preis anfragen</a></div>
   <p class="start-satz" id="ausprobieren">Probieren Sie ihn aus: unten rechts auf dieser Seite.</p>
 </div></section>
@@ -154,6 +174,7 @@
 <!-- Szenen: echte Antworten des Chatdienstes auf m2 für gernbei.de, gefragt am 07.11.2026 gegen 18 Uhr, gekürzt, nichts hinzugefügt (Szenen-Echtlauf-2026-11-07, Abschnitt Chatbot und Telefon) -->
 <script src="szenen-daten.js" defer></script>
 <script src="szene.js" defer></script>
+<script src="chatbot-einbau.js" defer></script>
 <script src="fenster.js" data-dienst="https://m2.ki-kurt.de" data-name="Fragen an Gernbei" data-untertitel="Digitaler Assistent, eine KI" data-telefon="0931 45321005" data-mail="hallo@gernbei.de" data-antwortzeit="Ein Mensch antwortet am nächsten Werktag." data-themen="Was kann Gernbei für mich tun?|Welches Angebot passt zu mir?|Wo liegen meine Daten?|Wie fange ich an?" defer></script>
 <script src="menue.js" defer></script>
 </body>

@@ -19,6 +19,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Gernbei für Dienstleister", "serviceType": "KI-Assistenz für Selbständige", "description": "Aus Stichworten werden Angebot, Protokoll und Antwort, jeder Kunde mit eigenem Stand und eigenen Regeln.", "provider": {"@id": "https://gernbei.de/#betrieb"}, "areaServed": "DE"}]}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="haus.css">
+<link rel="stylesheet" href="produkt-szene.css">
 </head>
 <body class="tusche">
 
@@ -122,6 +123,30 @@
     <p class="ueber">Was <span class="gb">Gern<b>bei</b></span> für Sie tut</p>
     <h2>Drei Stichworte reichen.</h2>
   </div>
+  <figure class="gp-szene gp-d" data-gp-szene data-zeiten="400,1000,1600,2700,3500,4400">
+    <script>/* Startzustand vor dem ersten Zeichnen; meldet sich produkt-szene.js nicht, steht nach 3 Sekunden das fertige Bild */
+    (function(f){if(!window.IntersectionObserver||!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var n=f.getAttribute("data-zeiten").split(",").length,k="";while(n)k+=" gp-vor"+n--;f.className+=k;setTimeout(function(){if(!f.gpBereit)f.className=f.className.replace(/ gp-vor\d+/g,"")},3000)})(document.currentScript.parentNode)</script>
+    <div class="gp-buehne" aria-hidden="true">
+      <div class="gp-blatt gp-d-alt"><p>Schmitt, März</p><i class="gp-balken"></i><i class="gp-balken kurz"></i><i class="gp-balken"></i><i class="gp-balken"></i><i class="gp-balken kurz"></i><i class="gp-balken"></i></div>
+      <div class="gp-blatt gp-d-neu">
+        <p class="gp-kopfz"><b>Angebot</b><span>2026-001</span></p>
+        <p class="gp-wer">Familie Wolf<em class="gp-offen">Anschrift</em></p>
+        <ol><li>Besichtigung<em class="gp-offen">Preis</em></li><li>Wertermittlung<em class="gp-offen">Preis</em></li><li>klare Abgrenzung</li></ol>
+        <p class="gp-d-fuss">Entwurf</p>
+      </div>
+      <span class="gp-chip gp-c1">Familie Wolf</span>
+      <span class="gp-chip gp-c2">Wertermittlung Einfamilienhaus in Gerbrunn</span>
+      <span class="gp-chip gp-c3">wie für Schmitt im März</span>
+    </div>
+    <div class="gp-seite">
+      <ol class="gp-zeilen">
+        <li data-ab="4">Angebot 2026-001 für Familie Wolf als Entwurf</li>
+        <li data-ab="5">Aufbau: Besichtigung, Wertermittlung, klare Abgrenzung</li>
+        <li class="gp-rot" data-ab="6">Für Sie offen: Preise und Anschrift, die setzen Sie ein</li>
+      </ol>
+      <button type="button" class="gp-knopf" hidden>Anhalten</button>
+    </div>
+  </figure>
   <div class="karten-4">
     <div class="nb mit-bild"><img src="bilder/dienst-karte-angebot.webp" alt="Antwort in Gernbei: Angebot 2026-001 als Entwurf, Preise und Anschrift fehlen noch" width="1216" height="224"><b>Angebot</b><h3>Angebot wie das letzte</h3><p>Geben Sie ein altes Angebot als Vorlage, dann übernimmt Gernbei Ihren Aufbau. Was fehlt, sagt Gernbei, statt es zu erfinden.</p></div>
     <div class="nb mit-bild"><img src="bilder/dienst-karte-projekte.webp" alt="Gernbei mit der Leiste Projekte: Albers ist offen, oben die Zeile Für Albers, aufgeklappt Was hier gilt mit den Regeln Immer mit Exposé, Herr Albers wird gesiezt, Termine nachmittags" width="1216" height="674"><b>Projekte</b><h3>Jede Sache an ihrem Platz</h3><p>Ein Klick auf den Kunden links, und Gernbei arbeitet mit seinem Stand und seinen Regeln, etwa <i>bei Albers immer mit Exposé</i>. Eine Frage nennt, was offen ist.</p></div>
@@ -368,5 +393,6 @@ addEventListener("message", function(e){ if (!e.data || !e.data.buehneHoehe) ret
 </script>
 <script src="anfrage.js" defer></script>
 <script src="menue.js" defer></script>
+<script src="produkt-szene.js" defer></script>
 </body>
 </html>

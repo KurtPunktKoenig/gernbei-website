@@ -19,6 +19,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Gernbei Firmengedächtnis", "serviceType": "Wissensmanagement mit KI für Teams", "description": "Das ganze Team fragt in ganzen Sätzen und bekommt Antworten mit Verweis auf die Originaldatei.", "provider": {"@id": "https://gernbei.de/#betrieb"}, "areaServed": "DE"}]}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="haus.css">
+<link rel="stylesheet" href="produkt-szene.css">
 </head>
 <body>
 
@@ -122,6 +123,27 @@
     <h2>ChatGPT kennt die Welt. Das Firmengedächtnis kennt Ihr Büro.</h2>
     <p class="lead">Eine allgemeine KI weiß, wie man einen Brandschutznachweis grundsätzlich führt. Das Firmengedächtnis weiß, wie Sie ihn führen.</p>
   </div>
+  <figure class="gp-szene gp-f" data-gp-szene data-zeiten="500,1500,2900,3800">
+    <script>/* Startzustand vor dem ersten Zeichnen; meldet sich produkt-szene.js nicht, steht nach 3 Sekunden das fertige Bild */
+    (function(f){if(!window.IntersectionObserver||!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var n=f.getAttribute("data-zeiten").split(",").length,k="";while(n)k+=" gp-vor"+n--;f.className+=k;setTimeout(function(){if(!f.gpBereit)f.className=f.className.replace(/ gp-vor\d+/g,"")},3000)})(document.currentScript.parentNode)</script>
+    <div class="gp-buehne" aria-hidden="true">
+      <div class="gp-blatt gp-f-fund">
+        <p class="gp-kopfz"><b><span class="gp-mark" style="white-space:nowrap">Projektnotiz Schulstraße 14</span></b><span class="gp-mark">21.03.2024</span></p>
+        <p class="gp-wer">Peter Brandt</p>
+        <ol><li><i class="gp-balken"></i></li><li>Rettungswege zuerst, dann die Grundrisse</li><li><i class="gp-balken"></i></li><li><i class="gp-balken kurz"></i></li><li><i class="gp-balken"></i></li></ol>
+      </div>
+      <i class="gp-f-b" style="--x:4em;--y:5em;--z:-880px;--r:-6deg"></i><i class="gp-f-b" style="--x:-2em;--y:-2em;--z:-820px;--r:14deg"></i><i class="gp-f-b" style="--x:-9em;--y:-11em;--z:-760px;--r:6deg"></i><i class="gp-f-b" style="--x:-4em;--y:10em;--z:-700px;--r:9deg"></i><i class="gp-f-b" style="--x:-10em;--y:2em;--z:-640px;--r:-12deg"></i><i class="gp-f-b" style="--x:17em;--y:13em;--z:-620px;--r:4deg"></i><i class="gp-f-b" style="--x:1em;--y:-12em;--z:-610px;--r:-4deg"></i><i class="gp-f-b" style="--x:13em;--y:1em;--z:-560px;--r:5deg"></i><i class="gp-f-b" style="--x:-17em;--y:-9em;--z:-520px;--r:-9deg"></i><i class="gp-f-b" style="--x:16em;--y:-10em;--z:-480px;--r:11deg"></i><i class="gp-f-b" style="--x:-15em;--y:11em;--z:-420px;--r:-5deg"></i><i class="gp-f-b" style="--x:7em;--y:12em;--z:-380px;--r:-10deg"></i><i class="gp-f-b" style="--x:-19em;--y:3em;--z:-300px;--r:7deg"></i><i class="gp-f-b" style="--x:19em;--y:6em;--z:-260px;--r:-7deg"></i>
+    </div>
+    <div class="gp-seite">
+      <p class="gp-satz">„Wie machen wir bei uns den Brandschutznachweis?“</p>
+      <ol class="gp-zeilen">
+        <li data-ab="3">Fünf Schritte, so wie Peter Brandt sie festgehalten hat</li>
+        <li data-ab="3">Rettungswege zuerst, dann die Grundrisse</li>
+        <li class="gp-rot" data-ab="4">Quelle: Projektnotiz Schulstraße 14, 21.03.2024</li>
+      </ol>
+      <button type="button" class="gp-knopf" hidden>Anhalten</button>
+    </div>
+  </figure>
   <div class="karten-4 zwei">
     <div class="nb mit-bild"><img src="bilder/fg-karte-quelle.webp" alt="Antwort in Gernbei: Brandschutznachweis in fünf Schritten nach Peter Brandts Projektnotiz vom 21.03.2024" width="1216" height="390" loading="lazy"><b>Quelle</b><h3>Antwort mit Quelle</h3><p>Sie fragen in ganzen Sätzen. Darunter steht, aus welcher Notiz oder welchem Blatt die Antwort stammt. Fehlt ein Beleg, steht das offen da.</p></div>
     <div class="nb mit-bild"><img src="bilder/fg-karte-entscheidung.webp" alt="Antwort in Gernbei: Sonnenhof, Variante B, mit den Gründen aus dem Protokoll" width="1216" height="339" loading="lazy"><b>Entscheidungen</b><h3>Es weiß, was Sie entschieden haben</h3><p>Das Ergebnis und den Grund dazu, mit Datum. <i>Warum haben wir das damals so gemacht?</i> beantwortet sonst nur das lange Gedächtnis.</p></div>
@@ -461,5 +483,6 @@ addEventListener("message", function(e){ if (!e.data || !e.data.buehneHoehe) ret
 </script>
 <script src="anfrage.js" defer></script>
 <script src="menue.js" defer></script>
+<script src="produkt-szene.js" defer></script>
 </body>
 </html>

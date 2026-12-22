@@ -1,0 +1,55 @@
+/* Bauteil Peter, 22.12.2026. Diese Datei beschreibt den Endzustand: ohne Skript und bei abgeschalteter
+   Bewegung steht das fertige Bild. Die Bewegung kommt allein aus peter.js (Lage, Deckkraft, Strich des Hakens). */
+/* Am Rechner unter beiden Spalten, am Handy gleich nach dem Text (das Bauteil steht im HTML zwischen den Spalten) */
+.gb-peter{grid-column:1/-1;grid-row:2;margin:28px auto 0;width:100%;max-width:880px;text-align:left}
+.gb-peter+div{grid-column:2;grid-row:1}
+.gb-peter-zeile{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:10px}
+.gb-peter-satz{margin:0;padding:9px 16px 9px 14px;background:var(--tinte,#111214);color:#fff;border-radius:18px 18px 18px 4px;font:500 16px/1.4 var(--text,system-ui,sans-serif)}
+.gb-peter-paar{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.gb-peter-buehne{position:relative;aspect-ratio:340/200;background:#fff;border:1px solid var(--haar,#D2D2D7);border-radius:14px;overflow:hidden}
+.gb-peter-buehne>svg{display:block;width:100%;height:100%}
+.gb-peter-fall>p{margin:10px 0 0;font:600 17px/1.3 var(--display,system-ui,sans-serif);letter-spacing:-.015em;color:var(--tinte,#111214)}
+.gb-peter svg .gb-n,.gb-peter svg .gb-k,.gb-peter svg .gb-a{stroke:var(--tinte,#111214);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.gb-peter svg .gb-k{stroke-width:1.8}
+.gb-peter svg .gb-dick{stroke-width:4}
+.gb-peter svg .gb-a{fill:var(--tinte,#111214);stroke-width:8}
+.gb-peter svg .gb-i{fill:var(--rot,#D23A26);stroke:none}
+.gb-peter .gb-l,.gb-peter .gb-f{fill:none}
+.gb-peter .gb-w{fill:#fff}
+.gb-peter .gb-g{fill:#C9C9CE}
+.gb-peter .gb-h{fill:#B4B4BA}
+.gb-peter .gb-t,.gb-peter .gb-n .gb-p-auge{fill:var(--tinte,#111214)}
+.gb-peter .gb-n .gb-p-auge{stroke:none}
+.gb-peter .gb-r{fill:var(--rot,#D23A26)}
+.gb-peter .gb-k path.gb-r{stroke:none}
+.gb-peter .gb-rd{fill:#AE2D1C}
+.gb-peter .gb-o{fill:#AE2D1C;stroke:var(--tinte,#111214);stroke-width:3;stroke-linejoin:round}
+.gb-peter .gb-i .gb-f{stroke:var(--tinte,#111214);stroke-linecap:round}
+.gb-peter .gb-i .gb-t{stroke:none}
+.gb-peter text{font:700 17px/1 var(--text,system-ui,sans-serif);fill:var(--tinte,#111214);stroke:none;text-anchor:middle}
+.gb-p-q,.gb-p-ja{transform-box:fill-box;transform-origin:50% 50%}
+/* Endzustand: Peter steht klein in der offenen Tür */
+.gb-p-peter{transform:translate(281px,177px) scale(.72)}
+.gb-p-q1,.gb-p-b .gb-p-q2,.gb-p-flug{opacity:0}
+.gb-p-haken{fill:none;stroke:var(--rot,#D23A26);stroke-width:4;stroke-dasharray:1;stroke-dashoffset:0}
+.gb-p-tuer{position:absolute;left:75.3%;top:29%;width:18.24%;height:61%;perspective:420px;perspective-origin:50% 100%;pointer-events:none}
+.gb-p-blatt{position:absolute;inset:0;background:#fff;border:2px solid var(--tinte,#111214);transform-origin:100% 50%;transform:rotateY(74deg)}
+.gb-p-blatt::after{content:"";position:absolute;left:12%;top:50%;width:5px;height:5px;border-radius:50%;background:var(--tinte,#111214)}
+/* Startzustand, gesetzt vom kleinen Skript im HTML, solange die Szene auf ihren Lauf wartet */
+.gb-wartet .gb-p-peter{transform:translate(196px,180px)}
+.gb-wartet .gb-p-blatt{transform:none}
+.gb-wartet .gb-p-reihe,.gb-wartet .gb-p-q,.gb-wartet .gb-p-ja,.gb-wartet .gb-peter-satz{opacity:0}
+.gb-wartet .gb-peter-fall>p{opacity:.3}
+.gb-peter .gb-knopf{position:relative;flex:none;font:600 13px/1 var(--text,system-ui,sans-serif);color:var(--tinte,#111214);background:#fff;border:1px solid var(--haar,#D2D2D7);border-radius:999px;padding:8px 14px;min-height:32px;cursor:pointer;white-space:nowrap}
+.gb-peter .gb-knopf::before{content:"";position:absolute;inset:-8px}
+.gb-peter .gb-knopf:hover{border-color:var(--tinte,#111214)}
+.gb-peter .gb-knopf:focus-visible{outline:2px solid var(--rot,#D23A26);outline-offset:2px}
+.gb-peter .gb-knopf[hidden]{display:block;visibility:hidden}
+@media(max-width:760px){
+  .gb-peter,.gb-peter+div{grid-column:auto;grid-row:auto}
+  .gb-peter{margin:12px 0 18px}
+}
+@media(max-width:560px){
+  .gb-peter-paar{grid-template-columns:1fr;gap:16px}
+  .gb-peter-satz{font-size:15px}
+}

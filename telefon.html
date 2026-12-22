@@ -19,6 +19,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "KI-Telefonassistent", "serviceType": "Telefonassistent mit KI", "description": "Nimmt Anrufe an, beantwortet Fragen aus Ihren Inhalten und nimmt Rückrufwünsche auf. Im Probebetrieb.", "provider": {"@id": "https://gernbei.de/#betrieb"}, "areaServed": "DE"}]}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="haus.css">
+<link rel="stylesheet" href="anruf-ablauf.css">
 <style>
 /* Paar Website-Chatbot und KI-Telefonassistent, Entwurf 07.11.2026 */
 .paar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
@@ -114,12 +115,70 @@
     <p class="ueber">So läuft ein Anruf</p>
     <h2>Vier Schritte, für Ihren Anrufer.</h2>
   </div>
-  <ol class="anruf-schritte">
-    <li><div>Er nimmt ab und sagt, dass er eine KI ist.</div></li>
-    <li><div>Er beantwortet die Frage kurz, aus Ihren Inhalten.</div></li>
-    <li><div>Will der Anrufer einen Rückruf: Anliegen, Nummer, auf Wunsch Name und Wunschzeit. Er fasst zusammen und speichert nach dem Ja.</div></li>
-    <li><div>Sie rufen zurück.<small>Die Meldung aufs Handy ist in Fertigstellung.</small></div></li>
-  </ol>
+  <div class="gb-ruf" data-gb-ruf>
+    <script>/* Startzustand vor dem ersten Zeichnen; meldet sich anruf-ablauf.js nicht, steht nach 3 Sekunden das fertige Bild */
+    (function(f){if(!f.animate||!window.IntersectionObserver||!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches)return;f.classList.add("gb-wartet");setTimeout(function(){if(!f.gbBereit)f.classList.remove("gb-wartet")},3000)})(document.currentScript.parentNode)</script>
+    <div class="gb-ruf-zeile"><button type="button" class="gb-knopf" hidden>Anhalten</button></div>
+    <ol class="gb-ruf-schritte">
+      <li class="gb-ruf-s1">
+        <div class="gb-ruf-bild" aria-hidden="true"><svg viewBox="0 0 200 130" focusable="false">
+          <g class="gb-ruf-kling"><path class="gb-rs" d="M42 50c-7 9-7 23 0 32M30 43c-10 14-10 32 0 46M158 50c7 9 7 23 0 32M170 43c10 14 10 32 0 46"/></g>
+          <g class="gb-n">
+            <path class="gb-g" d="M56 116l9-38h70l9 38z"/><circle class="gb-w" cx="100" cy="98" r="10"/>
+            <g transform="translate(100 68)"><g class="gb-ruf-hoerer"><path class="gb-t" d="M-50-4c0-9 7-13 15-13h70c8 0 15 4 15 13v8c0 4-3 6-7 6h-13c-4 0-7-2-7-6v-4h-46v4c0 4-3 6-7 6h-13c-4 0-7-2-7-6z"/></g></g>
+            <g class="gb-ruf-ki"><path class="gb-w" d="M140 6h40a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8h-22l-14 11 3-11h-7a8 8 0 0 1-8-8V14a8 8 0 0 1 8-8z"/><text x="160" y="31">KI</text></g>
+          </g>
+        </svg></div>
+        <div class="gb-ruf-text"><span class="gb-ruf-nr" aria-hidden="true">1</span>Er nimmt ab und sagt, dass er eine KI ist.</div>
+      </li>
+      <li class="gb-ruf-s2">
+        <div class="gb-ruf-bild" aria-hidden="true"><svg viewBox="0 0 200 130" focusable="false">
+          <g class="gb-n">
+            <rect class="gb-w" x="34" y="26" width="52" height="68" rx="3" transform="rotate(7 60 60)"/>
+            <rect class="gb-w" x="22" y="30" width="52" height="68" rx="3" transform="rotate(-6 48 64)"/>
+            <rect class="gb-w" x="26" y="34" width="54" height="72" rx="3"/>
+            <path class="gb-d" d="M35 50h36M35 62h36M35 86h24"/>
+            <path class="gb-rs" d="M35 74h36"/>
+            <path class="gb-f gb-ruf-pfeil" d="M90 74h14m-6-6l6 6-6 6"/>
+            <g class="gb-ruf-antwort"><path class="gb-w" d="M122 44h56a8 8 0 0 1 8 8v36a8 8 0 0 1-8 8h-30l-16 12 4-12h-6a8 8 0 0 1-8-8V52a8 8 0 0 1 8-8z"/><path class="gb-d" d="M128 82h30"/></g>
+            <path class="gb-rs gb-ruf-fund" d="M128 68h44"/>
+          </g>
+        </svg></div>
+        <div class="gb-ruf-text"><span class="gb-ruf-nr" aria-hidden="true">2</span>Er beantwortet die Frage kurz, aus Ihren Inhalten.</div>
+      </li>
+      <li class="gb-ruf-s3">
+        <div class="gb-ruf-bild" aria-hidden="true">
+          <svg viewBox="0 0 200 130" focusable="false"><g class="gb-n"><path class="gb-h" d="M52 92h80l8 10H44z"/></g></svg>
+          <div class="gb-ruf-raum"><svg class="gb-ruf-karte" viewBox="0 0 60 76" focusable="false"><g class="gb-n">
+            <rect class="gb-w" x="1.500" y="1.500" width="57" height="73" rx="3"/>
+            <path class="gb-t gb-pk" d="M9 14h4v4H9zM9 28h4v4H9zM9 42h4v4H9zM9 56h4v4H9z"/>
+            <path class="gb-d gb-ruf-z1" d="M20 16h30"/><path class="gb-d gb-ruf-z2" d="M20 30h24"/><path class="gb-d gb-ruf-z3" d="M20 44h18"/><path class="gb-rs gb-ruf-z4" d="M20 58h26"/>
+          </g></svg></div>
+          <svg viewBox="0 0 200 130" focusable="false"><g class="gb-n">
+            <path class="gb-g" d="M44 102h96l-5 24H49z"/><rect class="gb-w" x="76" y="106" width="32" height="15" rx="2"/>
+            <path class="gb-ruf-haken" pathLength="1" d="M85 113l5 5 10-10"/>
+            <g class="gb-ruf-ja"><path class="gb-w" d="M142 18h36a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8h-6l3 11-14-11h-19a8 8 0 0 1-8-8V26a8 8 0 0 1 8-8z"/><text x="160" y="43">Ja</text></g>
+          </g></svg>
+        </div>
+        <div class="gb-ruf-text"><span class="gb-ruf-nr" aria-hidden="true">3</span>Will der Anrufer einen Rückruf: Anliegen, Nummer, auf Wunsch Name und Wunschzeit. Er fasst zusammen und speichert nach dem Ja.</div>
+      </li>
+      <li class="gb-ruf-s4">
+        <div class="gb-ruf-bild" aria-hidden="true"><svg viewBox="0 0 200 130" focusable="false">
+          <g class="gb-n">
+            <rect class="gb-w" x="22" y="44" width="50" height="66" rx="3"/>
+            <path class="gb-d" d="M31 58h30M31 70h24M31 82h18"/><path class="gb-rs" d="M31 94h26"/>
+            <g transform="translate(84 36) scale(.68)">
+              <path class="gb-g" d="M56 116l9-38h70l9 38z"/><circle class="gb-w" cx="100" cy="98" r="10"/>
+              <g transform="translate(100 68)"><g class="gb-ruf-hoerer"><path class="gb-t" d="M-50-4c0-9 7-13 15-13h70c8 0 15 4 15 13v8c0 4-3 6-7 6h-13c-4 0-7-2-7-6v-4h-46v4c0 4-3 6-7 6h-13c-4 0-7-2-7-6z"/></g></g>
+            </g>
+            <path class="gb-rs gb-ruf-zurueck" pathLength="1" d="M150 40C132 12 84 8 52 22"/>
+            <path class="gb-rs gb-ruf-spitze" d="M64 11L50 23l17 4"/>
+          </g>
+        </svg></div>
+        <div class="gb-ruf-text"><span class="gb-ruf-nr" aria-hidden="true">4</span>Sie rufen zurück.<small>Die Meldung aufs Handy ist in Fertigstellung.</small></div>
+      </li>
+    </ol>
+  </div>
 </div></section>
 
 <section class="grau-bg" id="start"><div class="wrap">
@@ -167,6 +226,7 @@
      des Testzettels, weil der Assistent kein Gespräch mitschreibt (Szenen-Echtlauf-2026-11-07). -->
 <script src="szenen-daten.js" defer></script>
 <script src="szene.js" defer></script>
+<script src="anruf-ablauf.js" defer></script>
 <script src="fenster.js" data-dienst="https://m2.ki-kurt.de" data-name="Fragen an Gernbei" data-untertitel="Digitaler Assistent, eine KI" data-telefon="0931 45321005" data-mail="hallo@gernbei.de" data-antwortzeit="Ein Mensch antwortet am nächsten Werktag." data-themen="Was kann Gernbei für mich tun?|Welches Angebot passt zu mir?|Wo liegen meine Daten?|Wie fange ich an?" defer></script>
 <script src="menue.js" defer></script>
 </body>

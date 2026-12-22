@@ -1,0 +1,48 @@
+/* Bauteil Chatbot-Einbau, 22.12.2026. Diese Datei beschreibt den Endzustand: ohne Skript und bei abgeschalteter
+   Bewegung steht das fertige Bild. Die Bewegung kommt allein aus chatbot-einbau.js (nur Lage und Deckkraft).
+   Die Seite hält ihre Tiefe (preserve-3d) und bekommt deshalb nie Deckkraft und kein overflow. */
+.gb-bau{margin:34px auto 6px;max-width:640px;text-align:left}
+.gb-bau-zeile{display:flex;justify-content:flex-end;margin-bottom:10px}
+.gb-bau-buehne{perspective:1000px;perspective-origin:50% 30%;padding:0 6px 6px 0}
+.gb-bau-seite{position:relative;aspect-ratio:640/372;background:#fff;border:1.5px solid var(--tinte,#111214);border-radius:14px;box-shadow:6px 6px 0 var(--tinte,#111214);transform-style:preserve-3d;transform-origin:50% 60%}
+.gb-bau-leiste{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-bottom:1.5px solid var(--tinte,#111214);background:var(--papier-2,#F5F5F7);border-radius:12px 12px 0 0}
+.gb-bau-leiste i{width:9px;height:9px;border-radius:50%;background:var(--haar,#D2D2D7)}
+.gb-bau-leiste span{margin-left:10px;padding:3px 14px;border-radius:999px;background:#fff;border:1px solid var(--haar,#D2D2D7);font:500 12px/1.3 var(--mono,ui-monospace,monospace);color:var(--tinte-2,#3A3B40)}
+.gb-bau-inhalt{position:absolute;left:22px;top:100px;width:42%}
+.gb-bau-inhalt b,.gb-bau-inhalt i,.gb-bau-inhalt u{display:block;border-radius:4px;background:var(--papier-3,#E8E8EA)}
+.gb-bau-inhalt b{width:78%;height:18px;background:var(--tinte,#111214);margin-bottom:16px}
+.gb-bau-inhalt i{height:9px;margin-bottom:9px}
+.gb-bau-inhalt i:nth-child(4){width:62%}
+.gb-bau-inhalt u{height:92px;margin-top:18px;border-radius:10px}
+.gb-bau-code{position:absolute;left:22px;top:50px;max-width:calc(100% - 44px);padding:7px 12px 7px 10px;border-left:4px solid var(--rot,#D23A26);border-radius:4px;background:var(--tinte,#111214);color:#fff;font:500 13.5px/1.4 var(--mono,ui-monospace,monospace);white-space:nowrap}
+.gb-bau-knopf{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;background:var(--tinte,#111214);color:#fff;font:500 14px/1 var(--text,system-ui,sans-serif);opacity:0;transform-origin:100% 100%}
+.gb-bau-knopf svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round}
+.gb-bau-fenster{position:absolute;right:16px;bottom:16px;width:290px;max-width:calc(100% - 32px);background:#fff;border:1.5px solid var(--tinte,#111214);border-radius:14px;transform-origin:100% 100%;font:400 13.5px/1.4 var(--text,system-ui,sans-serif)}
+.gb-bau-fenster p{margin:0}
+.gb-bau-kopf{padding:10px 14px;background:var(--tinte,#111214);border-radius:11px 11px 0 0}
+.gb-bau-kopf b{display:block;font-weight:600;color:#fff}
+.gb-bau-kopf span{display:block;font-size:11.5px;color:#C9C9CE}
+.gb-bau-frage{display:flex;justify-content:flex-end;padding:14px 12px 0 40px}
+.gb-bau-frage span{padding:8px 12px;border-radius:14px 14px 4px 14px;background:var(--tinte,#111214);color:#fff}
+.gb-bau-antwort{padding:10px 40px 14px 12px}
+.gb-bau-antwort span{display:block;padding:8px 12px;border-radius:14px 14px 14px 4px;background:var(--papier-2,#F5F5F7);color:var(--tinte,#111214)}
+.gb-bau-antwort small{display:block;margin:7px 0 0 4px;font:500 11.5px/1.35 var(--mono,ui-monospace,monospace);color:var(--rot-schrift,#C2311D)}
+.gb-bau-unter{margin-top:14px;font:400 11px/1.5 var(--mono,ui-monospace,monospace);color:var(--grau-2,#68686D)}
+/* Startzustand, gesetzt vom kleinen Skript im HTML, solange die Szene auf ihren Lauf wartet */
+.gb-wartet .gb-bau-seite{transform:rotateX(40deg) rotateZ(-4deg) scale(.9)}
+.gb-wartet .gb-bau-code{transform:translateZ(120px)}
+.gb-wartet .gb-bau-fenster,.gb-wartet .gb-bau-frage,.gb-wartet .gb-bau-antwort span,.gb-wartet .gb-bau-antwort small{opacity:0}
+.gb-bau .gb-knopf{position:relative;font:600 13px/1 var(--text,system-ui,sans-serif);color:var(--tinte,#111214);background:#fff;border:1px solid var(--haar,#D2D2D7);border-radius:999px;padding:8px 14px;min-height:32px;cursor:pointer;white-space:nowrap}
+.gb-bau .gb-knopf::before{content:"";position:absolute;inset:-8px}
+.gb-bau .gb-knopf:hover{border-color:var(--tinte,#111214)}
+.gb-bau .gb-knopf:focus-visible{outline:2px solid var(--rot,#D23A26);outline-offset:2px}
+.gb-bau .gb-knopf[hidden]{display:block;visibility:hidden}
+@media(max-width:560px){
+  .gb-bau-seite{aspect-ratio:335/400}
+  .gb-bau-leiste{height:30px}
+  .gb-bau-code{left:12px;top:42px;max-width:calc(100% - 24px);font-size:10.5px;padding:6px 8px 6px 7px}
+  .gb-bau-inhalt{left:14px;top:88px;width:60%}
+  .gb-bau-inhalt u,.gb-bau-inhalt i:nth-child(4){display:none}
+  .gb-bau-fenster{right:12px;bottom:12px;width:calc(100% - 44px);font-size:13px}
+  .gb-bau-knopf{right:12px;bottom:12px}
+}
