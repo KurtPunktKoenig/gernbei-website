@@ -20,6 +20,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="haus.css">
 <link rel="stylesheet" href="startseite.css">
+<link rel="stylesheet" href="hund.css">
+<link rel="stylesheet" href="faelle-buehne.css">
 </head>
 <body>
 
@@ -51,7 +53,74 @@
     <h1>Ein Satz, und die Arbeit macht Gernbei.</h1>
     <p class="lead dunkler">Mehr Zeit für das, womit Sie Ihr Geld verdienen.</p>
     <p class="slogan-antwort">KI? <span>Gern dabei.</span></p>
-    <figure class="schaubild-kopf"><img src="bilder/gernbei-schaubild-so-arbeitet-gernbei.webp" width="1376" height="768" fetchpriority="high" alt="So arbeitet Gernbei: 1 Ablegen, 2 Wiederfinden, 3 Fertig zum Abschicken"></figure>
+    <figure class="gb-hund" data-gb-hund>
+      <script>/* Startzustand vor dem ersten Zeichnen; meldet sich hund.js nicht, steht nach 3 Sekunden das fertige Bild */
+      (function(f){if(!f.animate||!window.IntersectionObserver||!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches)return;f.classList.add("gb-wartet");setTimeout(function(){if(!f.gbBereit)f.classList.remove("gb-wartet")},3000)})(document.currentScript.parentNode)</script>
+      <div class="gb-hund-zeile">
+        <p class="gb-hund-satz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span>„Was ist eigentlich mit dem Angebot Bad Müller?“</span></p>
+        <button type="button" class="gb-knopf" hidden>Anhalten</button>
+      </div>
+      <div class="gb-hund-buehne">
+        <svg viewBox="0 0 620 230" aria-hidden="true" focusable="false">
+          <path class="gb-l" d="M8 205H612"/>
+          <!-- Ablage -->
+          <g class="gb-n" transform="translate(275 205)">
+            <rect class="gb-w" x="-30" y="-66" width="30" height="44" rx="2" transform="rotate(-7 -15 -44)"/>
+            <rect class="gb-w" x="6" y="-64" width="28" height="44" rx="2" transform="rotate(8 20 -42)"/>
+            <rect class="gb-w" x="-9" y="-70" width="30" height="48" rx="2"/>
+            <g class="gb-hund-b1"><rect class="gb-w" x="-17" y="-80" width="32" height="60" rx="2"/><path class="gb-d" d="M-10-69h18M-10-61h18"/><path class="gb-r" d="M5-80h10v12z"/></g>
+            <path class="gb-g" d="M-44-48h88l-5 48h-78z"/>
+            <rect class="gb-w" x="-15" y="-33" width="30" height="13" rx="2"/>
+          </g>
+          <!-- Tisch -->
+          <g class="gb-n">
+            <path class="gb-t" d="M508 158h10v47h-10zM594 158h10v47h-10z"/>
+            <path class="gb-w" d="M514 130h84l14 16H498z"/>
+            <path class="gb-t" d="M498 146h114v12H498z"/>
+          </g>
+          <!-- Hund, Ursprung am Boden unter der Mitte -->
+          <g class="gb-hund-tier"><g transform="scale(1.1)">
+            <g class="gb-n">
+              <g transform="translate(49 -60)"><path class="gb-hund-bein gb-b2 gb-rd" d="M-8-8C-9 12-7 34-6 50c-1 6 1 10 7 10h9c6 0 6-8-1-9C8 34 9 12 9-8z"/></g>
+              <g transform="translate(-25 -66)"><path class="gb-hund-bein gb-b1 gb-rd" d="M-15-10C-19 8-9 22-7 34c-3 9-3 20-1 26-1 4 2 6 7 6h10c6 0 6-8-1-9 0-8-2-16 0-23C12 20 17 4 13-10z"/></g>
+            </g>
+            <g class="gb-a">
+              <g class="gb-hund-ober"><g transform="translate(-52 -86)"><path class="gb-hund-rute" d="M6 8C-12 12-34 2-46-28c-3-9 4-14 9-7C-30-22-16-12 6-12z"/></g><path d="M-54-80c-2-16 12-22 30-20 18 2 38 0 54-4 14-3 28 4 30 20 2 16-6 32-20 34-12 2-24-6-40-10-14-3-24 0-34 4-10 4-18-2-20-12-1-4 0-8 0-12z"/></g>
+              <g transform="translate(-36 -66)"><path class="gb-hund-bein gb-b2" d="M-15-10C-19 8-9 22-7 34c-3 9-3 20-1 26-1 4 2 6 7 6h10c6 0 6-8-1-9 0-8-2-16 0-23C12 20 17 4 13-10z"/></g>
+              <g transform="translate(38 -60)"><path class="gb-hund-bein gb-b1" d="M-8-8C-9 12-7 34-6 50c-1 6 1 10 7 10h9c6 0 6-8-1-9C8 34 9 12 9-8z"/></g>
+              <g class="gb-hund-ober"><g transform="translate(46 -92)"><g class="gb-hund-kopf">
+                <g class="gb-hund-b2 gb-n" transform="translate(50 -18) rotate(14)"><rect class="gb-w" x="-4" y="-2" width="32" height="42" rx="2"/><path class="gb-d" d="M3 12h18M3 20h18M3 28h12"/><path class="gb-r" d="M18-2h10v12z"/></g>
+                <path d="M-16 10C-12-12-6-30 6-42c8-10 24-10 32-2 4 4 6 8 10 10 8 1 14 4 14 10 0 6-6 10-16 11-8 1-12 5-18 9-6 6-8 14-10 22z"/></g></g></g>
+            </g>
+            <g class="gb-i">
+              <g class="gb-hund-ober"><g transform="translate(-52 -86)"><path class="gb-hund-rute" d="M6 8C-12 12-34 2-46-28c-3-9 4-14 9-7C-30-22-16-12 6-12z"/></g><path d="M-54-80c-2-16 12-22 30-20 18 2 38 0 54-4 14-3 28 4 30 20 2 16-6 32-20 34-12 2-24-6-40-10-14-3-24 0-34 4-10 4-18-2-20-12-1-4 0-8 0-12z"/></g>
+              <g transform="translate(-36 -66)"><g class="gb-hund-bein gb-b2"><path d="M-15-10C-19 8-9 22-7 34c-3 9-3 20-1 26-1 4 2 6 7 6h10c6 0 6-8-1-9 0-8-2-16 0-23C12 20 17 4 13-10z"/><path class="gb-f" d="M13-9c3 10 0 22-4 32"/></g></g>
+              <g transform="translate(38 -60)"><g class="gb-hund-bein gb-b1"><path d="M-8-8C-9 12-7 34-6 50c-1 6 1 10 7 10h9c6 0 6-8-1-9C8 34 9 12 9-8z"/><path class="gb-f" d="M-8-6c-1 8-1 16 0 24"/></g></g>
+              <g class="gb-hund-ober"><g transform="translate(46 -92)"><g class="gb-hund-kopf"><path d="M-16 10C-12-12-6-30 6-42c8-10 24-10 32-2 4 4 6 8 10 10 8 1 14 4 14 10 0 6-6 10-16 11-8 1-12 5-18 9-6 6-8 14-10 22z"/>
+                <path class="gb-f" d="M59-20c-5 5-13 6-18 0"/>
+                <ellipse class="gb-t" cx="60" cy="-27" rx="5" ry="4.5"/>
+                <ellipse class="gb-hund-auge gb-t" cx="42" cy="-37" rx="2.8" ry="3.2"/>
+                <g transform="translate(16 -44)"><path class="gb-hund-ohr gb-o" d="M-2-2c-10 0-18 10-18 24 0 10 6 16 12 14C0 34 4 20 6 6 6 0 2-2-2-2z"/></g>
+              </g></g></g>
+            </g>
+          </g></g>
+        </svg>
+        <!-- Das fertige Blatt richtet sich auf (CSS-3D), damit der Haken zu lesen ist -->
+        <div class="gb-hund-fertig" aria-hidden="true"><svg viewBox="0 0 84 84">
+          <g class="gb-n">
+            <rect class="gb-w" x="6" y="6" width="52" height="70" rx="3" transform="rotate(-4 32 41)"/>
+            <path class="gb-d" d="M15 22h30M15 31h30M16 40h18" transform="rotate(-4 32 41)"/>
+            <path class="gb-hund-haken" pathLength="1" d="M18 55l9 10 20-27"/>
+            <g class="gb-hund-brief"><path class="gb-w" d="M38 48h42v30H38z"/><path class="gb-f" d="M38 48l21 17 21-17"/></g>
+          </g>
+        </svg></div>
+      </div>
+      <ol class="gb-hund-schritte">
+        <li>Ablegen</li>
+        <li>Wiederfinden</li>
+        <li>Fertig zum Abschicken</li>
+      </ol>
+    </figure>
     <div class="vorteile mitte"><span><a href="#daten">Ihre Daten liegen in der EU</a></span><span>monatlich kündbar</span><span>persönlich eingerichtet aus Würzburg</span></div>
     <div class="knoepfe kopf-knoepfe"><a class="knopf" href="#aufgaben">Was liegt bei Ihnen auf dem Tisch?</a><a class="knopf hell" href="#faelle">Drei Fälle aus dem Alltag</a></div>
   </div>
@@ -221,11 +290,22 @@
       <h3>Feierabend statt Büroabend.</h3>
       <p class="f-unter">Den ganzen Tag Baustelle. Abends wartet das Büro.</p>
     </header>
-    <div class="bildgeschichte">
-      <figure class="bg-bild"><img src="bilder/fall-handwerk-1.webp" width="960" height="720" loading="lazy" alt="Zeichnung: Ein Handwerksmeister sitzt abends müde am Schreibtisch seiner Werkstatt vor Zetteln und Laptop."><figcaption><b>Das Problem</b>Abends noch Angebote schreiben.</figcaption></figure>
-      <figure class="bg-bild"><img src="bilder/fall-handwerk-2.webp" width="960" height="720" loading="lazy" alt="Zeichnung: Der Meister fotografiert auf der Baustelle mit dem Handy einen Zettel, ein roter Hund schaut zu."><figcaption><b>So einfach</b>Fotografieren statt abtippen.</figcaption></figure>
-      <figure class="bg-bild"><img src="bilder/fall-handwerk-3.webp" width="960" height="720" loading="lazy" alt="Zeichnung: Der rote Hund bringt dem Meister ein fertiges Blatt mit rotem Haken."><figcaption><b>Das Ergebnis</b>Gernbei hat den Bericht vorbereitet.</figcaption></figure>
-      <figure class="bg-bild"><img src="bilder/fall-handwerk-4.webp" width="960" height="720" loading="lazy" alt="Zeichnung: Der Meister schließt vor der roten Abendsonne gut gelaunt die Werkstatt ab."><figcaption><b>Der Gewinn</b>Rechtzeitig zu Hause.</figcaption></figure>
+    <div class="gb-ablauf" data-gb-ablauf>
+      <div class="gb-ablauf-stapel">
+        <figure class="gb-ablauf-blatt"><img src="bilder/fall-handwerk-1.webp" width="960" height="720" loading="lazy" decoding="async" alt="Zeichnung: Ein Handwerksmeister sitzt abends müde am Schreibtisch seiner Werkstatt vor Zetteln und Laptop."></figure>
+        <figure class="gb-ablauf-blatt"><img src="bilder/fall-handwerk-2.webp" width="960" height="720" loading="lazy" decoding="async" alt="Zeichnung: Der Meister fotografiert auf der Baustelle mit dem Handy einen Zettel, ein roter Hund schaut zu."></figure>
+        <figure class="gb-ablauf-blatt"><img src="bilder/fall-handwerk-3.webp" width="960" height="720" loading="lazy" decoding="async" alt="Zeichnung: Der rote Hund bringt dem Meister ein fertiges Blatt mit rotem Haken."></figure>
+        <figure class="gb-ablauf-blatt"><img src="bilder/fall-handwerk-4.webp" width="960" height="720" loading="lazy" decoding="async" alt="Zeichnung: Der Meister schließt vor der roten Abendsonne gut gelaunt die Werkstatt ab."></figure>
+      </div>
+      <div class="gb-ablauf-seite">
+        <ol class="gb-ablauf-schritte" role="radiogroup" aria-label="Der Ablauf in vier Bildern">
+          <li><label><input type="radio" name="gb-ablauf-handwerk" value="1"><span><b>Das Problem</b>Abends noch Angebote schreiben.</span></label></li>
+          <li><label><input type="radio" name="gb-ablauf-handwerk" value="2"><span><b>So einfach</b>Fotografieren statt abtippen.</span></label></li>
+          <li><label><input type="radio" name="gb-ablauf-handwerk" value="3"><span><b>Das Ergebnis</b>Gernbei hat den Bericht vorbereitet.</span></label></li>
+          <li><label><input type="radio" name="gb-ablauf-handwerk" value="4" checked><span><b>Der Gewinn</b>Rechtzeitig zu Hause.</span></label></li>
+        </ol>
+        <button type="button" class="gb-knopf" hidden>Anhalten</button>
+      </div>
     </div>
     <div class="f-doing">
       <p class="marke">Ein Satz, und die Arbeit macht Gernbei</p>
@@ -265,11 +345,22 @@
       <h3>Weniger unbezahlte Arbeitsstunden.</h3>
       <p class="f-unter">Die Kundenarbeit ist erledigt. Der Rest wartet am Sonntagabend.</p>
     </header>
-    <div class="bildgeschichte">
-      <figure class="bg-bild"><img src="bilder/fall-dienst-1.webp" width="960" height="720" loading="lazy" alt="Zeichnung: Eine Maklerin sitzt am Sonntagabend erschöpft am Küchentisch vor Laptop und Unterlagen."><figcaption><b>Das Problem</b>Die Kundenarbeit ist längst erledigt.</figcaption></figure>
-      <figure class="bg-bild"><img src="bilder/fall-dienst-2.webp" width="960" height="720" loading="lazy" alt="Zeichnung: Die Maklerin spricht vor einem Haus ins Handy, ein roter Hund hört zu."><figcaption><b>So einfach</b>Sagen: wie beim letzten Mal.</figcaption></figure>
-      <figure class="bg-bild"><img src="bilder/fall-dienst-3.webp" width="960" height="720" loading="lazy" alt="Zeichnung: Der rote Hund legt der Maklerin ein fertiges Blatt mit rotem Haken auf den Schreibtisch."><figcaption><b>Das Ergebnis</b>Der Entwurf steht. Jede Zusage mit Datum.</figcaption></figure>
-      <figure class="bg-bild"><img src="bilder/fall-dienst-4.webp" width="960" height="720" loading="lazy" alt="Zeichnung: Die Maklerin übergibt einem Paar vor der Haustür den Schlüssel, alle lächeln."><figcaption><b>Der Gewinn</b>Mehr Zeit für zahlende Kunden.</figcaption></figure>
+    <div class="gb-ablauf" data-gb-ablauf>
+      <div class="gb-ablauf-stapel">
+        <figure class="gb-ablauf-blatt"><img src="bilder/fall-dienst-1.webp" width="960" height="720" loading="lazy" decoding="async" alt="Zeichnung: Eine Maklerin sitzt am Sonntagabend erschöpft am Küchentisch vor Laptop und Unterlagen."></figure>
+        <figure class="gb-ablauf-blatt"><img src="bilder/fall-dienst-2.webp" width="960" height="720" loading="lazy" decoding="async" alt="Zeichnung: Die Maklerin spricht vor einem Haus ins Handy, ein roter Hund hört zu."></figure>
+        <figure class="gb-ablauf-blatt"><img src="bilder/fall-dienst-3.webp" width="960" height="720" loading="lazy" decoding="async" alt="Zeichnung: Der rote Hund legt der Maklerin ein fertiges Blatt mit rotem Haken auf den Schreibtisch."></figure>
+        <figure class="gb-ablauf-blatt"><img src="bilder/fall-dienst-4.webp" width="960" height="720" loading="lazy" decoding="async" alt="Zeichnung: Die Maklerin übergibt einem Paar vor der Haustür den Schlüssel, alle lächeln."></figure>
+      </div>
+      <div class="gb-ablauf-seite">
+        <ol class="gb-ablauf-schritte" role="radiogroup" aria-label="Der Ablauf in vier Bildern">
+          <li><label><input type="radio" name="gb-ablauf-dienst" value="1"><span><b>Das Problem</b>Die Kundenarbeit ist längst erledigt.</span></label></li>
+          <li><label><input type="radio" name="gb-ablauf-dienst" value="2"><span><b>So einfach</b>Sagen: wie beim letzten Mal.</span></label></li>
+          <li><label><input type="radio" name="gb-ablauf-dienst" value="3"><span><b>Das Ergebnis</b>Der Entwurf steht. Jede Zusage mit Datum.</span></label></li>
+          <li><label><input type="radio" name="gb-ablauf-dienst" value="4" checked><span><b>Der Gewinn</b>Mehr Zeit für zahlende Kunden.</span></label></li>
+        </ol>
+        <button type="button" class="gb-knopf" hidden>Anhalten</button>
+      </div>
     </div>
     <div class="f-doing">
       <p class="marke">Ein Satz, und die Arbeit macht Gernbei</p>
@@ -306,11 +397,22 @@
       <h3>Nicht jeder muss alles wissen.</h3>
       <p class="f-unter">„Frag den Peter.“ Alle fragen Peter. Und Peter geht in zwei Jahren in Rente.</p>
     </header>
-    <div class="bildgeschichte">
-      <figure class="bg-bild"><img src="bilder/fall-team-1.webp" width="960" height="720" loading="lazy" alt="Zeichnung: Drei Kollegen warten mit Plänen an Peters Schreibtisch, Peter telefoniert."><figcaption><b>Das Problem</b>Ohne Peter geht es nicht weiter.</figcaption></figure>
-      <figure class="bg-bild"><img src="bilder/fall-team-2.webp" width="960" height="720" loading="lazy" alt="Zeichnung: Lukas tippt seine Frage am Rechner, ein roter Hund spitzt die Ohren, Peter arbeitet im Hintergrund weiter."><figcaption><b>So einfach</b>Gernbei fragen statt Kollegen suchen.</figcaption></figure>
-      <figure class="bg-bild"><img src="bilder/fall-team-3.webp" width="960" height="720" loading="lazy" alt="Zeichnung: Der rote Hund bringt Lukas ein Blatt mit rotem Haken aus dem Regal der Ordner."><figcaption><b>Das Ergebnis</b>Die Antwort liegt vor, mit Fundstelle.</figcaption></figure>
-      <figure class="bg-bild"><img src="bilder/fall-team-4.webp" width="960" height="720" loading="lazy" alt="Zeichnung: Abschied im Büro mit roten Luftballons, Peter winkt an der Tür, Lukas arbeitet entspannt weiter."><figcaption><b>Der Gewinn</b>Peter geht in Rente. Sein Wissen bleibt.</figcaption></figure>
+    <div class="gb-ablauf" data-gb-ablauf>
+      <div class="gb-ablauf-stapel">
+        <figure class="gb-ablauf-blatt"><img src="bilder/fall-team-1.webp" width="960" height="720" loading="lazy" decoding="async" alt="Zeichnung: Drei Kollegen warten mit Plänen an Peters Schreibtisch, Peter telefoniert."></figure>
+        <figure class="gb-ablauf-blatt"><img src="bilder/fall-team-2.webp" width="960" height="720" loading="lazy" decoding="async" alt="Zeichnung: Lukas tippt seine Frage am Rechner, ein roter Hund spitzt die Ohren, Peter arbeitet im Hintergrund weiter."></figure>
+        <figure class="gb-ablauf-blatt"><img src="bilder/fall-team-3.webp" width="960" height="720" loading="lazy" decoding="async" alt="Zeichnung: Der rote Hund bringt Lukas ein Blatt mit rotem Haken aus dem Regal der Ordner."></figure>
+        <figure class="gb-ablauf-blatt"><img src="bilder/fall-team-4.webp" width="960" height="720" loading="lazy" decoding="async" alt="Zeichnung: Abschied im Büro mit roten Luftballons, Peter winkt an der Tür, Lukas arbeitet entspannt weiter."></figure>
+      </div>
+      <div class="gb-ablauf-seite">
+        <ol class="gb-ablauf-schritte" role="radiogroup" aria-label="Der Ablauf in vier Bildern">
+          <li><label><input type="radio" name="gb-ablauf-team" value="1"><span><b>Das Problem</b>Ohne Peter geht es nicht weiter.</span></label></li>
+          <li><label><input type="radio" name="gb-ablauf-team" value="2"><span><b>So einfach</b>Gernbei fragen statt Kollegen suchen.</span></label></li>
+          <li><label><input type="radio" name="gb-ablauf-team" value="3"><span><b>Das Ergebnis</b>Die Antwort liegt vor, mit Fundstelle.</span></label></li>
+          <li><label><input type="radio" name="gb-ablauf-team" value="4" checked><span><b>Der Gewinn</b>Peter geht in Rente. Sein Wissen bleibt.</span></label></li>
+        </ol>
+        <button type="button" class="gb-knopf" hidden>Anhalten</button>
+      </div>
     </div>
     <div class="f-doing">
       <p class="marke">Eine Frage, und die Antwort bringt Gernbei</p>
@@ -480,5 +582,7 @@ document.addEventListener("click", function (e) {
 <script src="szene.js" defer></script>
 <script src="anfrage.js" defer></script>
 <script src="menue.js" defer></script>
+<script src="hund.js" defer></script>
+<script src="faelle-buehne.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,49 @@
+/* Bauteil Hund, 22.12.2026. Diese Datei beschreibt den Endzustand: ohne Skript und bei abgeschalteter
+   Bewegung steht das fertige Bild. Die Bewegung kommt allein aus hund.js (nur Lage und Deckkraft). */
+.gb-hund{margin:0 auto 22px;max-width:620px;text-align:left}
+.gb-hund-zeile{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:8px}
+.gb-hund-satz{display:flex;align-items:flex-start;gap:8px;margin:0;padding:10px 16px 10px 12px;
+  background:var(--tinte,#111214);color:#fff;border-radius:18px 18px 18px 4px;font:500 16px/1.4 var(--text,system-ui,sans-serif)}
+.gb-hund-satz svg{flex:none;width:20px;height:20px;margin-top:1px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gb-hund-buehne{position:relative;aspect-ratio:620/230}
+.gb-hund-buehne>svg{display:block;width:100%;height:100%;overflow:visible}
+.gb-hund svg .gb-n,.gb-hund svg .gb-a{stroke:var(--tinte,#111214);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.gb-hund svg .gb-a{fill:var(--tinte,#111214);stroke-width:8}
+.gb-hund svg .gb-i{fill:var(--rot,#D23A26);stroke:none}
+.gb-hund .gb-l{fill:none;stroke:var(--tinte,#111214);stroke-width:3;stroke-linecap:round}
+.gb-hund .gb-w{fill:#fff}
+.gb-hund .gb-g{fill:#C9C9CE}
+.gb-hund .gb-t{fill:var(--tinte,#111214)}
+.gb-hund .gb-r{fill:var(--rot,#D23A26)}
+.gb-hund .gb-rd{fill:#AE2D1C}
+.gb-hund .gb-f{fill:none;stroke:var(--tinte,#111214);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.gb-hund .gb-o{fill:#AE2D1C;stroke:var(--tinte,#111214);stroke-width:3;stroke-linejoin:round}
+.gb-hund .gb-d{fill:none;stroke:#B4B4BA;stroke-width:2.5}
+.gb-hund-tier{transform:translate(378px,205px)}
+.gb-hund-b1,.gb-hund-b2{opacity:0}
+/* Startzustand, gesetzt vom kleinen Skript im HTML, solange die Szene auf ihren Lauf wartet */
+.gb-wartet .gb-hund-tier{transform:translate(108px,205px)}
+.gb-wartet .gb-hund-kopf{transform:rotate(-8deg)}
+.gb-wartet .gb-hund-fertig svg,.gb-wartet .gb-hund-satz{opacity:0}
+.gb-wartet .gb-hund-schritte li{opacity:.3}
+.gb-hund-haken{fill:none;stroke:var(--rot,#D23A26);stroke-width:6;stroke-dasharray:1;stroke-dashoffset:0}
+.gb-hund-fertig{position:absolute;left:83.5%;top:24.3%;width:13.55%;height:36.5%;perspective:240px;perspective-origin:50% 100%;pointer-events:none}
+.gb-hund-fertig svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 100%;transform:rotateX(8deg)}
+.gb-hund-schritte{list-style:none;counter-reset:gbh;display:flex;justify-content:space-between;gap:8px 16px;margin:12px 0 0;padding:0}
+.gb-hund-schritte li{counter-increment:gbh;display:flex;align-items:flex-start;gap:8px;white-space:nowrap;font:600 16px/1.25 var(--display,system-ui,sans-serif);letter-spacing:-.015em;color:var(--tinte,#111214)}
+.gb-hund-schritte li::before{content:counter(gbh);flex:none;width:24px;height:24px;margin-top:-2px;border-radius:50%;background:var(--rot,#D23A26);color:#fff;font:600 13px/24px var(--text,system-ui,sans-serif);text-align:center}
+.gb-knopf{font:600 13px/1 var(--text,system-ui,sans-serif);color:var(--tinte,#111214);background:#fff;border:1px solid var(--haar,#D2D2D7);border-radius:999px;padding:8px 14px;min-height:32px;cursor:pointer;white-space:nowrap}
+.gb-knopf::before{content:"";position:absolute;inset:-8px}
+.gb-knopf:hover{border-color:var(--tinte,#111214)}
+.gb-knopf:focus-visible{outline:2px solid var(--rot,#D23A26);outline-offset:2px}
+.gb-knopf[hidden]{display:none}
+.gb-hund-zeile .gb-knopf{position:relative;flex:none}
+.gb-hund-zeile .gb-knopf[hidden]{display:block;visibility:hidden}
+@media(max-width:560px){
+  .gb-hund-zeile{gap:8px}
+  .gb-hund-satz{font-size:14px;line-height:1.35;padding:9px 12px 9px 10px;gap:6px}
+  .gb-hund-satz svg{width:18px;height:18px}
+  /* untereinander und links: rechts unten bleibt Platz für den Fragen-Knopf der Seite */
+  .gb-hund-schritte{flex-direction:column;gap:8px;padding-right:76px}
+  .gb-hund-schritte li{font-size:15px}
+}

@@ -1,0 +1,49 @@
+/* Bauteil Fall-Bühne, 22.12.2026: die vier Bilder eines Falls als Stapel. Das obere Blatt klappt deckend
+   nach hinten weg (Scharnier links, in die Tiefe), es verdeckt dabei nichts außerhalb des Stapels.
+   Die Schrittanzeige sind vier Wahlknöpfe, der Stand kommt allein aus :checked. Ohne Skript steht das letzte Bild,
+   alle vier Zeilen sind zu lesen und anzutippen. faelle-buehne.js spielt nur ab. Bewegt werden Lage und Deckkraft. */
+.gb-ablauf{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 32px;align-items:center;padding:24px 34px 0}
+.gb-ablauf-stapel{position:relative;aspect-ratio:4/3;margin:0 24px 24px 0;perspective:1200px;perspective-origin:50% 50%}
+.gb-ablauf-blatt{position:absolute;inset:0;margin:0;z-index:5;transform-origin:0 50%;transform:rotateY(88deg);opacity:0;visibility:hidden;
+  backface-visibility:hidden;transition:transform .65s cubic-bezier(.5,0,.6,1),opacity .12s linear .53s,visibility 0s .65s}
+.gb-ablauf-blatt img{display:block;width:100%;height:100%;object-fit:cover;border-radius:14px;border:1.5px solid var(--tinte,#111214);background:#FBFAF6}
+/* Das nächste Blatt zeigt schon sein Bild, die Blätter darunter sind blankes Papier */
+.gb-ablauf-blatt::after{content:"";position:absolute;inset:0;border-radius:14px;border:1.5px solid var(--tinte,#111214);background:#EDEDEF;opacity:0;transition:opacity .5s}
+/* Lage je Stand: vorn, dahinter eins, zwei, drei. Vorbei ist die Grundstellung oben. */
+.gb-ablauf-blatt:nth-child(4),
+.gb-ablauf:has(li:nth-child(1) input:checked) .gb-ablauf-blatt:nth-child(1),
+.gb-ablauf:has(li:nth-child(2) input:checked) .gb-ablauf-blatt:nth-child(2),
+.gb-ablauf:has(li:nth-child(3) input:checked) .gb-ablauf-blatt:nth-child(3){z-index:4;transform:none;opacity:1;visibility:visible;transition:transform .65s cubic-bezier(.3,.7,.2,1),opacity .12s,visibility 0s}
+.gb-ablauf:has(li:nth-child(1) input:checked) .gb-ablauf-blatt:nth-child(2),
+.gb-ablauf:has(li:nth-child(2) input:checked) .gb-ablauf-blatt:nth-child(3),
+.gb-ablauf:has(li:nth-child(3) input:checked) .gb-ablauf-blatt:nth-child(4){z-index:3;transform:translate3d(8px,8px,-12px);opacity:1;visibility:visible;transition:transform .65s cubic-bezier(.3,.7,.2,1),opacity .12s,visibility 0s}
+.gb-ablauf:has(li:nth-child(1) input:checked) .gb-ablauf-blatt:nth-child(3),
+.gb-ablauf:has(li:nth-child(2) input:checked) .gb-ablauf-blatt:nth-child(4){z-index:2;transform:translate3d(16px,16px,-24px);opacity:1;visibility:visible;transition:transform .65s cubic-bezier(.3,.7,.2,1),opacity .12s,visibility 0s}
+.gb-ablauf:has(li:nth-child(1) input:checked) .gb-ablauf-blatt:nth-child(4){z-index:1;transform:translate3d(24px,24px,-36px);opacity:1;visibility:visible;transition:transform .65s cubic-bezier(.3,.7,.2,1),opacity .12s,visibility 0s}
+
+.gb-ablauf-schritte{list-style:none;counter-reset:gba;display:grid;gap:8px;margin:0;padding:0}
+.gb-ablauf-schritte li{counter-increment:gba}
+.gb-ablauf-schritte label{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 12px;align-items:start;min-height:56px;padding:11px 14px 12px 12px;
+  border:1.5px solid transparent;border-radius:14px;background:var(--papier-2,#F5F5F7);cursor:pointer;overflow:hidden;font:600 17px/1.25 var(--display,system-ui,sans-serif);letter-spacing:-.015em;color:var(--tinte-2,#3A3B40)}
+.gb-ablauf-schritte input{position:absolute;left:12px;top:12px;width:28px;height:28px;margin:0;opacity:0;cursor:pointer}
+.gb-ablauf-schritte label::before{content:counter(gba);width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--tinte,#111214);background:#fff;color:var(--tinte,#111214);font:600 14px/28px var(--text,system-ui,sans-serif);text-align:center}
+.gb-ablauf-schritte b{display:block;font:500 11.5px var(--mono,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--rot-schrift,#C2311D);margin-bottom:3px}
+.gb-ablauf-schritte label:hover{border-color:var(--haar,#D2D2D7)}
+.gb-ablauf-schritte label:has(input:checked){background:#fff;border-color:var(--tinte,#111214);color:var(--tinte,#111214)}
+.gb-ablauf-schritte label:has(input:checked)::before{background:var(--rot,#D23A26);box-shadow:none;color:#fff}
+.gb-ablauf-schritte label:has(input:focus-visible){outline:2px solid var(--rot,#D23A26);outline-offset:2px}
+/* Laufzeit des Schritts, nur während des Abspielens */
+.gb-ablauf-schritte label::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--rot,#D23A26);transform:scaleX(0);transform-origin:0 50%}
+.gb-laeuft .gb-ablauf-schritte label:has(input:checked)::after{animation:gb-ablauf-zeit 1.45s linear both}
+@keyframes gb-ablauf-zeit{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.gb-ablauf-seite .gb-knopf{position:relative;margin-top:12px}
+.gb-ablauf-seite .gb-knopf[hidden]{display:inline-block;visibility:hidden}
+@media(max-width:860px){
+  .gb-ablauf{grid-template-columns:minmax(0,1fr);padding:18px 18px 0;gap:4px}
+  .gb-ablauf-stapel{margin:0 18px 18px 0}
+  .gb-ablauf-schritte{gap:6px}
+  .gb-ablauf-schritte label{font-size:16px;padding:10px 12px 11px;min-height:52px}
+}
+@media(prefers-reduced-motion:reduce){.gb-ablauf-blatt:nth-child(n),.gb-ablauf-blatt:nth-child(n)::after{transition:none!important}}
+.gb-ablauf:has(li:nth-child(1) input:checked) .gb-ablauf-blatt:nth-child(n+3)::after,
+.gb-ablauf:has(li:nth-child(2) input:checked) .gb-ablauf-blatt:nth-child(4)::after{opacity:1}
