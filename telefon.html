@@ -24,10 +24,10 @@
 .paar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .paar a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;padding:6px 12px;border:1px solid var(--tinte);color:var(--tinte);text-decoration:none;background:#fff}
 .paar a[aria-current]{background:var(--tinte);color:#fff}
-.anruf{counter-reset:schritt;list-style:none;padding:0;margin:0 auto;max-width:56rem;border-top:1px solid var(--tinte)}
-.anruf li{counter-increment:schritt;display:grid;grid-template-columns:3rem 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--haar);color:var(--tinte-2)}
-.anruf li::before{content:counter(schritt);font-family:var(--display);font-weight:600;font-size:18px;color:var(--rot)}
-.anruf small{display:block;font-family:var(--mono);font-size:11px;color:var(--grau-2);margin-top:4px}
+.anruf-schritte{counter-reset:schritt;list-style:none;padding:0;margin:0 auto;max-width:56rem;border-top:1px solid var(--tinte)}
+.anruf-schritte li{counter-increment:schritt;display:grid;grid-template-columns:3rem 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--haar);color:var(--tinte-2)}
+.anruf-schritte li::before{content:counter(schritt);font-family:var(--display);font-weight:600;font-size:18px;color:var(--rot)}
+.anruf-schritte small{display:block;font-family:var(--mono);font-size:11px;color:var(--grau-2);margin-top:4px}
 </style>
 </head>
 <body class="tusche">
@@ -114,7 +114,7 @@
     <p class="ueber">So läuft ein Anruf</p>
     <h2>Vier Schritte, für Ihren Anrufer.</h2>
   </div>
-  <ol class="anruf">
+  <ol class="anruf-schritte">
     <li><div>Er nimmt ab und sagt, dass er eine KI ist.</div></li>
     <li><div>Er beantwortet die Frage kurz, aus Ihren Inhalten.</div></li>
     <li><div>Will der Anrufer einen Rückruf: Anliegen, Nummer, auf Wunsch Name und Wunschzeit. Er fasst zusammen und speichert nach dem Ja.</div></li>
