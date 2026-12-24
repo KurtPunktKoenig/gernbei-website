@@ -38,3 +38,73 @@
 @media(max-width:560px){.gb-peter-zeile{gap:14px;align-items:flex-start}.gb-peter-zeile img{height:118px}}
 .gb-peter-zeile .pt-peter{min-width:0}
 @media(max-width:560px){.gb-peter-zeile .pt-peter a{white-space:normal;display:inline-block;margin-left:0}}
+
+/* ==== Tiefe auf der Figurenseite, Entwurf 24.12.2026 ====
+   Räumliche Teile, reines CSS. Diese Regeln beschreiben den fertigen Zustand: ohne Skript steht alles lesbar da.
+   Schräg heißt ansehen, gerade heißt tun: schräg stehen nur Handy, Tafeln der Einrichtung und Preisschild, kein Knopf.
+   Gemalte Figuren gleiten und kippen nicht (Kurt 24.12.2026), sie bekommen Boden und Schatten. Bewegt werden Lage und Deckkraft. */
+
+/* 1. Kopf und Fallkarten: die Figuren stehen auf einem Boden, der auf den Betrachter zuläuft */
+.gb-fig-flaeche,.gb-kurzfall .gb-tausch-buehne::before{content:"";position:absolute;left:-5%;right:-5%;top:71%;height:62%;pointer-events:none;transform-origin:50% 0;transform:perspective(520px) rotateX(64deg);
+  background-image:linear-gradient(var(--haar,#D2D2D7) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--haar,#D2D2D7) 1.5px,transparent 1.5px);background-size:40px 40px;background-position:50% 0;
+  -webkit-mask-image:linear-gradient(transparent 0,#000 16%,rgba(0,0,0,.55) 60%,transparent 96%);mask-image:linear-gradient(transparent 0,#000 16%,rgba(0,0,0,.55) 60%,transparent 96%)}
+.gb-kurzfall .gb-tausch-buehne::before{left:0;right:0;top:68%;height:74%;background-size:30px 30px}
+.gb-fig-buehne .gb-fig-boden,.gb-kurzfall .gb-fig-boden{display:none}
+#top{overflow-x:clip}
+.gb-kurz.tiefe .gb-kurzfall{overflow:clip}
+.gb-fig-schatten{position:absolute;bottom:.4%;height:5.2%;border-radius:50%;background:#111214;opacity:.13;pointer-events:none}
+.gb-fs-meister{left:71.5%;width:21%}
+.gb-fs-hund{left:25%;width:36%}
+.gb-wartet .gb-fig-schatten{opacity:0}
+@media(max-width:560px){.gb-fs-meister{left:74.5%;width:22%}.gb-fs-hund{left:17%;width:41%}}
+
+/* 2. Aufgaben: das Gerät steht schräg im Raum und dreht sich bei der Wahl einmal mit */
+.tiefe-geraet{display:flex;flex-direction:column;align-items:center;max-width:100%}
+#aufg-szene{perspective:1500px;perspective-origin:30% 40%}
+#aufg-szene .tiefe-geraet{transform:rotateY(-14deg) rotateX(5deg);transform-origin:50% 55%}
+#aufg-szene .ger{box-shadow:0 0 0 1px rgba(0,0,0,.35),1px 0 0 1px #77736d,3px 1px 0 1px #6a6661,5px 1px 0 1px #5b5853,7px 2px 0 1px #4d4a45,46px 60px 70px -34px rgba(0,0,0,.5),20px 24px 30px -18px rgba(0,0,0,.3)}
+#aufg-szene.rechner .ger{box-shadow:0 0 0 1.5px #b9b9be,0 0 0 2.5px #8d8d92,30px 40px 60px -30px rgba(0,0,0,.4)}
+#aufg-szene .tiefe-geraet.schwung{animation:tiefe-schwung .9s cubic-bezier(.4,0,.3,1)}
+@keyframes tiefe-schwung{0%{transform:rotateY(-14deg) rotateX(5deg)}45%{transform:rotateY(10deg) rotateX(-2deg)}100%{transform:rotateY(-14deg) rotateX(5deg)}}
+@media(max-width:900px){
+  #aufg-szene .tiefe-geraet{transform:rotateY(-9deg) rotateX(4deg)}
+  @keyframes tiefe-schwung{0%{transform:rotateY(-9deg) rotateX(4deg)}45%{transform:rotateY(7deg) rotateX(-1deg)}100%{transform:rotateY(-9deg) rotateX(4deg)}}
+}
+
+/* 3. Drei Fälle: die Karten richten sich auf, wenn sie ins Bild kommen, und stehen dann gerade (sie tragen Knöpfe) */
+.gb-kurz.tiefe{perspective:1600px;perspective-origin:50% 0}
+.gb-kurz.tiefe .gb-kurzfall{transform-origin:50% 100%;transition:transform .7s cubic-bezier(.3,.7,.2,1),opacity .45s}
+.tiefe-js .gb-kurz.tiefe:not(.da) .gb-kurzfall{opacity:0;transform:translateY(36px) rotateX(-24deg)}
+.tiefe-js .gb-kurz.tiefe .gb-kurzfall:nth-child(2){transition-delay:.14s}
+.tiefe-js .gb-kurz.tiefe .gb-kurzfall:nth-child(3){transition-delay:.28s}
+
+/* 4. Einrichtung: drei Stationen als aufgestellte Tafeln mit Zeichnung, die mittlere vorn */
+.e-schritte.tiefe{perspective:1400px;perspective-origin:50% 20%;gap:18px;padding:14px 0 10px}
+.e-schritte.tiefe li{position:relative;box-shadow:6px 6px 0 var(--tinte);transform-origin:50% 100%;transition:transform .8s cubic-bezier(.3,.7,.2,1),opacity .5s}
+.e-schritte.tiefe svg{display:block;width:84px;height:64px;margin:0 0 14px;fill:none;stroke:var(--tinte);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.e-schritte.tiefe svg .r{stroke:var(--rot)}
+.e-schritte.tiefe svg .w{fill:#fff}
+.e-schritte.tiefe svg .rf{fill:var(--rot);stroke:none}
+@media(min-width:861px){
+  .e-schritte.tiefe li:nth-child(1){transform:rotateY(16deg) translateZ(-50px)}
+  .e-schritte.tiefe li:nth-child(2){transform:translateY(-12px)}
+  .e-schritte.tiefe li:nth-child(3){transform:rotateY(-16deg) translateZ(-50px)}
+}
+.tiefe-js .e-schritte.tiefe:not(.da) li{opacity:0;transform:translateY(40px) rotateX(-28deg)}
+.tiefe-js .e-schritte.tiefe li:nth-child(2){transition-delay:.18s}
+.tiefe-js .e-schritte.tiefe li:nth-child(3){transition-delay:.36s}
+
+/* 5. Der Preis als Schild */
+.preis-tafel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 40px;align-items:center;perspective:900px}
+.preis-schild{background:#fff;border:1.5px solid var(--tinte);border-radius:16px;padding:18px 26px 16px;box-shadow:7px 7px 0 var(--tinte);transform:rotateY(14deg) rotateX(3deg);transform-origin:0 50%;margin:0}
+.preis-schild b{display:block;font:600 clamp(44px,6vw,64px)/1 var(--display);letter-spacing:-.05em;white-space:nowrap}
+.preis-schild span{display:block;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--rot-schrift);margin-top:8px}
+.preis-punkte{list-style:none;margin:0;padding:0;font-size:17px;line-height:1.5;color:var(--tinte-2)}
+.preis-punkte li{position:relative;padding-left:22px}
+.preis-punkte li::before{content:"";position:absolute;left:0;top:.8em;width:12px;border-top:1.5px solid var(--tinte)}
+.preis-punkte b{color:var(--tinte)}
+@media(max-width:700px){.preis-tafel{grid-template-columns:minmax(0,1fr)}.preis-schild{justify-self:start;transform:rotateY(9deg) rotateX(2deg);margin-bottom:8px}}
+
+@media(prefers-reduced-motion:reduce){
+  #aufg-szene .tiefe-geraet,.gb-kurz.tiefe .gb-kurzfall,.e-schritte.tiefe li{transition:none!important;animation:none!important}
+}

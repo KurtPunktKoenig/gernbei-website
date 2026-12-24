@@ -41,6 +41,9 @@
       spur(q(".gb-fig-stand"), [[0, { opacity: 0 }], [DA, { opacity: 0 }, "linear"], [DA + 120, { opacity: 1 }]]);
       // Der Meister hält das fertige Blatt in der Hand
       spur(q(".gb-fig-meister2"), [[0, { opacity: 0 }], [DA, { opacity: 0 }, "linear"], [DA + 120, { opacity: 1 }]]);
+      // Die Schatten kommen mit ihrer Figur
+      spur(q(".gb-fs-meister"), [[0, { opacity: 0 }, "ease-out"], [500, { opacity: .13 }]]);
+      spur(q(".gb-fs-hund"), [[0, { opacity: 0 }], [LOS, { opacity: 0 }, "ease-out"], [LOS + 450, { opacity: .13 }]]);
       if (lauf[0]) lauf[0].onfinish = function () { if (an) ende(); };
     }
     if (K) { K.hidden = false; K.addEventListener("click", function () { an ? ende() : los(); }); }
@@ -83,4 +86,34 @@
     }, { threshold: [0, .5] }).observe(B);
   }
   [].forEach.call(document.querySelectorAll("[data-gb-tausch]"), function (w) { try { tausch(w); } catch (e) { w.classList.remove("gb-wartet"); } });
+})();
+
+/* Tiefe, Entwurf 24.12.2026: schaltet nur dazu. Fällt dieser Teil aus, steht alles im fertigen Zustand aus figuren-kurz.css. */
+(function () {
+  var ruhe = !window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var IO = "IntersectionObserver" in window;
+  function sicher(f) { try { f(); } catch (e) {} }
+  // Tafeln und Karten richten sich auf, wenn sie ins Bild kommen
+  sicher(function () {
+    var A = [].slice.call(document.querySelectorAll(".e-schritte.tiefe,.gb-kurz.tiefe"));
+    if (!A.length || !IO || ruhe) return;
+    document.documentElement.classList.add("tiefe-js");
+    A.forEach(function (E) {
+      new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { E.classList.add("da"); o.disconnect(); } }, { rootMargin: "0px 0px -12% 0px" }).observe(E);
+    });
+    // Sicherung: nach drei Sekunden steht alles, was schon im Bild sein müsste
+    setTimeout(function () { A.forEach(function (E) { if (E.getBoundingClientRect().top < innerHeight) E.classList.add("da"); }); }, 3000);
+    // Sprung per Anker oder Suche im Text: nichts bleibt unsichtbar
+    window.addEventListener("hashchange", function () { A.forEach(function (E) { E.classList.add("da"); }); });
+  });
+  // Das Gerät dreht sich bei der Wahl einer Aufgabe einmal mit
+  sicher(function () {
+    var W = document.getElementById("aufg-wahl"), G = document.querySelector("#aufg-szene .tiefe-geraet");
+    if (!W || !G || ruhe) return;
+    W.addEventListener("click", function (e) {
+      if (!e.target.closest || !e.target.closest("button")) return;
+      G.classList.remove("schwung"); void G.offsetWidth; G.classList.add("schwung");
+    });
+    G.addEventListener("animationend", function () { G.classList.remove("schwung"); });
+  });
 })();
