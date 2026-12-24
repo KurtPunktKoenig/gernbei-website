@@ -22,6 +22,8 @@
 <link rel="stylesheet" href="startseite.css">
 <link rel="stylesheet" href="hund.css">
 <link rel="stylesheet" href="faelle-buehne.css">
+<link rel="stylesheet" href="figuren.css">
+<link rel="stylesheet" href="figuren-kurz.css">
 </head>
 <body>
 
@@ -53,73 +55,24 @@
     <h1>Ein Satz, und die Arbeit macht Gernbei.</h1>
     <p class="lead dunkler">Mehr Zeit für das, womit Sie Ihr Geld verdienen.</p>
     <p class="slogan-antwort">KI? <span>Gern dabei.</span></p>
-    <figure class="gb-hund" data-gb-hund>
-      <script>/* Startzustand vor dem ersten Zeichnen; meldet sich hund.js nicht, steht nach 3 Sekunden das fertige Bild */
+    <figure class="gb-hund gb-fig" data-gb-fig aria-label="Der Border Collie von Gernbei bringt dem Handwerksmeister das fertige Blatt mit rotem Haken.">
+      <script>/* Startzustand vor dem ersten Zeichnen; meldet sich figuren.js nicht, steht nach 3 Sekunden das fertige Bild */
       (function(f){if(!f.animate||!window.IntersectionObserver||!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches)return;f.classList.add("gb-wartet");setTimeout(function(){if(!f.gbBereit)f.classList.remove("gb-wartet")},3000)})(document.currentScript.parentNode)</script>
       <div class="gb-hund-zeile">
         <p class="gb-hund-satz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span>„Was ist eigentlich mit dem Angebot Bad Müller?“</span></p>
         <button type="button" class="gb-knopf" hidden>Anhalten</button>
       </div>
-      <div class="gb-hund-buehne">
-        <svg viewBox="0 0 620 230" aria-hidden="true" focusable="false">
-          <path class="gb-l" d="M8 205H612"/>
-          <!-- Ablage -->
-          <g class="gb-n" transform="translate(275 205)">
-            <rect class="gb-w" x="-30" y="-66" width="30" height="44" rx="2" transform="rotate(-7 -15 -44)"/>
-            <rect class="gb-w" x="6" y="-64" width="28" height="44" rx="2" transform="rotate(8 20 -42)"/>
-            <rect class="gb-w" x="-9" y="-70" width="30" height="48" rx="2"/>
-            <g class="gb-hund-b1"><rect class="gb-w" x="-17" y="-80" width="32" height="60" rx="2"/><path class="gb-d" d="M-10-69h18M-10-61h18"/><path class="gb-r" d="M5-80h10v12z"/></g>
-            <path class="gb-g" d="M-44-48h88l-5 48h-78z"/>
-            <rect class="gb-w" x="-15" y="-33" width="30" height="13" rx="2"/>
-          </g>
-          <!-- Tisch -->
-          <g class="gb-n">
-            <path class="gb-t" d="M508 158h10v47h-10zM594 158h10v47h-10z"/>
-            <path class="gb-w" d="M514 130h84l14 16H498z"/>
-            <path class="gb-t" d="M498 146h114v12H498z"/>
-          </g>
-          <!-- Hund, Ursprung am Boden unter der Mitte -->
-          <g class="gb-hund-tier"><g transform="scale(1.1)">
-            <g class="gb-n">
-              <g transform="translate(49 -60)"><path class="gb-hund-bein gb-b2 gb-rd" d="M-8-8C-9 12-7 34-6 50c-1 6 1 10 7 10h9c6 0 6-8-1-9C8 34 9 12 9-8z"/></g>
-              <g transform="translate(-25 -66)"><path class="gb-hund-bein gb-b1 gb-rd" d="M-15-10C-19 8-9 22-7 34c-3 9-3 20-1 26-1 4 2 6 7 6h10c6 0 6-8-1-9 0-8-2-16 0-23C12 20 17 4 13-10z"/></g>
-            </g>
-            <g class="gb-a">
-              <g class="gb-hund-ober"><g transform="translate(-52 -86)"><path class="gb-hund-rute" d="M6 8C-12 12-34 2-46-28c-3-9 4-14 9-7C-30-22-16-12 6-12z"/></g><path d="M-54-80c-2-16 12-22 30-20 18 2 38 0 54-4 14-3 28 4 30 20 2 16-6 32-20 34-12 2-24-6-40-10-14-3-24 0-34 4-10 4-18-2-20-12-1-4 0-8 0-12z"/></g>
-              <g transform="translate(-36 -66)"><path class="gb-hund-bein gb-b2" d="M-15-10C-19 8-9 22-7 34c-3 9-3 20-1 26-1 4 2 6 7 6h10c6 0 6-8-1-9 0-8-2-16 0-23C12 20 17 4 13-10z"/></g>
-              <g transform="translate(38 -60)"><path class="gb-hund-bein gb-b1" d="M-8-8C-9 12-7 34-6 50c-1 6 1 10 7 10h9c6 0 6-8-1-9C8 34 9 12 9-8z"/></g>
-              <g class="gb-hund-ober"><g transform="translate(46 -92)"><g class="gb-hund-kopf">
-                <g class="gb-hund-b2 gb-n" transform="translate(50 -18) rotate(14)"><rect class="gb-w" x="-4" y="-2" width="32" height="42" rx="2"/><path class="gb-d" d="M3 12h18M3 20h18M3 28h12"/><path class="gb-r" d="M18-2h10v12z"/></g>
-                <path d="M-16 10C-12-12-6-30 6-42c8-10 24-10 32-2 4 4 6 8 10 10 8 1 14 4 14 10 0 6-6 10-16 11-8 1-12 5-18 9-6 6-8 14-10 22z"/></g></g></g>
-            </g>
-            <g class="gb-i">
-              <g class="gb-hund-ober"><g transform="translate(-52 -86)"><path class="gb-hund-rute" d="M6 8C-12 12-34 2-46-28c-3-9 4-14 9-7C-30-22-16-12 6-12z"/></g><path d="M-54-80c-2-16 12-22 30-20 18 2 38 0 54-4 14-3 28 4 30 20 2 16-6 32-20 34-12 2-24-6-40-10-14-3-24 0-34 4-10 4-18-2-20-12-1-4 0-8 0-12z"/></g>
-              <g transform="translate(-36 -66)"><g class="gb-hund-bein gb-b2"><path d="M-15-10C-19 8-9 22-7 34c-3 9-3 20-1 26-1 4 2 6 7 6h10c6 0 6-8-1-9 0-8-2-16 0-23C12 20 17 4 13-10z"/><path class="gb-f" d="M13-9c3 10 0 22-4 32"/></g></g>
-              <g transform="translate(38 -60)"><g class="gb-hund-bein gb-b1"><path d="M-8-8C-9 12-7 34-6 50c-1 6 1 10 7 10h9c6 0 6-8-1-9C8 34 9 12 9-8z"/><path class="gb-f" d="M-8-6c-1 8-1 16 0 24"/></g></g>
-              <g class="gb-hund-ober"><g transform="translate(46 -92)"><g class="gb-hund-kopf"><path d="M-16 10C-12-12-6-30 6-42c8-10 24-10 32-2 4 4 6 8 10 10 8 1 14 4 14 10 0 6-6 10-16 11-8 1-12 5-18 9-6 6-8 14-10 22z"/>
-                <path class="gb-f" d="M59-20c-5 5-13 6-18 0"/>
-                <ellipse class="gb-t" cx="60" cy="-27" rx="5" ry="4.5"/>
-                <ellipse class="gb-hund-auge gb-t" cx="42" cy="-37" rx="2.8" ry="3.2"/>
-                <g transform="translate(16 -44)"><path class="gb-hund-ohr gb-o" d="M-2-2c-10 0-18 10-18 24 0 10 6 16 12 14C0 34 4 20 6 6 6 0 2-2-2-2z"/></g>
-              </g></g></g>
-            </g>
-          </g></g>
-        </svg>
-        <!-- Das fertige Blatt richtet sich auf (CSS-3D), damit der Haken zu lesen ist -->
-        <div class="gb-hund-fertig" aria-hidden="true"><svg viewBox="0 0 84 84">
-          <g class="gb-n">
-            <rect class="gb-w" x="6" y="6" width="52" height="70" rx="3" transform="rotate(-4 32 41)"/>
-            <path class="gb-d" d="M15 22h30M15 31h30M16 40h18" transform="rotate(-4 32 41)"/>
-            <path class="gb-hund-haken" pathLength="1" d="M18 55l9 10 20-27"/>
-            <g class="gb-hund-brief"><path class="gb-w" d="M38 48h42v30H38z"/><path class="gb-f" d="M38 48l21 17 21-17"/></g>
-          </g>
-        </svg></div>
+      <div class="gb-fig-buehne" aria-hidden="true">
+        <div class="gb-fig-boden"></div>
+        <div class="gb-fig-ebene gb-fig-hinten">
+          <img class="gb-fig-meister" src="figuren/meister-zeigt.webp" alt="" width="468" height="860" decoding="async">
+          <img class="gb-fig-meister2" src="figuren/meister-blatt.webp" alt="" width="350" height="860" decoding="async">
+        </div>
+        <div class="gb-fig-ebene gb-fig-vorn"><div class="gb-fig-ebene gb-fig-huepf">
+          <img class="gb-fig-hund" src="figuren/hund-trab.webp" alt="" width="750" height="500" decoding="async">
+          <img class="gb-fig-stand" src="figuren/hund-stand.webp" alt="" width="746" height="525" decoding="async">
+        </div></div>
       </div>
-      <ol class="gb-hund-schritte">
-        <li>Ablegen</li>
-        <li>Wiederfinden</li>
-        <li>Fertig zum Abschicken</li>
-      </ol>
     </figure>
     <div class="vorteile mitte"><span>monatlich kündbar</span><span>persönlich eingerichtet aus Würzburg</span></div>
     <div class="knoepfe kopf-knoepfe"><a class="knopf" href="#aufgaben">Was liegt bei Ihnen auf dem Tisch?</a><a class="knopf hell" href="#faelle">Drei Fälle aus dem Alltag</a></div>
@@ -145,7 +98,7 @@
       </div>
       <p class="aufg-wem">Hilft schon: <span id="aufg-wem">Vereinsvorstände, Handwerker, Makler, Berater</span></p>
       <p class="aufg-immer">So bekommen Sie es ab jetzt immer.</p>
-      <div class="knoepfe"><a class="knopf" href="#anfrage" data-anliegen="gespraech">Gespräch vereinbaren</a><a class="knopf hell" id="aufg-probe" href="ausprobieren.html?p=dienstleister">Ausprobieren</a></div>
+      <div class="knoepfe"><a class="knopf" href="#anfrage" data-anliegen="gespraech">Gespräch vereinbaren</a><a class="knopf hell" id="aufg-probe" href="ausprobieren.html?p=dienstleister">Ausprobieren</a><figure class="gb-tausch gb-meister-zeigt gb-mz-klein" data-gb-tausch aria-label="Der Handwerksmeister zeigt auf das Beispiel."><script>(function(f){if(!f.animate||!window.IntersectionObserver||!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches)return;f.classList.add("gb-wartet");setTimeout(function(){if(!f.gbBereit)f.classList.remove("gb-wartet")},3000)})(document.currentScript.parentNode)</script><div class="gb-tausch-buehne" aria-hidden="true" style="aspect-ratio:305/560"><img class="gb-t1" style="left:0.0%;width:99.7%" src="figuren/meister-her.webp" alt="" width="304" height="560" loading="lazy" decoding="async"><img class="gb-t2" style="left:0.0%;width:100.0%" src="figuren/meister-hin.webp" alt="" width="305" height="560" loading="lazy" decoding="async"></div></figure></div>
       <p class="knopf-zeile">Bei Ihnen ist es anders? Gut so. Bringen Sie Ihren schwierigsten Fall mit, eine Mail oder einen Zettel, gern geschwärzt. Ich zeige Ihnen im Gespräch, was Gernbei daraus macht.</p>
     </div>
     <div class="szene" id="aufg-szene" data-szenen="aufgaben" data-beruf="aufg-wahl" data-wem="aufg-wem" data-probe="aufg-probe">
@@ -163,6 +116,7 @@
         </div>
       </div></div></div>
       <i class="szene-fuss" aria-hidden="true"></i>
+      <figure class="gb-tausch gb-meister-zeigt gb-mz-gross" data-gb-tausch aria-label="Der Handwerksmeister zeigt auf das Beispiel."><script>(function(f){if(!f.animate||!window.IntersectionObserver||!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches)return;f.classList.add("gb-wartet");setTimeout(function(){if(!f.gbBereit)f.classList.remove("gb-wartet")},3000)})(document.currentScript.parentNode)</script><div class="gb-tausch-buehne" aria-hidden="true" style="aspect-ratio:305/560"><img class="gb-t1" style="left:0.0%;width:99.7%" src="figuren/meister-her.webp" alt="" width="304" height="560" loading="lazy" decoding="async"><img class="gb-t2" style="left:0.0%;width:100.0%" src="figuren/meister-hin.webp" alt="" width="305" height="560" loading="lazy" decoding="async"></div></figure>
       <div class="szene-wahl" role="group" aria-label="Beispiel wählen">
         <button type="button" aria-pressed="true">Verein: Probetraining</button>
         <button type="button" aria-pressed="false">In Ihrem Ton</button>
@@ -277,43 +231,22 @@
   <h2>Problem. Gelöst. Feierabend.</h2>
   <p class="f-lead">Sie sagen einen Satz. Gernbei macht die Arbeit. Sie entscheiden, was hinausgeht.</p>
 
-  <nav class="fall-sprung" aria-label="Zu Ihrem Fall">
-    <a href="#fall-handwerk"><span>Handwerksbetrieb</span><b>Feierabend statt Büroabend.</b></a>
-    <a href="#fall-dienst"><span>Selbständig im Büro</span><b>Weniger unbezahlte Arbeitsstunden.</b></a>
-    <a href="#fall-team"><span>Büro mit Team</span><b>Nicht jeder muss alles wissen.</b></a>
-  </nav>
-
-  <!-- Fall 1: Handwerksbetrieb -->
-  <article class="fall" id="fall-handwerk">
-    <header class="f-kopf">
-      <p class="marke">Handwerksbetrieb</p>
-      <h3>Feierabend statt Büroabend.</h3>
-      <p class="f-unter">Den ganzen Tag Baustelle. Abends wartet das Büro.</p>
-    </header>
-    <div class="gb-ablauf" data-gb-ablauf>
-      <div class="gb-ablauf-stapel">
-        <figure class="gb-ablauf-blatt"><img src="bilder/fall-handwerk-1.webp" width="960" height="720" loading="lazy" decoding="async" alt="Zeichnung: Ein Handwerksmeister sitzt abends müde am Schreibtisch seiner Werkstatt vor Zetteln und Laptop."></figure>
-        <figure class="gb-ablauf-blatt"><img src="bilder/fall-handwerk-2.webp" width="960" height="720" loading="lazy" decoding="async" alt="Zeichnung: Der Meister fotografiert auf der Baustelle mit dem Handy einen Zettel, ein roter Hund schaut zu."></figure>
-        <figure class="gb-ablauf-blatt"><img src="bilder/fall-handwerk-3.webp" width="960" height="720" loading="lazy" decoding="async" alt="Zeichnung: Der rote Hund bringt dem Meister ein fertiges Blatt mit rotem Haken."></figure>
-        <figure class="gb-ablauf-blatt"><img src="bilder/fall-handwerk-4.webp" width="960" height="720" loading="lazy" decoding="async" alt="Zeichnung: Der Meister schließt vor der roten Abendsonne gut gelaunt die Werkstatt ab."></figure>
+  <div class="gb-kurz">
+  <article class="gb-kurzfall" id="fall-handwerk">
+    <figure class="gb-tausch" data-gb-tausch aria-label="Der Handwerksmeister hält das fertige Blatt, dann ist Feierabend, der Border Collie sitzt neben ihm.">
+      <script>(function(f){if(!f.animate||!window.IntersectionObserver||!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches)return;f.classList.add("gb-wartet");setTimeout(function(){if(!f.gbBereit)f.classList.remove("gb-wartet")},3000)})(document.currentScript.parentNode)</script>
+      <div class="gb-tausch-buehne" aria-hidden="true">
+        <div class="gb-fig-boden"></div>
+        <img class="gb-t1" style="left:17.5%;width:39.9%" src="figuren/hund-stand.webp" alt="" width="746" height="525" loading="lazy" decoding="async">
+        <img class="gb-t2" style="left:28.1%;width:27.3%" src="figuren/hund-sitz.webp" alt="" width="489" height="520" loading="lazy" decoding="async">
+        <img class="gb-t1" style="left:63.9%;width:20.7%" src="figuren/meister-blatt.webp" alt="" width="419" height="860" loading="lazy" decoding="async">
+        <img class="gb-t2" style="left:65.2%;width:17.5%" src="figuren/meister-unten.webp" alt="" width="263" height="640" loading="lazy" decoding="async">
       </div>
-      <div class="gb-ablauf-seite">
-        <ol class="gb-ablauf-schritte" role="radiogroup" aria-label="Der Ablauf in vier Bildern">
-          <li><label><input type="radio" name="gb-ablauf-handwerk" value="1"><span><b>Das Problem</b>Abends noch Angebote schreiben.</span></label></li>
-          <li><label><input type="radio" name="gb-ablauf-handwerk" value="2"><span><b>So einfach</b>Fotografieren statt abtippen.</span></label></li>
-          <li><label><input type="radio" name="gb-ablauf-handwerk" value="3"><span><b>Das Ergebnis</b>Gernbei hat den Bericht vorbereitet.</span></label></li>
-          <li><label><input type="radio" name="gb-ablauf-handwerk" value="4" checked><span><b>Der Gewinn</b>Rechtzeitig zu Hause.</span></label></li>
-        </ol>
-        <button type="button" class="gb-knopf" hidden>Anhalten</button>
-      </div>
-    </div>
-    <div class="f-doing">
-      <p class="marke">Ein Satz, und die Arbeit macht Gernbei</p>
-      <ul class="ansagen">
-        <li><span class="a-satz">„Ich hab dir das Foto vom Regiezettel hingelegt. Mach den Regiebericht für Berger draus.“</span><span class="a-dann">Der Bericht ist fertig.</span><span class="a-zeit">in unter 3 Minuten</span></li>
-        <li><span class="a-satz">„Schreib ein Angebot für Herrn Engelhardt, Wallbox 11 kW, Reihenendhaus Rosenstraße 6, mit Anmeldung beim Netzbetreiber.“</span><span class="a-dann">Der Entwurf steht, das Material aus Ihrer Preisliste. Die Stunden setzen Sie.</span><span class="a-zeit">in unter 4 Minuten</span></li>
-        <li><span class="a-satz">„Was ist eigentlich mit dem Angebot Bad Müller?“</span><span class="a-dann">Das Nachfassen liegt bereit.</span><span class="a-zeit">in unter 1 Minute</span></li>
-      </ul>
+    </figure>
+    <p class="marke">Handwerksbetrieb</p>
+    <h3>Feierabend statt Büroabend.</h3>
+    <p class="gb-kurz-satz">Der Abend gehört wieder Ihnen.</p>
+    <div class="fall-weiter"><a class="knopf" href="handwerk.html">Gernbei fürs Handwerk →</a><a class="leise" href="ausprobieren.html?p=handwerk"><span>Ausprobieren</span></a><a class="leise" href="blaetter/Gernbei-Handwerksbetrieb.pdf" data-blatt="handwerk"><span>Alles auf einem Blatt (PDF)</span></a></div>
       <details class="einzeln">
         <summary>So lief der Tag im Einzelnen</summary>
         <ol>
@@ -327,48 +260,23 @@
         </ol>
         <p class="e-fuss">Erfundene Betriebe, echte Antworten von Gernbei, gekürzt.</p>
       </details>
-    </div>
-    <footer class="f-ende">
-      <p class="f-gewinn">Feierabend. Der Abend gehört wieder Ihnen.<small>Was hinausgeht, entscheiden Sie.</small></p>
-      <div class="fall-weiter">
-        <a class="knopf" href="handwerk.html">Gernbei fürs Handwerk →</a>
-        <a class="leise" href="ausprobieren.html?p=handwerk"><span>Ausprobieren</span></a>
-        <a class="leise" href="blaetter/Gernbei-Handwerksbetrieb.pdf" data-blatt="handwerk"><span>Alles auf einem Blatt (PDF)</span></a>
-      </div>
-    </footer>
   </article>
-
-  <!-- Fall 2: Selbstaendig im Buero -->
-  <article class="fall" id="fall-dienst">
-    <header class="f-kopf">
-      <p class="marke">Selbständig im Büro</p>
-      <h3>Weniger unbezahlte Arbeitsstunden.</h3>
-      <p class="f-unter">Die Kundenarbeit ist erledigt. Der Rest wartet am Sonntagabend.</p>
-    </header>
-    <div class="gb-ablauf" data-gb-ablauf>
-      <div class="gb-ablauf-stapel">
-        <figure class="gb-ablauf-blatt"><img src="bilder/fall-dienst-1.webp" width="960" height="720" loading="lazy" decoding="async" alt="Zeichnung: Eine Maklerin sitzt am Sonntagabend erschöpft am Küchentisch vor Laptop und Unterlagen."></figure>
-        <figure class="gb-ablauf-blatt"><img src="bilder/fall-dienst-2.webp" width="960" height="720" loading="lazy" decoding="async" alt="Zeichnung: Die Maklerin spricht vor einem Haus ins Handy, ein roter Hund hört zu."></figure>
-        <figure class="gb-ablauf-blatt"><img src="bilder/fall-dienst-3.webp" width="960" height="720" loading="lazy" decoding="async" alt="Zeichnung: Der rote Hund legt der Maklerin ein fertiges Blatt mit rotem Haken auf den Schreibtisch."></figure>
-        <figure class="gb-ablauf-blatt"><img src="bilder/fall-dienst-4.webp" width="960" height="720" loading="lazy" decoding="async" alt="Zeichnung: Die Maklerin übergibt einem Paar vor der Haustür den Schlüssel, alle lächeln."></figure>
+  <article class="gb-kurzfall" id="fall-dienst">
+    <figure class="gb-tausch" data-gb-tausch aria-label="Die Maklerin übergibt dem Kunden den Schlüssel, die Kundin freut sich.">
+      <script>(function(f){if(!f.animate||!window.IntersectionObserver||!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches)return;f.classList.add("gb-wartet");setTimeout(function(){if(!f.gbBereit)f.classList.remove("gb-wartet")},3000)})(document.currentScript.parentNode)</script>
+      <div class="gb-tausch-buehne" aria-hidden="true">
+        <div class="gb-fig-boden"></div>
+        <img class="gb-t1" style="left:14.2%;width:20.4%" src="figuren/maklerin-schluessel.webp" alt="" width="307" height="640" loading="lazy" decoding="async">
+        <img class="gb-t2" style="left:14.2%;width:21.2%" src="figuren/maklerin-leer.webp" alt="" width="319" height="640" loading="lazy" decoding="async">
+        <img class="gb-t1" style="left:43.6%;width:22.9%" src="figuren/kunde-hand.webp" alt="" width="345" height="640" loading="lazy" decoding="async">
+        <img class="gb-t2" style="left:48.0%;width:18.6%" src="figuren/kunde-schluessel.webp" alt="" width="279" height="640" loading="lazy" decoding="async">
+        <img class="gb-t0" style="left:79.8%;width:11.8%" src="figuren/kundin.webp" alt="" width="177" height="640" loading="lazy" decoding="async">
       </div>
-      <div class="gb-ablauf-seite">
-        <ol class="gb-ablauf-schritte" role="radiogroup" aria-label="Der Ablauf in vier Bildern">
-          <li><label><input type="radio" name="gb-ablauf-dienst" value="1"><span><b>Das Problem</b>Die Kundenarbeit ist längst erledigt.</span></label></li>
-          <li><label><input type="radio" name="gb-ablauf-dienst" value="2"><span><b>So einfach</b>Sagen: wie beim letzten Mal.</span></label></li>
-          <li><label><input type="radio" name="gb-ablauf-dienst" value="3"><span><b>Das Ergebnis</b>Der Entwurf steht. Jede Zusage mit Datum.</span></label></li>
-          <li><label><input type="radio" name="gb-ablauf-dienst" value="4" checked><span><b>Der Gewinn</b>Mehr Zeit für zahlende Kunden.</span></label></li>
-        </ol>
-        <button type="button" class="gb-knopf" hidden>Anhalten</button>
-      </div>
-    </div>
-    <div class="f-doing">
-      <p class="marke">Ein Satz, und die Arbeit macht Gernbei</p>
-      <ul class="ansagen">
-        <li><span class="a-satz">„Angebot für Familie Wolf, Wertermittlung Einfamilienhaus in Gerbrunn, wie für Schmitt im März.“</span><span class="a-dann">Der Entwurf steht. Sie setzen die Preise ein.</span></li>
-        <li><span class="a-satz">„Was habe ich diese Woche wem versprochen?“</span><span class="a-dann">Jede Zusage, mit Name und Datum.</span></li>
-        <li><span class="a-satz">„Wo steht die Sache Albers?“</span><span class="a-dann">Der Stand, bevor Sie beim Kunden klingeln.</span></li>
-      </ul>
+    </figure>
+    <p class="marke">Selbständig im Büro</p>
+    <h3>Weniger unbezahlte Arbeitsstunden.</h3>
+    <p class="gb-kurz-satz">Kopf frei für Ihre Kunden.</p>
+    <div class="fall-weiter"><a class="knopf" href="dienstleister.html">Gernbei für Dienstleister →</a><a class="leise" href="ausprobieren.html?p=dienstleister"><span>Ausprobieren</span></a><a class="leise" href="blaetter/Gernbei-Selbstaendig-im-Buero.pdf" data-blatt="dienst"><span>Alles auf einem Blatt (PDF)</span></a></div>
       <details class="einzeln">
         <summary>So lief die Woche im Einzelnen</summary>
         <ol>
@@ -379,48 +287,22 @@
         </ol>
         <p class="e-fuss">Erfundenes Büro, echte Antworten von Gernbei, gekürzt. Anderer Beruf, gleicher Ablauf: <a href="dienstleister.html#szene">Projektleitung, Versicherung, Gutachten, Freelance →</a></p>
       </details>
-    </div>
-    <footer class="f-ende">
-      <p class="f-gewinn">Kopf frei für Ihre Kunden.<small>Was hinausgeht, entscheiden Sie.</small></p>
-      <div class="fall-weiter">
-        <a class="knopf" href="dienstleister.html">Gernbei für Dienstleister →</a>
-        <a class="leise" href="ausprobieren.html?p=dienstleister"><span>Ausprobieren</span></a>
-        <a class="leise" href="blaetter/Gernbei-Selbstaendig-im-Buero.pdf" data-blatt="dienst"><span>Alles auf einem Blatt (PDF)</span></a>
-      </div>
-    </footer>
   </article>
-
-  <!-- Fall 3: Buero mit Team -->
-  <article class="fall" id="fall-team">
-    <header class="f-kopf">
-      <p class="marke">Büro mit Team</p>
-      <h3>Nicht jeder muss alles wissen.</h3>
-      <p class="f-unter">„Frag den Peter.“ Alle fragen Peter. Und Peter geht in zwei Jahren in Rente.</p>
-    </header>
-    <div class="gb-ablauf" data-gb-ablauf>
-      <div class="gb-ablauf-stapel">
-        <figure class="gb-ablauf-blatt"><img src="bilder/fall-team-1.webp" width="960" height="720" loading="lazy" decoding="async" alt="Zeichnung: Drei Kollegen warten mit Plänen an Peters Schreibtisch, Peter telefoniert."></figure>
-        <figure class="gb-ablauf-blatt"><img src="bilder/fall-team-2.webp" width="960" height="720" loading="lazy" decoding="async" alt="Zeichnung: Lukas tippt seine Frage am Rechner, ein roter Hund spitzt die Ohren, Peter arbeitet im Hintergrund weiter."></figure>
-        <figure class="gb-ablauf-blatt"><img src="bilder/fall-team-3.webp" width="960" height="720" loading="lazy" decoding="async" alt="Zeichnung: Der rote Hund bringt Lukas ein Blatt mit rotem Haken aus dem Regal der Ordner."></figure>
-        <figure class="gb-ablauf-blatt"><img src="bilder/fall-team-4.webp" width="960" height="720" loading="lazy" decoding="async" alt="Zeichnung: Abschied im Büro mit roten Luftballons, Peter winkt an der Tür, Lukas arbeitet entspannt weiter."></figure>
+  <article class="gb-kurzfall" id="fall-team">
+    <figure class="gb-tausch" data-gb-tausch aria-label="Peter gibt Lukas das fertige Blatt mit rotem Haken.">
+      <script>(function(f){if(!f.animate||!window.IntersectionObserver||!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches)return;f.classList.add("gb-wartet");setTimeout(function(){if(!f.gbBereit)f.classList.remove("gb-wartet")},3000)})(document.currentScript.parentNode)</script>
+      <div class="gb-tausch-buehne" aria-hidden="true">
+        <div class="gb-fig-boden"></div>
+        <img class="gb-t1" style="left:24.4%;width:21.1%" src="figuren/peter-reicht.webp" alt="" width="318" height="640" loading="lazy" decoding="async">
+        <img class="gb-t2" style="left:20.7%;width:18.1%" src="figuren/peter.webp" alt="" width="272" height="640" loading="lazy" decoding="async">
+        <img class="gb-t1" style="left:64.3%;width:16.7%" src="figuren/lukas.webp" alt="" width="251" height="640" loading="lazy" decoding="async">
+        <img class="gb-t2" style="left:62.0%;width:18.9%" src="figuren/lukas-blatt.webp" alt="" width="284" height="640" loading="lazy" decoding="async">
       </div>
-      <div class="gb-ablauf-seite">
-        <ol class="gb-ablauf-schritte" role="radiogroup" aria-label="Der Ablauf in vier Bildern">
-          <li><label><input type="radio" name="gb-ablauf-team" value="1"><span><b>Das Problem</b>Ohne Peter geht es nicht weiter.</span></label></li>
-          <li><label><input type="radio" name="gb-ablauf-team" value="2"><span><b>So einfach</b>Gernbei fragen statt Kollegen suchen.</span></label></li>
-          <li><label><input type="radio" name="gb-ablauf-team" value="3"><span><b>Das Ergebnis</b>Die Antwort liegt vor, mit Fundstelle.</span></label></li>
-          <li><label><input type="radio" name="gb-ablauf-team" value="4" checked><span><b>Der Gewinn</b>Peter geht in Rente. Sein Wissen bleibt.</span></label></li>
-        </ol>
-        <button type="button" class="gb-knopf" hidden>Anhalten</button>
-      </div>
-    </div>
-    <div class="f-doing">
-      <p class="marke">Eine Frage, und die Antwort bringt Gernbei</p>
-      <ul class="ansagen">
-        <li><span class="a-satz">Lukas, zweite Woche: „Wie machen wir bei uns den Brandschutznachweis?“</span><span class="a-dann">Lukas kommt voran. Peter arbeitet weiter.</span><span class="a-zeit">in unter 1 Minute</span></li>
-        <li><span class="a-satz">Anna, Sekretariat: „Wo ist der Wartungsvertrag Klinikum von 2024?“</span><span class="a-dann">Vertrag gefunden. Und die abgelaufene Frist bemerkt.</span><span class="a-zeit">in unter 1 Minute</span></li>
-        <li><span class="a-satz">Thomas, Inhaber: „Ich bin zurück aus dem Urlaub. Was hat das Team in den zwei Wochen notiert?“</span><span class="a-dann">Der Chef ist am ersten Morgen im Bild.</span></li>
-      </ul>
+    </figure>
+    <p class="marke">Büro mit Team</p>
+    <h3>Nicht jeder muss alles wissen.</h3>
+    <p class="gb-kurz-satz">Peter geht in Rente. Sein Wissen bleibt.</p>
+    <div class="fall-weiter"><a class="knopf" href="firmengedaechtnis.html">Gernbei Firmengedächtnis →</a><a class="leise" href="ausprobieren.html?p=firmengedaechtnis"><span>Ausprobieren</span></a><a class="leise" href="blaetter/Gernbei-Buero-mit-Team.pdf" data-blatt="team"><span>Alles auf einem Blatt (PDF)</span></a></div>
       <details class="einzeln">
         <summary>So lief es im Büro im Einzelnen</summary>
         <ol>
@@ -433,16 +315,8 @@
         </ol>
         <p class="e-fuss">Erfundenes Büro, echte Antworten von Gernbei, gekürzt. Persönliches sieht jede Person selbst, geteilt wird, was Sie freigeben.</p>
       </details>
-    </div>
-    <footer class="f-ende">
-      <p class="f-gewinn">Peter geht in Rente. Sein Wissen bleibt.<small>Jede Antwort nennt ihre Quelle.</small></p>
-      <div class="fall-weiter">
-        <a class="knopf" href="firmengedaechtnis.html">Gernbei Firmengedächtnis →</a>
-        <a class="leise" href="ausprobieren.html?p=firmengedaechtnis"><span>Ausprobieren</span></a>
-        <a class="leise" href="blaetter/Gernbei-Buero-mit-Team.pdf" data-blatt="team"><span>Alles auf einem Blatt (PDF)</span></a>
-      </div>
-    </footer>
   </article>
+  </div>
 
   <!-- Mitarbeiter finden: gebaut und freigegeben mit Stand 141 am 25.11.2026. Ansagen und Ergebnisse sind Werbetext,
        kein woertlicher Lauf; echte Runde in der Tagesnotiz vom 25.11.2026, 02:12. -->
@@ -493,7 +367,8 @@
     <a href="chatbot.html"><svg class="zeichen" viewBox="0 0 32 32"><path d="M6 6h20a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H14l-6 5v-5H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z"/><path d="M10 12h12M10 16h8"/></svg><span><b>Website-Chatbot</b> beantwortet Fragen auf Ihrer Website, mit Quelle</span></a>
     <a href="telefon.html"><svg class="zeichen" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg><span><b>KI-Telefonassistent</b> nimmt ab, während Sie beim Kunden sind <small>im Probebetrieb</small></span></a>
   </div>
-  <p class="pt-peter">Jeder Betrieb hat einen Peter. Was wird aus seinem Wissen, wenn er geht? <a href="warum.html">Warum ich Gernbei baue →</a> <a href="rechner.html">Was Wissensverlust kostet: zum Rechner →</a></p>
+  <div class="gb-peter-zeile"><img src="figuren/peter.webp" alt="Peter, ein älterer Kollege, winkt." width="272" height="640" loading="lazy" decoding="async">
+  <p class="pt-peter">Jeder Betrieb hat einen Peter. Was wird aus seinem Wissen, wenn er geht? <a href="warum.html">Warum ich Gernbei baue →</a> <a href="rechner.html">Was Wissensverlust kostet: zum Rechner →</a></p></div>
 </div></section>
 
 <section class="grau-bg" id="preis" style="padding:44px 0"><div class="wrap">
@@ -521,6 +396,7 @@
 <section class="kontakt" id="kontakt"><div class="wrap">
   <div class="raster">
     <div>
+      <img class="gb-sitz" src="figuren/hund-sitz.webp" alt="Der Border Collie von Gernbei sitzt und wartet." width="489" height="520" loading="lazy" decoding="async">
       <h2>Erst einmal einen Kaffee?</h2>
       <p>Ein Kaffee und ein offenes Gespräch darüber, wo in Ihrem Betrieb Wissen steckt, das bleiben soll, und welches Produkt zu Ihrem Betrieb passt. Bringen Sie eine Kundenmail, einen Regiezettel oder Projektnotizen mit, dann sehen Sie, was Gernbei daraus macht.</p>
       <p>Wenn danach klar ist, dass es Sinn macht, richte ich Ihnen den ersten Arbeitsplatz ein. So oder so hatten Sie einen guten Kaffee.</p>
@@ -582,7 +458,7 @@ document.addEventListener("click", function (e) {
 <script src="szene.js" defer></script>
 <script src="anfrage.js" defer></script>
 <script src="menue.js" defer></script>
-<script src="hund.js" defer></script>
+<script src="figuren.js" defer></script>
 <script src="faelle-buehne.js" defer></script>
 </body>
 </html>
