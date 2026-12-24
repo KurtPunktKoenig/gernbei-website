@@ -1,0 +1,40 @@
+/* Probe: die drei Fälle als kurze Karten mit je einer Figurenszene, 24.12.2026 */
+.gb-kurz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:8px 0 34px}
+.gb-kurzfall{display:flex;flex-direction:column;background:#fff;border:1.5px solid var(--tinte,#111214);border-radius:20px;padding:10px 22px 22px;scroll-margin-top:130px}
+.gb-kurzfall .gb-tausch{margin:0 -8px 12px;padding:0;max-width:none}
+.gb-kurzfall .marke{font:500 12px var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--rot-schrift,#B5301F);margin:0 0 6px}
+.gb-kurzfall h3{font-size:clamp(22px,2.2vw,28px);letter-spacing:-.03em;line-height:1.1;margin:0 0 8px}
+.gb-kurz-satz{font-size:17px;color:var(--tinte-2,#3A3B40);margin:0 0 18px}
+.gb-kurzfall .fall-weiter{margin-top:auto}
+@media(max-width:900px){.gb-kurz{grid-template-columns:1fr}.gb-kurzfall{padding:8px 18px 20px}}
+.gb-kurzfall .fall-weiter .knopf{background:var(--tinte,#111214);color:#fff;padding:12px 20px}
+.gb-kurzfall .fall-weiter .knopf:hover{background:var(--tinte-2,#3A3B40)}
+.gb-kurzfall .fall-weiter .leise{color:var(--tinte,#111214)}
+.gb-kurzfall .fall-weiter .leise span{border-bottom:1px solid var(--tinte,#111214)}
+.gb-kurzfall .fall-weiter{gap:4px 16px}
+.gb-kurzfall .einzeln{margin-top:10px;border-top:1px solid var(--haar,#E3E1DC)}
+.gb-kurzfall .einzeln ol{grid-template-columns:1fr}
+@media(min-width:901px){
+  .gb-kurz{grid-auto-flow:dense}
+  .gb-kurzfall:has(details[open]){grid-column:1/-1}
+  .gb-kurzfall:has(details[open]) .gb-tausch{width:100%;max-width:380px;margin-left:0;margin-right:auto}
+  .gb-kurzfall:has(details[open]) .einzeln ol{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* Meister im Abschnitt Aufgaben */
+.gb-meister-zeigt{position:absolute;margin:0;padding:0;max-width:none;pointer-events:none;z-index:2}
+.gb-meister-zeigt .gb-tausch-buehne img{bottom:0}
+#aufg-szene,.aufgaben .knoepfe{position:relative}
+.gb-mz-klein{display:none}
+.gb-mz-gross{width:178px;right:-66px;top:226px}
+@media(max-width:1180px){.gb-mz-gross{width:150px;right:-14px;top:352px}}
+@media(max-width:900px){
+  .gb-mz-gross{display:none}
+  .gb-mz-klein{display:block;width:96px;right:0;bottom:-6px}
+}
+/* Peter an seinem Satz */
+.gb-peter-zeile{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:8px}
+.gb-peter-zeile img{flex:none;width:auto;height:150px}
+.gb-peter-zeile .pt-peter{margin:0;text-align:left;max-width:560px}
+@media(max-width:560px){.gb-peter-zeile{gap:14px;align-items:flex-start}.gb-peter-zeile img{height:118px}}
+.gb-peter-zeile .pt-peter{min-width:0}
+@media(max-width:560px){.gb-peter-zeile .pt-peter a{white-space:normal;display:inline-block;margin-left:0}}

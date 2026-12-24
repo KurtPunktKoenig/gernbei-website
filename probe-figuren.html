@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KI-Assistenz für Handwerk und Büro aus Würzburg | Gernbei</title>
+<meta name="description" content="Gernbei bereitet Angebote und Antworten vor und ist Ihr Firmengedächtnis. Für Handwerk, Dienstleister und KMU, eingerichtet aus Würzburg.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Gernbei">
+<meta property="og:title" content="KI-Assistenz für Handwerk und Büro aus Würzburg | Gernbei">
+<meta property="og:description" content="Gernbei bereitet Angebote und Antworten vor und ist Ihr Firmengedächtnis. Für Handwerk, Dienstleister und KMU, eingerichtet aus Würzburg.">
+<meta property="og:url" content="https://gernbei.de/">
+<meta property="og:image" content="https://gernbei.de/bilder/og-gernbei.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://gernbei.de/#betrieb", "name": "Gernbei", "url": "https://gernbei.de/", "logo": "https://gernbei.de/favicon.svg", "image": "https://gernbei.de/bilder/og-gernbei.jpg", "description": "KI-Assistenz und Firmengedächtnis für Handwerksbetriebe, Dienstleister und KMU, persönlich eingerichtet von Kurt König aus Würzburg.", "founder": {"@type": "Person", "name": "Kurt König"}, "address": {"@type": "PostalAddress", "streetAddress": "Wittelsbacher Str. 2", "postalCode": "97074", "addressLocality": "Würzburg", "addressCountry": "DE"}, "telephone": "+49 931 45321005", "email": "hallo@gernbei.de", "areaServed": "DE"}, {"@type": "WebSite", "name": "Gernbei", "url": "https://gernbei.de/", "inLanguage": "de"}]}</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="haus.css">
+<link rel="stylesheet" href="startseite.css">
+<link rel="stylesheet" href="hund.css">
+<link rel="stylesheet" href="figuren.css">
+<link rel="stylesheet" href="figuren-kurz.css">
+<link rel="stylesheet" href="probe-faelle-buehne.css">
+</head>
+<body>
+
+
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="index.html"><span class="gb">Gern<b>bei</b></span></a>
+  <!-- baustein menue: Quelle Bausteine/menue.html neben dem Repo, hier nicht von Hand ändern -->
+  <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="menue"><i aria-hidden="true"></i>Menü</button>
+  <ul id="menue">
+    <li class="fuer"><details><summary>Für wen?</summary><div class="fuer-liste">
+      <a href="handwerk.html"><b>Fürs Handwerk</b><small>Handwerksbetrieb</small></a>
+      <a href="dienstleister.html"><b>Für Dienstleister</b><small>Selbständig im Büro</small></a>
+      <a href="firmengedaechtnis.html"><b>Firmengedächtnis</b><small>Büro mit Team</small></a>
+      <p>Für Ihre Kunden</p>
+      <a href="chatbot.html"><b>Website-Chatbot</b><small>antwortet auf Ihrer Website</small></a>
+      <a href="telefon.html"><b>KI-Telefonassistent</b><small>im Probebetrieb</small></a>
+    </div></details></li>
+    <li><a href="ausprobieren.html">Ausprobieren</a></li>
+    <li><a href="leistungen.html">Preise</a></li>
+  </ul>
+  <!-- /baustein menue -->
+  <a class="knopf" href="#anfrage" data-anliegen="gespraech">Gespräch vereinbaren</a>
+</div></nav>
+
+<header class="hero mitte" id="top">
+  <div class="wrap">
+    <p class="ueber"><span class="gb">Gern<b>bei</b></span> · Würzburg</p>
+    <h1>Ein Satz, und die Arbeit macht Gernbei.</h1>
+    <p class="lead dunkler">Mehr Zeit für das, womit Sie Ihr Geld verdienen.</p>
+    <p class="slogan-antwort">KI? <span>Gern dabei.</span></p>
+    <figure class="gb-hund gb-fig" data-gb-fig aria-label="Der Border Collie von Gernbei bringt dem Handwerksmeister das fertige Blatt mit rotem Haken.">
+      <script>/* Startzustand vor dem ersten Zeichnen; meldet sich figuren.js nicht, steht nach 3 Sekunden das fertige Bild */
+      (function(f){if(!f.animate||!window.IntersectionObserver||!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches)return;f.classList.add("gb-wartet");setTimeout(function(){if(!f.gbBereit)f.classList.remove("gb-wartet")},3000)})(document.currentScript.parentNode)</script>
+      <div class="gb-hund-zeile">
+        <p class="gb-hund-satz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span>„Was ist eigentlich mit dem Angebot Bad Müller?“</span></p>
+        <button type="button" class="gb-knopf" hidden>Anhalten</button>
+      </div>
+      <div class="gb-fig-buehne" aria-hidden="true">
+        <div class="gb-fig-boden"></div>
+        <div class="gb-fig-ebene gb-fig-hinten">
+          <img class="gb-fig-meister" src="figuren/meister-zeigt.webp" alt="" width="468" height="860" decoding="async">
+          <img class="gb-fig-meister2" src="figuren/meister-blatt.webp" alt="" width="350" height="860" decoding="async">
+        </div>
+        <div class="gb-fig-ebene gb-fig-vorn"><div class="gb-fig-ebene gb-fig-huepf">
+          <img class="gb-fig-hund" src="figuren/hund-trab.webp" alt="" width="750" height="500" decoding="async">
+          <img class="gb-fig-stand" src="figuren/hund-stand.webp" alt="" width="746" height="525" decoding="async">
+        </div></div>
+      </div>
+    </figure>
+    <div class="vorteile mitte"><span>monatlich kündbar</span><span>persönlich eingerichtet aus Würzburg</span></div>
+    <div class="knoepfe kopf-knoepfe"><a class="knopf" href="#aufgaben">Was liegt bei Ihnen auf dem Tisch?</a><a class="knopf hell" href="#faelle">Drei Fälle aus dem Alltag</a></div>
+  </div>
+</header>
+
+<!-- aufgaben, Entwurf 10.12.2026 (Ausarbeitung Website-Fuehrung, Teil 0): Einstieg ueber die laestige Aufgabe.
+     Szenen aus szenen-daten.js, Abschnitt aufgaben; jede aus einem echten Lauf, gekuerzt, nichts hinzugefuegt. -->
+<section class="aufgaben" id="aufgaben"><div class="wrap">
+  <div class="aufg-raster">
+    <div class="aufg-links">
+      <h2>Was liegt bei Ihnen gerade auf dem Tisch?</h2>
+      <div class="szene-beruf aufg-wahl" id="aufg-wahl" role="group" aria-label="Aufgabe wählen">
+        <button type="button" aria-pressed="true">Die Mail, die seit Tagen liegt</button>
+        <button type="button" aria-pressed="false">Der Bericht, den keiner schreiben will</button>
+        <button type="button" aria-pressed="false">Das Angebot am Küchentisch</button>
+        <button type="button" aria-pressed="false">Nachfassen, ohne daran zu denken</button>
+        <button type="button" aria-pressed="false">Der Beitrag, für den nie Zeit ist</button>
+        <button type="button" aria-pressed="false">Wo war das nochmal?</button>
+        <button type="button" aria-pressed="false">Der Belegstapel am Monatsende</button>
+      </div>
+      <button type="button" class="aufg-mehr" hidden>Mehr Aufgaben zeigen</button>
+      <p class="aufg-wem">Hilft schon: <span id="aufg-wem">Vereinsvorstände, Handwerker, Makler, Berater</span></p>
+      <p class="aufg-immer">So bekommen Sie es ab jetzt immer.</p>
+      <div class="knoepfe"><a class="knopf" href="#anfrage" data-anliegen="gespraech">Gespräch vereinbaren</a><a class="knopf hell" id="aufg-probe" href="ausprobieren.html?p=dienstleister">Ausprobieren</a><figure class="gb-tausch gb-meister-zeigt gb-mz-klein" data-gb-tausch aria-label="Der Handwerksmeister zeigt auf das Beispiel."><script>(function(f){if(!f.animate||!window.IntersectionObserver||!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches)return;f.classList.add("gb-wartet");setTimeout(function(){if(!f.gbBereit)f.classList.remove("gb-wartet")},3000)})(document.currentScript.parentNode)</script><div class="gb-tausch-buehne" aria-hidden="true" style="aspect-ratio:305/560"><img class="gb-t1" style="left:0.0%;width:99.7%" src="figuren/meister-her.webp" alt="" width="304" height="560" loading="lazy" decoding="async"><img class="gb-t2" style="left:0.0%;width:100.0%" src="figuren/meister-hin.webp" alt="" width="305" height="560" loading="lazy" decoding="async"></div></figure></div>    </div>
+    <div class="szene" id="aufg-szene" data-szenen="aufgaben" data-beruf="aufg-wahl" data-wem="aufg-wem" data-probe="aufg-probe">
+      <div class="tiefe-geraet"><div class="ger"><i class="taste l t1"></i><i class="taste l t2"></i><i class="taste l t3"></i><i class="taste r t4"></i><div class="ger-glas"><div class="handy szene-handy"><div class="ger-status" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 70 14" width="58" height="12"><g fill="#111"><rect x="0" y="9" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="8" rx="1"/><rect x="10" y="3" width="3" height="11" rx="1"/><rect x="15" y="0" width="3" height="14" rx="1"/><path d="M27 4.5a10 10 0 0 1 14 0l-1.6 1.7a7.6 7.6 0 0 0-10.8 0zM30.2 7.8a5.5 5.5 0 0 1 7.6 0L34 11.8z"/><rect x="45" y="1" width="22" height="12" rx="3.5" fill="none" stroke="#111" stroke-opacity=".4"/><rect x="47" y="3" width="16" height="8" rx="2"/><rect x="68" y="5" width="2" height="4" rx="1" opacity=".4"/></g></svg></div>
+        <p class="szene-kopf"><span class="gb">Gern<b>bei</b></span></p>
+        <div class="szene-flaeche" aria-live="polite">
+          <p class="szene-art"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span>Vereinsvorstand, abends am Handy, gesprochen</span></p>
+          <div class="szene-ich"><span class="szene-zettel" hidden></span><span class="szene-text">antworte frau keller probetraining donnerstag um achtzehn uhr passt sportsachen und eine flasche wasser mitbringen die erste stunde kostet nichts</span></div>
+          <p class="szene-denkt" hidden><i></i><i></i><i></i></p>
+          <ul class="szene-haken">
+            <li>Antwort an Frau Keller als Entwurf</li>
+            <li>Donnerstag 18 Uhr, Sportsachen und Wasser, die erste Stunde kostenlos</li>
+            <li class="fund">Bitte prüfen: heute ist Donnerstag, heute Abend gemeint?</li>
+          </ul>
+        </div>
+      </div></div></div>
+      <i class="szene-fuss" aria-hidden="true"></i></div>
+      <figure class="gb-tausch gb-meister-zeigt gb-mz-gross" data-gb-tausch aria-label="Der Handwerksmeister zeigt auf das Beispiel."><script>(function(f){if(!f.animate||!window.IntersectionObserver||!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches)return;f.classList.add("gb-wartet");setTimeout(function(){if(!f.gbBereit)f.classList.remove("gb-wartet")},3000)})(document.currentScript.parentNode)</script><div class="gb-tausch-buehne" aria-hidden="true" style="aspect-ratio:305/560"><img class="gb-t1" style="left:0.0%;width:99.7%" src="figuren/meister-her.webp" alt="" width="304" height="560" loading="lazy" decoding="async"><img class="gb-t2" style="left:0.0%;width:100.0%" src="figuren/meister-hin.webp" alt="" width="305" height="560" loading="lazy" decoding="async"></div></figure>
+      <div class="szene-wahl" role="group" aria-label="Beispiel wählen">
+        <button type="button" aria-pressed="true">Verein: Probetraining</button>
+        <button type="button" aria-pressed="false">In Ihrem Ton</button>
+        <button type="button" aria-pressed="false">Handwerk: Terminzusage</button>
+      </div>
+      <p class="bildunter">Erfundener Verein, echte Antwort, gekürzt.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- drei-faelle, Stand 25.11.2026: drei Faelle gleich gewichtet, alle sichtbar, gleicher Aufbau.
+     Je Fall: Schlagzeile, Bildgeschichte in vier Bildern (Problem, so einfach, Ergebnis, Gewinn), drei Ansagen mit Ergebnis,
+     Einzelheiten hinter einer Klappe. Danach die Einrichtung in drei Schritten und der Fragenblock.
+     Ansagen und Haken aus szenen-daten.js (echte Laeufe 07.11. und 08.11.2026), gekuerzt, nichts hinzugefuegt.
+     Schlagzeilen, Bildzeilen und Ergebniszeilen sind Werbetext. Bilder erzeugt mit bilder_erzeugen.py. -->
+<style>
+.faelle{padding:72px 0 88px;background:var(--papier-2)}
+.faelle h2{margin-bottom:10px}
+.faelle .f-lead{font-size:18px;color:var(--tinte-2);max-width:40rem;margin-bottom:22px}
+.fall-sprung{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.fall-sprung a{display:flex;flex-direction:column;gap:6px;background:#fff;border:1.5px solid var(--tinte);border-radius:14px;padding:14px 18px 16px;text-decoration:none;color:var(--tinte);min-height:44px;transition:box-shadow .2s,transform .2s}
+.fall-sprung a:hover{box-shadow:4px 4px 0 var(--tinte);transform:translate(-2px,-2px)}
+.fall-sprung span{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rot-schrift)}
+.fall-sprung b{font:600 19px/1.2 var(--display);letter-spacing:-.02em}
+.fall{background:#fff;border:1.5px solid var(--tinte);border-radius:20px;overflow:hidden;margin-bottom:22px;scroll-margin-top:130px}
+.marke{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rot-schrift);margin-bottom:10px}
+.f-kopf{padding:30px 34px 0}
+.f-kopf h3{font-size:clamp(30px,4.4vw,50px);letter-spacing:-.045em;line-height:1.04;margin-bottom:8px}
+.f-kopf .f-unter{font-size:18px;color:var(--tinte-2);max-width:44rem}
+.bildgeschichte{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:22px 34px 0}
+.bg-bild{margin:0}
+.bg-bild img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--haar);background:#FBFAF6}
+.bg-bild figcaption{font:600 17px/1.25 var(--display);letter-spacing:-.015em;color:var(--tinte);margin-top:10px}
+.bg-bild figcaption b{display:block;font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rot-schrift);margin-bottom:4px}
+.f-doing{padding:26px 34px 8px}
+.ansagen{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ansagen li{background:var(--papier-2);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.a-satz{font:500 15.5px/1.4 var(--text);color:var(--tinte-2)}
+.a-dann{font:600 18px/1.25 var(--display);letter-spacing:-.02em;color:var(--tinte);margin-top:auto}
+.a-dann::before{content:"→ ";color:var(--rot)}
+.a-zeit{font:400 12px var(--mono);color:var(--grau)}
+.einzeln{margin-top:14px}
+.einzeln summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:var(--tinte)}
+.einzeln summary::after{content:"+";margin-left:8px;font-weight:400}
+.einzeln[open] summary::after{content:"−"}
+.einzeln ol{list-style:none;margin:6px 0 12px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.einzeln li{border:1px solid var(--haar);border-radius:12px;padding:14px 16px 6px}
+.e-wer{font:500 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--grau);margin-bottom:6px}
+.e-satz{font:600 16px/1.35 var(--display);letter-spacing:-.01em;margin-bottom:8px}
+.s-haken{list-style:none;margin:0;padding:0}
+.s-haken li{border:0;border-radius:0;position:relative;padding:2px 0 2px 24px;font-size:14.5px;line-height:1.45;color:var(--tinte-2)}
+.s-haken li::before{content:"";position:absolute;left:3px;top:8px;width:10px;height:5px;border-left:2px solid var(--tinte);border-bottom:2px solid var(--tinte);transform:rotate(-45deg)}
+.s-haken li.pruefen{color:var(--rot-schrift)}
+.s-haken li.pruefen::before{border-color:var(--rot)}
+.s-verweis{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--tinte);text-decoration:none}
+.s-verweis span{border-bottom:1px solid var(--tinte)}
+.s-verweis i{font-style:normal;color:var(--grau);margin-right:6px}
+.e-fuss{font-size:13px;color:var(--grau);margin-bottom:10px}
+.e-fuss a{color:var(--tinte);display:inline-flex;align-items:center;min-height:44px}
+.f-ende{background:var(--tinte);color:#fff;padding:22px 34px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px}
+.f-gewinn{font-family:var(--hand);font-weight:500;font-size:clamp(32px,4.4vw,46px);line-height:1;color:#fff}
+.f-gewinn small{display:block;font:400 14.5px/1.4 var(--text);color:#C7C7CC;margin-top:8px}
+.fall-weiter{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.fall-weiter .knopf{background:#fff;color:var(--tinte);padding:12px 22px}
+.fall-weiter .knopf:hover{background:var(--papier-2)}
+.fall-weiter .leise{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:#fff;text-decoration:none}
+.fall-weiter .leise span{border-bottom:1px solid #fff}
+/* Einrichtung */
+.einrichtung{margin-top:56px}
+.einrichtung h3{font-size:clamp(28px,4vw,46px);letter-spacing:-.04em;line-height:1.06;max-width:18em;margin-bottom:10px}
+.einrichtung .f-unter{font-size:18px;color:var(--tinte-2);max-width:44rem;margin-bottom:22px}
+.e-schritte{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:es}
+.e-schritte li{counter-increment:es;background:#fff;border:1.5px solid var(--tinte);border-radius:16px;padding:18px 20px 20px}
+.e-schritte .es-wer{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rot-schrift);margin-bottom:10px}
+.e-schritte .es-wer::before{content:counter(es) " · "}
+.e-schritte b{display:block;font:600 21px/1.2 var(--display);letter-spacing:-.025em;margin-bottom:6px}
+.e-schritte p{font-size:15.5px;line-height:1.5;color:var(--tinte-2)}
+.e-zusatz{font-size:15.5px;color:var(--tinte-2);margin-top:16px;max-width:52rem}
+.e-zusatz a{color:var(--tinte);font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.leute{margin-top:34px}
+.l-zeilen{list-style:none;margin:0;padding:0;border-top:1px solid var(--haar)}
+.l-zeilen li{display:grid;grid-template-columns:170px minmax(0,1.3fr) minmax(0,1fr);gap:4px 22px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--haar)}
+.l-zeilen .a-dann{margin-top:0;font-size:17px}
+.e-knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+@media(max-width:860px){.l-zeilen li{grid-template-columns:1fr}}
+.a-wer{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rot-schrift)}
+.kurzfragen{margin-top:56px}
+.kurzfragen dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 32px;margin:0}
+.kurzfragen dt{font:600 18px/1.25 var(--display);letter-spacing:-.02em;margin-bottom:6px}
+.kurzfragen dd{margin:0;font-size:15.5px;line-height:1.5;color:var(--tinte-2)}
+.kf-mehr{margin-top:22px;font-size:15px}
+.kf-mehr a{color:var(--tinte);font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:860px){
+  .fall-sprung,.ansagen,.e-schritte,.kurzfragen dl,.einzeln ol{grid-template-columns:1fr}
+  .f-kopf{padding:22px 18px 0}
+  .bildgeschichte{grid-template-columns:repeat(2,minmax(0,1fr));padding:18px 18px 0;gap:12px}
+  .bg-bild figcaption{font-size:15.5px}
+  .f-doing{padding:20px 18px 6px}
+  .f-ende{padding:20px 18px 22px}
+}
+/* Handy: die vier Bilder als eine Reihe zum Wischen, das naechste Bild schaut hervor (Kurt 25.11.2026: Ja, zum Wischen) */
+@media(max-width:560px){
+  .bildgeschichte{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:18px;padding:18px 18px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .bildgeschichte::-webkit-scrollbar{display:none}
+  .bg-bild{flex:0 0 76%;scroll-snap-align:start}
+}
+@media(prefers-reduced-motion:reduce){.fall-sprung a{transition:none}}
+</style>
+
+<section class="faelle" id="faelle"><div class="wrap">
+  <h2>Problem. Gelöst. Feierabend.</h2>
+  <p class="f-lead">Sie entscheiden, was hinausgeht.</p>
+
+  <div class="gb-kurz">
+  <article class="gb-kurzfall" id="fall-handwerk">
+    <figure class="gb-tausch" data-gb-tausch aria-label="Der Handwerksmeister hält das fertige Blatt, dann ist Feierabend, der Border Collie sitzt neben ihm.">
+      <script>(function(f){if(!f.animate||!window.IntersectionObserver||!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches)return;f.classList.add("gb-wartet");setTimeout(function(){if(!f.gbBereit)f.classList.remove("gb-wartet")},3000)})(document.currentScript.parentNode)</script>
+      <div class="gb-tausch-buehne" aria-hidden="true">
+        <div class="gb-fig-boden"></div>
+        <img class="gb-t1" style="left:17.5%;width:39.9%" src="figuren/hund-stand.webp" alt="" width="746" height="525" loading="lazy" decoding="async">
+        <img class="gb-t2" style="left:28.1%;width:27.3%" src="figuren/hund-sitz.webp" alt="" width="489" height="520" loading="lazy" decoding="async">
+        <img class="gb-t1" style="left:63.9%;width:20.7%" src="figuren/meister-blatt.webp" alt="" width="419" height="860" loading="lazy" decoding="async">
+        <img class="gb-t2" style="left:65.2%;width:17.5%" src="figuren/meister-unten.webp" alt="" width="263" height="640" loading="lazy" decoding="async">
+      </div>
+    </figure>
+    <p class="marke">Handwerksbetrieb</p>
+    <h3>Feierabend statt Büroabend.</h3>
+    <p class="gb-kurz-satz">Der Abend gehört wieder Ihnen.</p>
+    <div class="fall-weiter"><a class="knopf" href="handwerk.html">Gernbei fürs Handwerk →</a><a class="leise" href="ausprobieren.html?p=handwerk"><span>Ausprobieren</span></a><a class="leise" href="blaetter/Gernbei-Handwerksbetrieb.pdf" data-blatt="handwerk"><span>Alles auf einem Blatt (PDF)</span></a></div>
+      <details class="einzeln">
+        <summary>So lief der Tag im Einzelnen</summary>
+        <ol>
+          <li><p class="e-wer">Morgens im Transporter, ins Handy gesprochen</p><p class="e-satz">„Was steht heute an?“</p><ul class="s-haken"><li>Herr Huber: ihm heute einen Termin zum Nachsehen nennen</li><li>Frau Berger: Wartung der Gastherme, für heute zugesagt</li><li>Bis 14.11.: bei Müller nachfassen, Angebot für Wolf</li></ul><a class="s-verweis" href="handwerk.html#tut"><i>Nachlesen:</i><span>Was steht heute an? →</span></a></li>
+          <li><p class="e-wer">Auf der Baustelle, am Handy</p><p class="e-satz">„Ich hab dir das Foto vom Regiezettel hingelegt. Mach den Regiebericht für Berger draus.“</p><ul class="s-haken"><li>Regiebericht R001 für Berger liegt unter Dokumente</li><li>Peter 3,5 Stunden, Jonas 3 Stunden, Material übernommen</li><li class="pruefen">Bitte prüfen: die Zahlen sind vom Zettel gelesen</li></ul><a class="s-verweis" href="handwerk.html#tut"><i>Nachlesen:</i><span>Notizen vom Foto übernehmen →</span></a></li>
+          <li><p class="e-wer">16 Uhr, ins Handy gesprochen</p><p class="e-satz">„Huber hat angerufen, wann wir kommen. Die Heizung tropft wieder.“</p><ul class="s-haken"><li>Anruf von Herrn Huber festgehalten</li><li>Letzter Einsatz bei Huber: 12.09., Ventil getauscht</li><li class="pruefen">Aufgefallen: der Rückruf war bis gestern zugesagt</li></ul><a class="s-verweis" href="handwerk.html#tut"><i>Nachlesen:</i><span>Ein Anruf, festgehalten →</span></a></li>
+          <li><p class="e-wer">Abends im Büro, am Rechner</p><p class="e-satz">„Schreib ein Angebot für Herrn Engelhardt, Wallbox 11 kW, Reihenendhaus Rosenstraße 6, mit Anmeldung beim Netzbetreiber.“</p><ul class="s-haken"><li>Angebot A-26-0250 als Entwurf, als Word und PDF</li><li>Material 1.130,30 € netto aus Ihrer Preisliste, Auftrag Engelhardt angelegt</li><li class="pruefen">Offen: Stunden der Positionen 6 bis 9 und Terminvorschläge</li></ul><a class="s-verweis" href="handwerk.html#tut"><i>Nachlesen:</i><span>Angebot schreiben →</span></a></li>
+          <li><p class="e-wer">Am Rechner</p><p class="e-satz">„Mach ein Angebot für den Wärmepumpen-Anschluss und den neuen Zählerschrank bei Familie Sattler.“</p><ul class="s-haken"><li>Angebot A-26-0251 als Entwurf, als Word und PDF</li><li>Neuer Auftrag Sattler angelegt</li><li class="pruefen">Hausanschlusssicherung, Anschrift, Stunden und zwei Leitungspreise fehlen</li></ul><a class="s-verweis" href="handwerk.html#tut"><i>Nachlesen:</i><span>Was übersehe ich? →</span></a></li>
+          <li><p class="e-wer">Am Rechner</p><p class="e-satz">„Mach aus der Mängelliste einen Bericht für Frau Reichart, eine Seite, nach Dringlichkeit sortiert.“</p><ul class="s-haken"><li>Mängelbericht als Word und PDF, eine Seite</li><li>14 Mängel: 2 sofort, 5 binnen 4 Wochen, 7 bei Gelegenheit</li><li class="pruefen">Preise je Mangel und Termin der Nachprüfung fehlen noch</li></ul><a class="s-verweis" href="handwerk.html#tut"><i>Nachlesen:</i><span>Dokument aus Stichworten →</span></a></li>
+          <li><p class="e-wer">Kurz vor Feierabend, am Rechner</p><p class="e-satz">„Was ist eigentlich mit dem Angebot Bad Müller?“</p><ul class="s-haken"><li>9.480 € brutto, seit dem 17.10. bei Frau Müller</li><li>Das Nachfassschreiben liegt fertig im Entwurf</li><li class="pruefen">Aufgefallen: die Postleitzahl von Frau Müller fehlt noch</li></ul><a class="s-verweis" href="handwerk.html#tut"><i>Nachlesen:</i><span>Nachfassen →</span></a></li>
+        </ol>
+        <p class="e-fuss">Erfundene Betriebe, echte Antworten von Gernbei, gekürzt.</p>
+      </details>
+  </article>
+  <article class="gb-kurzfall" id="fall-dienst">
+    <figure class="gb-tausch" data-gb-tausch aria-label="Die Maklerin übergibt dem Kunden den Schlüssel, die Kundin freut sich.">
+      <script>(function(f){if(!f.animate||!window.IntersectionObserver||!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches)return;f.classList.add("gb-wartet");setTimeout(function(){if(!f.gbBereit)f.classList.remove("gb-wartet")},3000)})(document.currentScript.parentNode)</script>
+      <div class="gb-tausch-buehne" aria-hidden="true">
+        <div class="gb-fig-boden"></div>
+        <img class="gb-t1" style="left:14.2%;width:20.4%" src="figuren/maklerin-schluessel.webp" alt="" width="307" height="640" loading="lazy" decoding="async">
+        <img class="gb-t2" style="left:14.2%;width:21.2%" src="figuren/maklerin-leer.webp" alt="" width="319" height="640" loading="lazy" decoding="async">
+        <img class="gb-t1" style="left:43.6%;width:22.9%" src="figuren/kunde-hand.webp" alt="" width="345" height="640" loading="lazy" decoding="async">
+        <img class="gb-t2" style="left:48.0%;width:18.6%" src="figuren/kunde-schluessel.webp" alt="" width="279" height="640" loading="lazy" decoding="async">
+        <img class="gb-t0" style="left:79.8%;width:11.8%" src="figuren/kundin.webp" alt="" width="177" height="640" loading="lazy" decoding="async">
+      </div>
+    </figure>
+    <p class="marke">Selbständig im Büro</p>
+    <h3>Weniger unbezahlte Arbeitsstunden.</h3>
+    <p class="gb-kurz-satz">Kopf frei für Ihre Kunden.</p>
+    <div class="fall-weiter"><a class="knopf" href="dienstleister.html">Gernbei für Dienstleister →</a><a class="leise" href="ausprobieren.html?p=dienstleister"><span>Ausprobieren</span></a><a class="leise" href="blaetter/Gernbei-Selbstaendig-im-Buero.pdf" data-blatt="dienst"><span>Alles auf einem Blatt (PDF)</span></a></div>
+      <details class="einzeln">
+        <summary>So lief die Woche im Einzelnen</summary>
+        <ol>
+          <li><p class="e-wer">Sonntagabend, am Rechner</p><p class="e-satz">„Angebot für Familie Wolf, Wertermittlung Einfamilienhaus in Gerbrunn, wie für Schmitt im März.“</p><ul class="s-haken"><li>Angebot 2026-001 für Familie Wolf als Entwurf</li><li>Aufbau: Besichtigung, Wertermittlung, klare Abgrenzung</li><li class="pruefen">Für Sie offen: Preise und Anschrift, die setzen Sie ein</li></ul><a class="s-verweis" href="dienstleister.html#tut"><i>Nachlesen:</i><span>Angebot wie das letzte →</span></a></li>
+          <li><p class="e-wer">Montagmorgen, am Rechner</p><p class="e-satz">„Was habe ich diese Woche wem versprochen?“</p><ul class="s-haken"><li>Herr Albers: Exposé Sanderstraße 8, bis 11.11.</li><li>Frau Kraus: Bericht zum Hausverkauf, jeden Freitag</li><li>Der nächste Bericht ist Freitag, 13.11., fällig</li></ul><a class="s-verweis" href="dienstleister.html#tut"><i>Nachlesen:</i><span>Zusagen der Woche →</span></a></li>
+          <li><p class="e-wer">Zwischen zwei Terminen, ins Handy gesprochen</p><p class="e-satz">„Wo steht die Sache Albers?“</p><ul class="s-haken"><li>Wohnung Sanderstraße 8, Interessent Herr Albers</li><li>Besichtigung Donnerstag, 12.11., 17 Uhr</li><li class="pruefen">Offen: Exposé bis Mittwoch, steht noch aus</li></ul><a class="s-verweis" href="dienstleister.html#tut"><i>Nachlesen:</i><span>Wo steht eine Sache? →</span></a></li>
+          <li><p class="e-wer">Nach dem Verkauf, am Rechner</p><p class="e-satz">„Mach einen LinkedIn-Beitrag zur verkauften Wohnung im Frauenland.“</p><ul class="s-haken"><li>Fragt zuerst, was der Beitrag erzählen soll</li><li>Rät: Straße, Preis und Namen weglassen, Einverständnis der Verkäufer einholen</li><li class="pruefen">Hinweis: Zeigt der Beitrag die Wohnung, gehören die Energieangaben hinein</li></ul><a class="s-verweis" href="dienstleister.html#tut"><i>Nachlesen:</i><span>Kunden gewinnen →</span></a></li>
+        </ol>
+        <p class="e-fuss">Erfundenes Büro, echte Antworten von Gernbei, gekürzt. Anderer Beruf, gleicher Ablauf: <a href="dienstleister.html#szene">Projektleitung, Versicherung, Gutachten, Freelance →</a></p>
+      </details>
+  </article>
+  <article class="gb-kurzfall" id="fall-team">
+    <figure class="gb-tausch" data-gb-tausch aria-label="Peter gibt Lukas das fertige Blatt mit rotem Haken.">
+      <script>(function(f){if(!f.animate||!window.IntersectionObserver||!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches)return;f.classList.add("gb-wartet");setTimeout(function(){if(!f.gbBereit)f.classList.remove("gb-wartet")},3000)})(document.currentScript.parentNode)</script>
+      <div class="gb-tausch-buehne" aria-hidden="true">
+        <div class="gb-fig-boden"></div>
+        <img class="gb-t1" style="left:24.4%;width:21.1%" src="figuren/peter-reicht.webp" alt="" width="318" height="640" loading="lazy" decoding="async">
+        <img class="gb-t2" style="left:20.7%;width:18.1%" src="figuren/peter.webp" alt="" width="272" height="640" loading="lazy" decoding="async">
+        <img class="gb-t1" style="left:64.3%;width:16.7%" src="figuren/lukas.webp" alt="" width="251" height="640" loading="lazy" decoding="async">
+        <img class="gb-t2" style="left:62.0%;width:18.9%" src="figuren/lukas-blatt.webp" alt="" width="284" height="640" loading="lazy" decoding="async">
+      </div>
+    </figure>
+    <p class="marke">Büro mit Team</p>
+    <h3>Nicht jeder muss alles wissen.</h3>
+    <p class="gb-kurz-satz">Peter geht in Rente. Sein Wissen bleibt.</p>
+    <div class="fall-weiter"><a class="knopf" href="firmengedaechtnis.html">Gernbei Firmengedächtnis →</a><a class="leise" href="ausprobieren.html?p=firmengedaechtnis"><span>Ausprobieren</span></a><a class="leise" href="blaetter/Gernbei-Buero-mit-Team.pdf" data-blatt="team"><span>Alles auf einem Blatt (PDF)</span></a></div>
+      <details class="einzeln">
+        <summary>So lief es im Büro im Einzelnen</summary>
+        <ol>
+          <li><p class="e-wer">März 2024, Peter sagt es einmal</p><p class="e-satz">Wie er den Brandschutznachweis macht: ein paar Sätze, getippt, gesprochen oder als Foto seiner Notiz.</p><ul class="s-haken"><li>Gernbei legt die Notiz ab</li><li>Zeigt vorher, wer sie sehen wird</li><li>Mit <b>Ja, teilen</b> hat sie das ganze Büro</li></ul><a class="s-verweis" href="firmengedaechtnis.html#tut"><i>Nachlesen:</i><span>Mit dem Büro teilen →</span></a></li>
+          <li><p class="e-wer">Lukas, zweite Woche im Büro, am Rechner</p><p class="e-satz">„Wie machen wir bei uns den Brandschutznachweis?“</p><ul class="s-haken"><li>Fünf Schritte, so wie Peter Brandt sie festgehalten hat</li><li>Rettungswege zuerst, dann die Grundrisse</li><li>Quelle: Projektnotiz Schulstraße 14, 21.03.2024</li></ul><a class="s-verweis" href="firmengedaechtnis.html#tut"><i>Nachlesen:</i><span>Wie machen wir das bei uns? →</span></a></li>
+          <li><p class="e-wer">Sandra, Projektleitung, am Handy auf der Baustelle</p><p class="e-satz">„Warum haben wir beim Sonnenhof damals Variante B genommen?“</p><ul class="s-haken"><li>Entschieden am 17.03.2025 für Variante B, das Holztragwerk</li><li>Rund 18 Prozent günstiger, die Statik ist freigegeben</li><li>Quelle: Protokoll der Baubesprechung, Sandra Vogt</li></ul><a class="s-verweis" href="firmengedaechtnis.html#tut"><i>Nachlesen:</i><span>Warum so entschieden? →</span></a></li>
+          <li><p class="e-wer">Anna, Sekretariat, am Rechner</p><p class="e-satz">„Wo ist der Wartungsvertrag Klinikum von 2024?“</p><ul class="s-haken"><li>Liegt im gemeinsamen Bereich bei den Verträgen</li><li class="pruefen">Kündigungsfrist am 30.09. abgelaufen, läuft vermutlich bis Ende 2027</li><li>Quelle: Wartungsvertrag WV-2024-07</li></ul><a class="s-verweis" href="firmengedaechtnis.html#tut"><i>Nachlesen:</i><span>Wo liegt das bei uns? →</span></a></li>
+          <li><p class="e-wer">Thomas, Inhaber, erster Morgen nach dem Urlaub</p><p class="e-satz">„Ich bin zurück aus dem Urlaub. Was hat das Team in den zwei Wochen notiert?“</p><ul class="s-haken"><li>Diese Woche laufen drei Fristen aus</li><li class="pruefen">Für Sie zu entscheiden: Gemeinde Zell und Vertrag Klinikum</li><li>Quelle: Wochennotizen von Sandra, Lukas und Anna</li></ul><a class="s-verweis" href="firmengedaechtnis.html#tut"><i>Nachlesen:</i><span>Was hat das Team notiert? →</span></a></li>
+          <li><p class="e-wer">Ein Jahr später, Peter ist in Rente. Lukas, am Handy</p><p class="e-satz">„Welche Prüfstelle hatte beim Brandschutz Ärger gemacht?“</p><ul class="s-haken"><li>Prüfstelle Müller in Würzburg</li><li>Will die Pläne vorab als PDF, sonst gibt es eine Nachforderung</li><li>Quelle: Peter Brandts Notiz vom 21.03.2024</li></ul><a class="s-verweis" href="firmengedaechtnis.html#tut"><i>Nachlesen:</i><span>Wer weiß das bei uns? →</span></a></li>
+        </ol>
+        <p class="e-fuss">Erfundenes Büro, echte Antworten von Gernbei, gekürzt. Persönliches sieht jede Person selbst, geteilt wird, was Sie freigeben.</p>
+      </details>
+  </article>
+  </div>
+
+  <!-- Mitarbeiter finden: gebaut und freigegeben mit Stand 141 am 25.11.2026. Ansagen und Ergebnisse sind Werbetext,
+       kein woertlicher Lauf; echte Runde in der Tagesnotiz vom 25.11.2026, 02:12. -->
+  <div class="einrichtung leute tiefe" id="leute">
+    <p class="ueber">Neu: Mitarbeiter finden</p>
+    <h3>Ihnen fehlen Leute? Ein Satz, und die Stellenanzeige steht.</h3>
+    <details class="einzeln">
+      <summary>Was Gernbei dafür schreibt</summary>
+      <p>Gernbei schreibt die Stellenanzeige, den Text zum Weitersagen für Ihre Leute und die Fassung für jeden Ort, an dem Bewerber suchen: Facebook, Instagram, LinkedIn, Ihr Google-Profil und die Jobbörse der Arbeitsagentur. Einstellen und abschicken tun Sie, Gernbei führt Sie Schritt für Schritt hin.</p>
+      <p>Meldet sich jemand, sagen Sie: „Antworte ihm, Probearbeiten am Donnerstag.“ Die Antwort liegt als Entwurf bereit.</p>
+    </details>
+    <div class="leute-rechts">
+    <ul class="l-zeilen">
+      <li><span class="a-wer">Handwerksbetrieb</span><span class="a-satz">„Ich suche einen Gesellen für Sanitär, ab Januar, Vollzeit.“</span><span class="a-dann">Die Anzeige liegt bereit, für jeden Kanal.</span></li>
+      <li><span class="a-wer">Selbständig im Büro</span><span class="a-satz">„Ich suche eine Bürokraft für zwei Vormittage in der Woche.“</span><span class="a-dann">Die Anzeige steht, in Ihrem Ton.</span></li>
+      <li><span class="a-wer">Büro mit Team</span><span class="a-satz">„Wir suchen eine Bauzeichnerin. Schreib die Anzeige so, wie wir arbeiten.“</span><span class="a-dann">Die Anzeige zeigt, was Ihr Büro ausmacht.</span></li>
+    </ul>
+    </div>
+  </div>
+
+  <!-- Einrichtung -->
+  <div class="einrichtung" id="einrichtung">
+    <p class="ueber">Die Einrichtung</p>
+    <h3>Klingt nach großem Aufwand? Es sind drei Schritte.</h3>
+    <p class="f-unter">Die Technik übernehme ich. Sie brauchen den Rechner oder das Handy, das Sie schon haben.</p>
+    <ol class="e-schritte tiefe">
+      <li><svg viewBox="0 0 84 64" aria-hidden="true"><path class="w" d="M6 8h38a5 5 0 0 1 5 5v18a5 5 0 0 1-5 5H24l-10 9v-9H6a5 5 0 0 1-5-5V13a5 5 0 0 1 5-5z" transform="translate(2 2)"/><rect class="w" x="50" y="18" width="28" height="38" rx="3" transform="rotate(7 64 37)"/><path class="r" d="M57 30h14M56 38h14M55 46h9" transform="rotate(7 64 37)"/></svg><p class="es-wer">Sie und ich</p><b>Ein Gespräch mit Ihrem Zettel.</b><p>Unverbindlich.</p></li>
+      <li><svg viewBox="0 0 84 64" aria-hidden="true"><rect class="w" x="14" y="8" width="56" height="38" rx="4"/><path d="M6 54h72M34 46v8M50 46v8"/><path class="r" d="M30 28l8 8 16-18"/></svg><p class="es-wer">Ich</p><b>Ich richte alles ein.</b><p>Das Konto für die KI legen wir gemeinsam an.</p></li>
+      <li><svg viewBox="0 0 84 64" aria-hidden="true"><rect class="w" x="22" y="6" width="38" height="52" rx="3" transform="rotate(-5 41 32)"/><path d="M30 20h20M30 28h20M30 36h12" transform="rotate(-5 41 32)"/><circle class="rf" cx="60" cy="46" r="12"/><path d="M54 46l4 5 8-10" stroke="#fff"/></svg><p class="es-wer">Sie, ich bin dabei</p><b>Der erste Tag, mit Grundkurs.</b><p>Am Ende liegt Ihre erste eigene Arbeit fertig vor.</p></li>
+    </ol>
+    <p class="e-zusatz">Für ein ganzes Team: mit einem Arbeitsplatz anfangen und Schritt für Schritt erweitern, oder gleich das ganze Haus. <a href="firmengedaechtnis.html#wege">Die zwei Wege →</a></p>
+    <div class="e-knoepfe"><a class="knopf" href="#anfrage" data-anliegen="gespraech">Gespräch vereinbaren</a><a class="knopf hell" href="ausprobieren.html">Ausprobieren</a></div>
+  </div>
+
+  <div class="kurzfragen" id="kurzfragen">
+    <p class="ueber">Bevor Sie fragen</p>
+    <details class="kf"><summary>Muss ich mich mit KI auskennen?</summary><p>Sie sagen, was Sie brauchen, wie Sie es einer Bürokraft sagen würden. Dazu gibt es einen Grundkurs und die Hilfe direkt in Gernbei.</p></details>
+    <details class="kf"><summary>Wer schickt ab?</summary><p>Sie. Gernbei schreibt Entwürfe, das letzte Wort haben Sie.</p></details>
+    <details class="kf" id="daten" open><summary>Wo liegen meine Daten?</summary><p>Bei Amazon in der EU, in Stockholm, in einem Bereich nur für Ihren Betrieb. Was Gernbei für eine Antwort liest, verarbeitet Anthropic auch in den USA; Amazon und Anthropic sind amerikanische Unternehmen.</p></details>
+    <p class="kf-mehr"><a href="fragen.html">Alle Fragen und Antworten →</a></p>
+  </div>
+</div></section>
+<!-- /drei-faelle -->
+
+
+
+<section class="produkte" id="produkte"><div class="wrap">
+  <div class="kunden-zeile">
+    <span class="kz-titel">Für Ihre Kunden, einzeln oder zu jedem Büro-Produkt dazu:</span>
+    <a href="chatbot.html"><svg class="zeichen" viewBox="0 0 32 32"><path d="M6 6h20a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H14l-6 5v-5H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z"/><path d="M10 12h12M10 16h8"/></svg><span><b>Website-Chatbot</b> beantwortet Fragen auf Ihrer Website, mit Quelle</span></a>
+    <a href="telefon.html"><svg class="zeichen" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg><span><b>KI-Telefonassistent</b> nimmt ab, während Sie beim Kunden sind <small>im Probebetrieb</small></span></a>
+  </div>
+  <div class="gb-peter-zeile"><img src="figuren/peter.webp" alt="Peter, ein älterer Kollege, winkt." width="272" height="640" loading="lazy" decoding="async">
+    <p class="pt-peter">Jeder Betrieb hat einen Peter. Was wird aus seinem Wissen, wenn er geht? <a href="warum.html">Warum ich Gernbei baue →</a> <a href="rechner.html">Was Wissensverlust kostet: zum Rechner →</a></p></div>
+</div></section>
+
+<section class="grau-bg" id="preis" style="padding:44px 0"><div class="wrap">
+  <p class="ueber">Der Preis</p>
+  <div class="preis-tafel">
+    <p class="preis-schild"><b>99 EUR</b><span>je Zugang im Monat</span></p>
+    <ul class="preis-punkte">
+      <li><b>Fürs Handwerk und für Dienstleister.</b> Einrichtung, Grundkurs und Hilfe sind enthalten.</li>
+      <li>Dazu Ihr eigenes Claude-Team bei Anthropic, dem Hersteller der KI.</li>
+      <li>Monatlich zum Monatsende kündbar.</li>
+      <li>Den Preis fürs Firmengedächtnis nenne ich Ihnen im Gespräch, passend zu Ihrer Firma.</li>
+    </ul>
+  </div>
+  <p style="margin-top:16px"><a class="knopf" href="leistungen.html">Preise ansehen</a></p>
+  <p class="preis-fuss">Angebot nur für Unternehmer.</p>
+</div></section>
+
+<section id="ueber"><div class="wrap">
+  <div class="raster-2" style="grid-template-columns:5fr 7fr;gap:64px;align-items:start">
+    <img src="img/kurt-portrait.webp" alt="Kurt König, Berater für KI, Veränderung und Zusammenarbeit" width="560" height="560" loading="lazy" style="border-radius:28px;width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(1) contrast(1.05)">
+    <div class="ueber-kurz">
+      <p class="ueber">Über mich</p>
+      <h2>Kurt König</h2>
+      <p class="lead">Berater für KI, Veränderung und Zusammenarbeit aus Würzburg. Diplom-Informatiker, seit 35 Jahren in der IT, knapp zwanzig Jahre davon im Konzern, wo ich Teams durch Veränderung begleitet habe.</p>
+      <p>KI ist für mich die Fortsetzung dieser Arbeit: Ergebnisse, die man sieht.</p>
+      <p class="partner-zeile"><b>Microsoft Partner</b> Gernbei ist Mitglied im Microsoft AI Cloud Partner Program und bei Microsoft als Herausgeber verifiziert. Darüber verbindet sich Gernbei mit Ihrem Microsoft 365.</p>
+      <details class="mehr"><summary>Die Vita im Einzelnen</summary><div class="mehr-inhalt"><p>Mehr als zwölf Jahre Projekt- und Engagement Manager, sieben Jahre Agility Master. Teams durch die agile Transformation begleiten, Konflikte moderieren, Führungskräfte coachen. Zertifizierter Projektmanager nach GPM-Standard, Ausbildung in lösungsfokussiertem Coaching.</p></div></details>
+      <p class="zitat">„Die richtigen <span>Fragen</span> stellen. Den Rest finden wir gemeinsam."</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="kontakt" id="kontakt"><div class="wrap">
+  <div class="raster">
+    <div>
+      <img class="gb-sitz" src="figuren/hund-sitz.webp" alt="Der Border Collie von Gernbei sitzt und wartet." width="489" height="520" loading="lazy" decoding="async">
+      <h2>Erst einmal einen Kaffee?</h2>
+      <p>Ein offenes Gespräch über Ihren Betrieb. So oder so hatten Sie einen guten Kaffee.</p>
+      <p class="bafa"><b>●</b> BAFA-gelisteter Berater · Zuschuss bis 50 Prozent, bis 1.750 Euro je geförderter Beratung</p>
+    </div>
+    <form class="anfrage" id="anfrage" action="https://65c277db.sibforms.com/serve/MUIFAOdoZyzpypYn5bHScim-nHh7SXz7futXErYjShm8S94rJLQFueK1Lw3jA87WPCsQdzothxFjw56cA22Gx3qvEcs9o7mlh4BhuyfN4GlSv5NXg_9wh0YxWZDmc5l_7kxP5Ze5ElGi1GlhANbFtZMEiV_IFTIuJg0MazPisuGX3z9zup9WZjnYFGqEDRHbNw-CMRPaA1AoT22fZg==" method="POST" data-seite="Startseite" novalidate>
+      <input type="hidden" name="SEITE" value="Startseite">
+      <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <input type="hidden" name="locale" value="de">
+      <input type="hidden" name="html_type" value="simple">
+      <input type="hidden" name="EMAIL" value="">
+      <input type="hidden" name="TELEFON" value="">
+      <fieldset class="wahl">
+        <legend>Was passt zu Ihnen?</legend>
+        <input type="radio" id="w1" name="WAS" value="Handwerk" data-satz="Handwerksbetrieb: Feierabend statt Büroabend."><label for="w1">Fürs Handwerk</label>
+        <input type="radio" id="w2" name="WAS" value="Dienstleister" data-satz="Selbständig im Büro: weniger unbezahlte Arbeitsstunden."><label for="w2">Für Dienstleister</label>
+        <input type="radio" id="w3" name="WAS" value="Firmengedaechtnis" data-satz="Büro mit Team: nicht jeder muss alles wissen."><label for="w3">Firmengedächtnis</label>
+        <input type="radio" id="w4" name="WAS" value="offen" data-satz="Kein Problem, das finden wir im Gespräch heraus."><label for="w4">Weiß ich noch nicht</label>
+      </fieldset>
+      <p class="wahlsatz" id="wahlsatz" aria-live="polite"></p>
+      <label for="kontaktweg">Telefon oder E-Mail</label><input type="text" id="kontaktweg" autocomplete="on" placeholder="0171 … oder name@firma.de" required>
+      <p class="fehler" id="fehler" role="alert">Bitte eine Telefonnummer oder eine E-Mail-Adresse eintragen.</p>
+      <details class="zusatz">
+        <summary>Name, Betrieb und ein Satz dazu, wenn Sie mögen</summary>
+        <div class="innen">
+          <label for="name">Name</label><input type="text" id="name" name="VORNAME" placeholder="Ihr Name">
+          <label for="unternehmen">Betrieb</label><input type="text" id="unternehmen" name="BETRIEB" placeholder="Firma / Werkstatt / solo">
+          <label for="nachricht">Welche Aufgabe möchten Sie besprechen?</label><textarea id="nachricht" name="NACHRICHT" maxlength="500" placeholder="Erzählen Sie kurz, worum es geht ..."></textarea>
+        </div>
+      </details>
+      <button type="submit" class="knopf">Abschicken <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="zusage">Ich melde mich persönlich, meist am selben Werktag.</p>
+      <p class="klein">Ihre Angaben nutze ich allein, um mich bei Ihnen zu melden. Das Formular läuft über den Dienst Brevo, mehr unter <a href="datenschutz.html" style="color:#A1A1A6">Datenschutz</a></p>
+    </form>
+  </div>
+  <p class="direkt">Oder direkt: <a href="mailto:hallo@gernbei.de">hallo@gernbei.de</a> · <a href="tel:+4993145321005">0931 45321005</a> · Würzburg · remote &amp; vor Ort</p>
+</div></section>
+
+<footer class="fuss"><div class="wrap">
+  <div class="plankopf">
+    <div><small>Planverfasser</small>Kurt König · <span class="gb">Gern<b>bei</b></span><span class="slogan-fuss">KI? Gern dabei.</span></div>
+    <div><small>Ort</small>Wittelsbacher Str. 2, 97074 Würzburg</div>
+    <div><small>Stand</small>22.12.2026</div>
+    <div><small>Blätter</small><a href="#aufgaben">Was Gernbei erledigt</a> · <a href="fragen.html">Fragen</a> · <a href="#ueber">Über mich</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></div>
+  </div>
+  <p class="credit">© 2026 Kurt König. Gebaut und gepflegt mit derselben KI, die in Gernbei arbeitet. Richtung und Freigabe: Kurt König.</p>
+</div></footer>
+
+<script>
+// Einladung unter dem Beispiel traegt ihr Thema ins Nachrichtenfeld, wenn es noch leer ist (12.11.2026)
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest("a[data-thema]");
+  var feld = document.getElementById("nachricht");
+  if (a && feld && !feld.value) feld.value = a.getAttribute("data-thema") + " ";
+});
+</script>
+<script src="fenster.js" data-dienst="https://m2.ki-kurt.de" data-name="Fragen an Gernbei" data-untertitel="Digitaler Assistent, eine KI" data-telefon="0931 45321005" data-mail="hallo@gernbei.de" data-antwortzeit="Ein Mensch antwortet am nächsten Werktag." data-themen="Was kann Gernbei für mich tun?|Welches Angebot passt zu mir?|Wo liegen meine Daten?|Wie fange ich an?" defer></script>
+<script src="szenen-daten.js" defer></script>
+<script src="szene.js" defer></script>
+<script src="anfrage.js" defer></script>
+<script src="menue.js" defer></script>
+<script src="figuren.js" defer></script>
+<script src="faelle-buehne.js" defer></script>
+<script src="tiefe.js" defer></script>
+</body>
+</html>
