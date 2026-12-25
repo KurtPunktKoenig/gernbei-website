@@ -199,6 +199,58 @@
 .e-zusatz{font-size:15.5px;color:var(--tinte-2);margin-top:16px;max-width:52rem}
 .e-zusatz a{color:var(--tinte);font-weight:600;display:inline-flex;align-items:center;min-height:44px}
 .leute{margin-top:34px}
+/* 25.12.2026: Mitarbeiter finden als Szene statt Tabelle (Kurt: ja einbauen). Bewegt werden nur Lage und Deckkraft;
+   ohne Skript und bei abgeschalteter Bewegung steht das fertige Bild. Schraeg heisst ansehen, gerade heisst tun. */
+.ls-wer{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
+.ls-wer button{font:500 15px var(--text);color:var(--tinte);background:#fff;border:1.5px solid var(--tinte);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.ls-wer button[aria-pressed="true"]{background:var(--tinte);color:#fff}
+.ls-wer button:focus-visible{outline:3px solid var(--rot);outline-offset:2px}
+.ls-buehne{position:relative;display:grid;grid-template-columns:200px 300px 1fr;column-gap:40px;align-items:end;margin-top:32px;padding:72px 32px 0;background:var(--papier);border-radius:24px;overflow:hidden;min-height:440px}
+.ls-buehne::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:var(--papier-3);border-top:1.5px solid var(--haar)}
+.ls-figur{position:relative;z-index:1;width:200px;height:auto;display:block;margin-bottom:8px;transform:scaleX(-1)}
+.ls-satz{position:absolute;z-index:2;left:32px;top:24px;display:flex;align-items:center;gap:12px;width:fit-content;max-width:calc(100% - 64px);background:var(--tinte);color:#fff;border-radius:16px;padding:12px 20px;font:600 clamp(16px,1.9vw,20px)/1.3 var(--text)}
+.ls-satz svg{flex:none;width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round}
+.ls-blatt{position:relative;z-index:1;width:300px;background:#fff;border:1.5px solid var(--tinte);border-radius:8px;box-shadow:8px 8px 0 var(--tinte);padding:24px 24px 28px;transform:rotate(-2.5deg);margin-bottom:36px}
+.ls-blatt p{margin:0}
+.ls-blatt .ls-kopf{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--grau)}
+.ls-blatt .ls-titel{font:600 22px/1.15 var(--text);letter-spacing:-.02em;color:var(--tinte);margin-top:8px}
+.ls-blatt .ls-zeit{font:500 15px var(--text);color:var(--tinte-2);margin-top:4px}
+.ls-linien{margin-top:20px;display:grid;gap:8px}
+.ls-linien i{display:block;height:8px;border-radius:4px;background:var(--haar);transform-origin:left center}
+.ls-linien i:nth-child(2){width:88%}.ls-linien i:nth-child(3){width:94%}.ls-linien i:nth-child(4){width:60%}
+.ls-stempel{position:absolute;right:-16px;bottom:-16px;width:56px;height:56px;border-radius:50%;background:var(--rot);display:grid;place-items:center}
+.ls-stempel svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ls-orte{position:relative;z-index:1;list-style:none;display:grid;gap:12px;justify-items:start;margin:0 0 48px;padding:0}
+.ls-orte li{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--tinte);border-radius:12px;padding:8px 16px 8px 12px;font:600 16px var(--text);color:var(--tinte)}
+.ls-orte li:nth-child(2){margin-left:32px}.ls-orte li:nth-child(3){margin-left:56px}.ls-orte li:nth-child(4){margin-left:32px}
+.ls-orte svg{flex:none;width:24px;height:24px;stroke:var(--tinte);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ls-schluss{margin-top:20px;font:500 clamp(22px,2.6vw,28px) var(--hand);color:var(--rot-schrift)}
+.ls-bereit .ls-satz,.ls-bereit .ls-blatt,.ls-bereit .ls-stempel,.ls-bereit .ls-orte li{opacity:0}
+.ls-bereit .ls-linien i{transform:scaleX(0)}
+.ls-spielt .ls-satz{animation:ls-hoch .5s cubic-bezier(.2,.7,.2,1) forwards}
+.ls-spielt .ls-blatt{animation:ls-blatt .6s cubic-bezier(.2,.7,.2,1) .7s forwards}
+.ls-spielt .ls-linien i{animation:ls-zeile .45s ease-out forwards}
+.ls-spielt .ls-linien i:nth-child(1){animation-delay:1.3s}.ls-spielt .ls-linien i:nth-child(2){animation-delay:1.5s}
+.ls-spielt .ls-linien i:nth-child(3){animation-delay:1.7s}.ls-spielt .ls-linien i:nth-child(4){animation-delay:1.9s}
+.ls-spielt .ls-stempel{animation:ls-stempel .35s cubic-bezier(.3,1.4,.5,1) 2.4s forwards}
+.ls-spielt .ls-orte li{animation:ls-raus .5s cubic-bezier(.2,.7,.2,1) forwards}
+.ls-spielt .ls-orte li:nth-child(1){animation-delay:2.8s}.ls-spielt .ls-orte li:nth-child(2){animation-delay:2.95s}.ls-spielt .ls-orte li:nth-child(3){animation-delay:3.1s}
+.ls-spielt .ls-orte li:nth-child(4){animation-delay:3.25s}.ls-spielt .ls-orte li:nth-child(5){animation-delay:3.4s}
+@keyframes ls-hoch{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes ls-blatt{from{opacity:0;transform:translateY(24px) rotate(0deg)}to{opacity:1;transform:rotate(-2.5deg)}}
+@keyframes ls-zeile{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ls-stempel{from{opacity:0;transform:scale(1.6)}to{opacity:1;transform:none}}
+@keyframes ls-raus{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+@media(max-width:860px){
+  .ls-buehne{grid-template-columns:112px minmax(0,1fr);column-gap:16px;padding:104px 16px 0;min-height:0}
+  .ls-satz{left:16px;top:16px;max-width:calc(100% - 32px)}
+  .ls-figur{width:112px}
+  .ls-blatt{width:auto;padding:16px 16px 20px;margin:0 12px 32px 0;box-shadow:6px 6px 0 var(--tinte)}
+  .ls-blatt .ls-titel{font-size:18px}
+  .ls-orte{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 72px}
+  .ls-orte li,.ls-orte li:nth-child(n){margin-left:0;padding:8px 12px 8px 8px;font-size:14px;gap:8px}
+  .ls-orte svg{width:20px;height:20px}
+}
 .l-zeilen{list-style:none;margin:0;padding:0;border-top:1px solid var(--haar)}
 .l-zeilen li{display:grid;grid-template-columns:170px minmax(0,1.3fr) minmax(0,1fr);gap:4px 22px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--haar)}
 .l-zeilen .a-dann{margin-top:0;font-size:17px}
@@ -323,15 +375,33 @@
   <!-- Mitarbeiter finden: gebaut und freigegeben mit Stand 141 am 25.11.2026. Ansagen und Ergebnisse sind Werbetext,
        kein woertlicher Lauf; echte Runde in der Tagesnotiz vom 25.11.2026, 02:12. -->
   <div class="einrichtung leute" id="leute">
-    <p class="ueber">Neu: Mitarbeiter finden</p>
     <h3>Ihnen fehlen Leute? Ein Satz, und die Stellenanzeige steht.</h3>
-    <p class="f-unter">Gernbei schreibt die Stellenanzeige, den Text zum Weitersagen für Ihre Leute und die Fassung für jeden Ort, an dem Bewerber suchen: Facebook, Instagram, LinkedIn, Ihr Google-Profil und die Jobbörse der Arbeitsagentur. Einstellen und abschicken tun Sie, Gernbei führt Sie Schritt für Schritt hin.</p>
-    <ul class="l-zeilen">
-      <li><span class="a-wer">Handwerksbetrieb</span><span class="a-satz">„Ich suche einen Gesellen für Sanitär, ab Januar, Vollzeit.“</span><span class="a-dann">Die Anzeige liegt bereit, für jeden Kanal.</span></li>
-      <li><span class="a-wer">Selbständig im Büro</span><span class="a-satz">„Ich suche eine Bürokraft für zwei Vormittage in der Woche.“</span><span class="a-dann">Die Anzeige steht, in Ihrem Ton.</span></li>
-      <li><span class="a-wer">Büro mit Team</span><span class="a-satz">„Wir suchen eine Bauzeichnerin. Schreib die Anzeige so, wie wir arbeiten.“</span><span class="a-dann">Die Anzeige zeigt, was Ihr Büro ausmacht.</span></li>
-    </ul>
-    <p class="e-zusatz">Meldet sich jemand, sagen Sie: „Antworte ihm, Probearbeiten am Donnerstag.“ Die Antwort liegt als Entwurf bereit.</p>
+    <div class="ls-wer" role="group" aria-label="Wer sucht?">
+      <button type="button" aria-pressed="true" data-i="0">Handwerksbetrieb</button>
+      <button type="button" aria-pressed="false" data-i="1">Selbständig im Büro</button>
+      <button type="button" aria-pressed="false" data-i="2">Büro mit Team</button>
+    </div>
+    <div class="ls-buehne" id="ls-buehne">
+      <p class="ls-satz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="ls-satz" aria-live="polite">„Ich suche einen Gesellen für Sanitär, ab Januar, Vollzeit.“</span></p>
+      <img class="ls-figur" src="figuren/meister-zeigt.webp" width="468" height="860" loading="lazy" decoding="async" alt="Der Handwerksmeister zeigt auf die fertige Stellenanzeige.">
+      <div class="ls-blatt">
+        <p class="ls-kopf">Stellenanzeige</p>
+        <p class="ls-titel" id="ls-titel">Geselle Sanitär (m/w/d)</p>
+        <p class="ls-zeit" id="ls-zeit">ab Januar, Vollzeit</p>
+        <div class="ls-linien" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <span class="ls-stempel" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+      </div>
+      <ul class="ls-orte" aria-label="Eine Fassung für jeden Ort, an dem Bewerber suchen">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M13 21v-8h3M13 13V10a2 2 0 0 1 2-2h1M10 13h3"/></svg>Facebook</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg>Instagram</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 11v6M8 7.5v.01M12 17v-6M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg>LinkedIn</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Google-Profil</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7" width="17" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3.5 13h17"/></svg>Arbeitsagentur</li>
+      </ul>
+    </div>
+    <p class="ls-schluss">Abschicken tun Sie.</p>
+    <details class="mehr"><summary>Mitarbeiter finden im Einzelnen</summary><div class="mehr-inhalt"><p>Gernbei schreibt die Stellenanzeige, den Text zum Weitersagen für Ihre Leute und die Fassung für jeden Ort, an dem Bewerber suchen: Facebook, Instagram, LinkedIn, Ihr Google-Profil und die Jobbörse der Arbeitsagentur. Einstellen und abschicken tun Sie, Gernbei führt Sie Schritt für Schritt hin.</p><p>Meldet sich jemand, sagen Sie: „Antworte ihm, Probearbeiten am Donnerstag.“ Die Antwort liegt als Entwurf bereit.</p></div></details>
+    <script>(function(){var f=[["„Ich suche einen Gesellen für Sanitär, ab Januar, Vollzeit.“","Geselle Sanitär (m/w/d)","ab Januar, Vollzeit"],["„Ich suche eine Bürokraft für zwei Vormittage in der Woche.“","Bürokraft (m/w/d)","zwei Vormittage in der Woche"],["„Wir suchen eine Bauzeichnerin. Schreib die Anzeige so, wie wir arbeiten.“","Bauzeichnerin (m/w/d)","so, wie wir arbeiten"]];var b=document.getElementById("ls-buehne"),k=document.querySelectorAll(".ls-wer button"),ruhig=!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches;function spiel(){b.classList.remove("ls-spielt");void b.offsetWidth;b.classList.add("ls-spielt")}if(!ruhig&&window.IntersectionObserver){b.classList.add("ls-bereit");var gemeldet=false;new IntersectionObserver(function(e,o){gemeldet=true;if(e[0].isIntersecting){spiel();o.disconnect()}},{threshold:.35}).observe(b);/* meldet sich der Beobachter nicht, steht das fertige Bild */setTimeout(function(){if(!gemeldet)b.classList.remove("ls-bereit")},1500)}for(var i=0;i<k.length;i++)k[i].addEventListener("click",function(){for(var j=0;j<k.length;j++)k[j].setAttribute("aria-pressed",k[j]===this?"true":"false");var x=f[+this.getAttribute("data-i")];document.getElementById("ls-satz").textContent=x[0];document.getElementById("ls-titel").textContent=x[1];document.getElementById("ls-zeit").textContent=x[2];if(!ruhig)spiel()})})();</script>
   </div>
 
   <!-- Einrichtung -->
@@ -449,7 +519,7 @@
   <div class="plankopf">
     <div><small>Planverfasser</small>Kurt König · <span class="gb">Gern<b>bei</b></span><span class="slogan-fuss">KI? Gern dabei.</span></div>
     <div><small>Ort</small>Wittelsbacher Str. 2, 97074 Würzburg</div>
-    <div><small>Stand</small>24.12.2026</div>
+    <div><small>Stand</small>25.12.2026</div>
     <div><small>Blätter</small><a href="#aufgaben">Was Gernbei erledigt</a> · <a href="fragen.html">Fragen</a> · <a href="#ueber">Über mich</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></div>
   </div>
   <p class="credit">© 2026 Kurt König. Gebaut und gepflegt mit derselben KI, die in Gernbei arbeitet. Richtung und Freigabe: Kurt König.</p>
